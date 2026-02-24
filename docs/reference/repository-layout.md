@@ -15,6 +15,7 @@
 | `.pre-commit-config.yaml` | gitleaks pre-commit hook, run by prek |
 | `.gitleaks.toml` | gitleaks rules: the defaults plus credentials in URLs |
 | `.github/workflows/secret-scan.yml` | CI: gitleaks + TruffleHog on push and PR, plus a weekly full rescan |
+| `.gitattributes` | Stores images, fonts, archives and packages with Git LFS (needs `git lfs install`) |
 | `.gitignore` | Keeps `*.secrets`, `local.zsh`, `90-local.zsh` and `.gitconfig.local` out of Git |
 
 ## Source → target (`home/`)
