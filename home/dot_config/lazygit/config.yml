@@ -1,0 +1,7 @@
+# lazygit config, managed by chezmoi. https://github.com/jesseduffield/lazygit
+git:
+  pagers:
+    - pager: delta --paging=never
+gui:
+  nerdFontsVersion: ""
+  showRandomTip: false

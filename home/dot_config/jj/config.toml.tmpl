@@ -1,0 +1,30 @@
+# Jujutsu (jj) config, managed by chezmoi. Identity mirrors the per-directory
+# GitHub accounts in .chezmoidata/github.yaml (same as git's includeIf rules).
+{{- $default := .github.default -}}
+{{- if .githubDefault -}}
+{{- $default = .githubDefault -}}
+{{- end }}
+{{- range .github.accounts }}
+{{- if eq .user $default }}
+
+[user]
+name = {{ .name | quote }}
+email = {{ .email | quote }}
+{{- end }}
+{{- end }}
+
+[ui]
+default-command = "log"
+pager = "delta"
+diff-formatter = ":git"
+
+{{- range .github.accounts }}
+{{- if .dirs }}
+
+[[--scope]]
+--when.repositories = [{{ range $i, $d := .dirs }}{{ if $i }}, {{ end }}{{ $d | quote }}{{ end }}]
+[--scope.user]
+name = {{ .name | quote }}
+email = {{ .email | quote }}
+{{- end }}
+{{- end }}

@@ -6,7 +6,7 @@ zsh_show_greeting() {
   (( $+commands[fastfetch] )) || return 0
   (( ${SHLVL:-1} <= 1 )) || return 0
   [[ -z ${DOTFILES_NO_GREETING:-} && ! -e $HOME/.hushlogin ]] || return 0
-  [[ -z ${TMUX:-} && -z ${STY:-} && -z ${INSIDE_EMACS:-} ]] || return 0
+  [[ -z ${TMUX:-} && -z ${STY:-} && -z ${ZELLIJ:-} && -z ${INSIDE_EMACS:-} ]] || return 0
   [[ ${TERM_PROGRAM:-} != vscode ]] || return 0
   [[ -z ${CLAUDECODE:-} && -z ${SSH_ORIGINAL_COMMAND:-} ]] || return 0
   fastfetch

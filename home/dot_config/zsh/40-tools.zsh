@@ -10,40 +10,6 @@ if (( $+commands[nvim] )); then
   export EDITOR=nvim VISUAL=nvim
 fi
 
-zsh_load_nvm() {
-  [[ -n ${NVM_LOADED:-} ]] && return 0
-  if [[ -z ${NVM_DIR:-} ]]; then
-    if [[ -n ${XDG_CONFIG_HOME:-} ]]; then
-      export NVM_DIR="$XDG_CONFIG_HOME/nvm"
-    else
-      export NVM_DIR="$HOME/.nvm"
-    fi
-  fi
-  if [[ -r $NVM_DIR/nvm.sh ]]; then
-    source "$NVM_DIR/nvm.sh"
-    export NVM_LOADED=1
-  else
-    print "zsh: NVM was not found at $NVM_DIR" >&2
-    return 1
-  fi
-}
-
-nvm() {
-  zsh_load_nvm || return
-  nvm "$@"
-}
-
-zsh_nvm_command() {
-  local command_name=$1
-  shift
-  zsh_load_nvm || return
-  command "$command_name" "$@"
-}
-
-node() { zsh_nvm_command node "$@"; }
-npm() { zsh_nvm_command npm "$@"; }
-npx() { zsh_nvm_command npx "$@"; }
-
 zsh_setup_ca() {
   local ca_bundle=/usr/local/share/ca-certificates/nscacert_combined.crt
   [[ -r $ca_bundle ]] || return 0

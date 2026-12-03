@@ -1,0 +1,10 @@
+# atuin config, managed by chezmoi. https://docs.atuin.sh/configuration/config/
+# History stays local; run `atuin register`/`atuin login` to opt into sync.
+auto_sync = false
+update_check = false
+style = "compact"
+inline_height = 20
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "directory"
+enter_accept = false
+secrets_filter = true

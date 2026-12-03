@@ -46,6 +46,29 @@
 {{- end }}
 {{- end }}
 
+# Diffs: delta when installed (mise CLI toolset), otherwise plain less/cat, so
+# hosts and containers sharing this file without delta keep working.
+[core]
+	pager = "sh -c 'command -v delta >/dev/null 2>&1 && exec delta || exec less'"
+[interactive]
+	diffFilter = "sh -c 'command -v delta >/dev/null 2>&1 && exec delta --color-only || exec cat'"
+[delta]
+	navigate = true
+	line-numbers = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	colorMoved = default
+
+# Structural diffs with difftastic: `git dft` (working tree) and `git dlog` (history).
+[difftool "difftastic"]
+	cmd = difft "$LOCAL" "$REMOTE"
+[difftool]
+	prompt = false
+[alias]
+	dft = difftool --tool=difftastic
+	dlog = -c diff.external=difft log -p --ext-diff
+
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true

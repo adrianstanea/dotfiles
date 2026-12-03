@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Install the tools listed in ~/.config/mise/config.toml (features.cliTools).
+# Re-runs whenever that list changes: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+{{ if not (dig "features" "cliTools" true .) -}}
+echo "features.cliTools is disabled; skipping mise tools."
+exit 0
+{{ end -}}
+mise="${MISE_INSTALL_PREFIX:-$HOME/.local}/bin/mise"
+if [[ ! -x "$mise" ]]; then
+  echo "mise is not installed; skipping the CLI toolset." >&2
+  exit 0
+fi
+
+# Authenticated GitHub API calls avoid the 60 requests/hour anonymous limit.
+# The token stays in this script's environment only.
+if [[ -z "${GITHUB_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
+  GITHUB_TOKEN="$(gh auth token 2>/dev/null || true)"
+  [[ -n "$GITHUB_TOKEN" ]] && export GITHUB_TOKEN
+fi
+
+if ! "$mise" install --yes; then
+  echo "mise install failed (offline or rate-limited?); re-run 'mise install' later." >&2
+  exit 0
+fi
+"$mise" exec -- tldr --update >/dev/null 2>&1 || true
+echo "CLI toolset ready ($("$mise" ls --current 2>/dev/null | wc -l) tools)."

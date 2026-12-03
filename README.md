@@ -67,13 +67,13 @@ Review `chezmoi diff` before applying changes. Use `chezmoi apply --dry-run --ve
 
 ### Managed Zsh configuration
 
-Chezmoi manages `~/.zshrc` and all of `~/.config/zsh/*.zsh` (`00-options.zsh` through `60-github.zsh`, plus `95-greeting.zsh`), sourced in numeric order by the `~/.zshrc` entry point. One exception: `90-local.zsh` is intentionally **not** tracked here — it only loads machine-local secrets (`~/.zshrc.secrets`) and an untracked `local.zsh` override, so it must be created directly on each machine, never committed.
+Chezmoi manages `~/.zshrc` and all of `~/.config/zsh/*.zsh` (`00-options.zsh` through `60-github.zsh`, plus `45-cli-tools.zsh` and `95-greeting.zsh`), sourced in numeric order by the `~/.zshrc` entry point. One exception: `90-local.zsh` is intentionally **not** tracked here — it only loads machine-local secrets (`~/.zshrc.secrets`) and an untracked `local.zsh` override, so it must be created directly on each machine, never committed.
 
 Supporting tools referenced by this configuration are installed by dedicated, idempotent scripts (each skips itself if already installed):
 
 - `run_once_install-ohmyzsh.sh` — Oh My Zsh (unattended, `KEEP_ZSHRC=yes`) plus the `zsh-syntax-highlighting`, `zsh-autosuggestions`, `fzf-tab`, and `fzf-zsh-plugin` custom plugins.
 - `run_once_install-fzf.sh` — clones `junegunn/fzf` into `~/.fzf` and runs its own installer.
-- `run_once_install-nvm.sh` — installs nvm (pinned version in the script), then the current Node LTS as the default.
+- `run_onchange_install-mise.sh.tmpl` and `run_onchange_after_install-mise-tools.sh.tmpl` — the [CLI toolset](#cli-toolset-mise), including Node (replaces nvm).
 - `run_once_install-bun.sh` — installs bun via its official install script.
 - `run_once_before_install-zsh.sh` — installs zsh (apt, dnf, pacman, zypper or apk) before the other scripts run.
 - `run_once_after_set-login-shell.sh` — makes zsh the login shell with `chsh` (adds it to `/etc/shells` if needed). Skips if zsh is already the login shell. Takes effect at the next login; in WSL run `wsl --shutdown` and reopen.
@@ -89,6 +89,40 @@ Supporting tools referenced by this configuration are installed by dedicated, id
 - `run_onchange_after_enable-ghostty-service.sh.tmpl` — gated by `features.ghosttyService` (default off); enables the Ghostty package-provided user unit for `graphical-session.target`. It does not start the service or vendor a duplicate unit.
 
 Ghostty's managed config selects the built-in `Zacess Dark` theme. Package installation and service enablement are separate features; enabling the service requires Ghostty to be installed and a working user systemd session.
+
+### CLI toolset (mise)
+
+Gated by `features.cliTools` (default on). `run_onchange_install-mise.sh.tmpl` installs [mise](https://mise.jdx.dev) into `~/.local/bin` (checked against the release `SHASUMS256.txt`). `run_onchange_after_install-mise-tools.sh.tmpl` then runs `mise install` for every tool in `home/dot_config/mise/config.toml`. It re-runs whenever that list changes and uses your `gh` login token, when available, to avoid GitHub API rate limits. Tools come from mise's aqua registry with checksum verification and live in `~/.local/share/mise`. Non-interactive shells reach them through `~/.local/share/mise/shims`. No sudo is needed, so the same setup works in dev containers.
+
+- Add a tool: append it to `dot_config/mise/config.toml` (find names with `mise registry <tool>`), then `chezmoi apply`.
+- Upgrade: `mise upgrade`. List installed tools: `mise ls`.
+- Project versions: a `mise.toml`, `.nvmrc` or `.node-version` in a repo picks the Node version there.
+
+| Tool | Use |
+| --- | --- |
+| [node](https://nodejs.org) (LTS) | Replaces nvm. `~/.nvm` is left on disk; remove it with `rm -rf ~/.nvm` once you're happy, and reinstall global npm packages (`npm i -g ...`). |
+| [zoxide](https://github.com/ajeetdsouza/zoxide) | `z <part-of-path>` jumps to frequent directories, `zi` picks interactively. |
+| [atuin](https://github.com/atuinsh/atuin) | Ctrl-R searches shell history (SQLite, local only; `atuin login` opts into encrypted sync). Config in `~/.config/atuin/config.toml`. |
+| [starship](https://github.com/starship/starship) | Prompt (replaces the robbyrussell theme when installed). Config in `~/.config/starship.toml`. |
+| [eza](https://github.com/eza-community/eza) | `ls`, `ll` (long + git status), `la`, `lt` (tree). |
+| [bat](https://github.com/sharkdp/bat) | `cat` with highlighting; man pager and fzf Ctrl-T preview. |
+| [fd](https://github.com/sharkdp/fd) | `find`; feeds fzf's Ctrl-T and Alt-C lists. |
+| [lazygit](https://github.com/jesseduffield/lazygit) | Git TUI, with delta diffs. |
+| [delta](https://github.com/dandavison/delta) | Pager for `git diff`/`log`/`show` and `git add -p`; falls back to `less` where delta is missing. |
+| [difftastic](https://github.com/Wilfred/difftastic) | Structural diffs: `git dft` (working tree), `git dlog` (history). |
+| [jj](https://github.com/jj-vcs/jj) | Jujutsu VCS; works in existing git repos (`jj git init --colocate`). Identity follows the same per-directory GitHub accounts as git. |
+| [just](https://github.com/casey/just) | Project command runner (`justfile`). |
+| [direnv](https://direnv.net) | Loads `.envrc` per directory (`direnv allow`). |
+| [btop](https://github.com/aristocratos/btop) | Resource monitor. |
+| [lazydocker](https://github.com/jesseduffield/lazydocker) | Docker/compose TUI. |
+| [yazi](https://github.com/sxyazi/yazi) | File manager; `y` opens it and cds to where you quit. |
+| [zellij](https://github.com/zellij-org/zellij) | Terminal multiplexer (tmux alternative). |
+| [jq](https://github.com/jqlang/jq) / [yq](https://github.com/mikefarah/yq) | JSON / YAML querying. |
+| [hyperfine](https://github.com/sharkdp/hyperfine) | Benchmarks, e.g. `hyperfine 'zsh -i -c exit'`. |
+| [tealdeer](https://github.com/tealdeer-rs/tealdeer) | `tldr <command>` example pages. |
+| [ast-grep](https://github.com/ast-grep/ast-grep) | Structural code search/rewrite; call it `ast-grep` (`sg` clashes with shadow-utils). |
+
+Shell hooks and aliases live in `~/.config/zsh/45-cli-tools.zsh`; each is skipped when its tool is missing. Disabling `features.cliTools` stops installs but does not remove `~/.local/share/mise`.
 
 ### Local settings scaffold
 

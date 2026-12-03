@@ -1,0 +1,40 @@
+# Global CLI toolset, installed by mise (features.cliTools).
+# Add a tool here and run `chezmoi apply`; upgrade everything with `mise upgrade`.
+# Python stays with uv. Find tool names with `mise registry <name>`.
+
+[tools]
+node = "lts"            # replaces nvm; honours .nvmrc / .node-version
+
+# Shell and navigation
+zoxide = "latest"       # z / zi: frecency-based cd
+atuin = "latest"        # Ctrl-R: searchable SQLite shell history
+starship = "latest"     # prompt
+eza = "latest"          # ls
+bat = "latest"          # cat with highlighting, man pager
+fd = "latest"           # find, used by fzf
+
+# Git
+lazygit = "latest"
+delta = "latest"        # git pager
+difftastic = "latest"   # git dft: structural diffs
+jj = "latest"           # Jujutsu VCS on top of git repos
+
+# Runtimes, env and tasks
+just = "latest"
+direnv = "latest"
+
+# TUIs and system
+btop = "latest"
+lazydocker = "latest"
+yazi = "latest"         # y: file manager that cds on exit
+zellij = "latest"
+
+# Data, search and benchmarking
+jq = "latest"
+yq = "latest"
+hyperfine = "latest"
+tealdeer = "latest"     # tldr
+ast-grep = "latest"     # use `ast-grep`; `sg` clashes with shadow-utils
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]

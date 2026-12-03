@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Install or upgrade mise into ~/.local/bin (features.cliTools).
+# mise then installs the CLI toolset listed in ~/.config/mise/config.toml.
+# https://github.com/jdx/mise
+set -euo pipefail
+
+{{ if not (dig "features" "cliTools" true .) -}}
+echo "features.cliTools is disabled; skipping mise."
+exit 0
+{{ end -}}
+if [[ "$(uname -s)" != "Linux" ]]; then
+  echo "Skipping mise install: Linux only." >&2
+  exit 0
+fi
+
+prefix="${MISE_INSTALL_PREFIX:-$HOME/.local}"
+case "$(uname -m)" in
+  x86_64 | amd64) arch=x64 ;;
+  aarch64 | arm64) arch=arm64 ;;
+  *) echo "No mise build for $(uname -m)." >&2; exit 0 ;;
+esac
+
+tag="$(curl --fail --silent --location -o /dev/null -w '%{url_effective}' \
+  https://github.com/jdx/mise/releases/latest 2>/dev/null || true)"
+tag="${tag##*/}"
+if [[ ! "$tag" =~ ^v[0-9] ]]; then
+  echo "Could not resolve the latest mise release (offline?); skipping." >&2
+  exit 0
+fi
+
+bin="$prefix/bin/mise"
+current=""
+[[ -x "$bin" ]] && current="$("$bin" --version 2>/dev/null | awk '{print $1}' || true)"
+if [[ -n "$current" && "$current" == "${tag#v}" ]]; then
+  echo "mise $current is up to date."
+  exit 0
+fi
+
+name="mise-${tag}-linux-${arch}.tar.gz"
+url="https://github.com/jdx/mise/releases/download/${tag}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+echo "Installing mise ${tag} (was ${current:-not installed})..."
+curl --fail --silent --show-error --location "$url/$name" --output "$tmp/$name"
+curl --fail --silent --show-error --location "$url/SHASUMS256.txt" --output "$tmp/SHASUMS256.txt"
+(cd "$tmp" && grep -F " ./$name" SHASUMS256.txt | sha256sum --check --strict -)
+tar -xzf "$tmp/$name" -C "$tmp"
+mkdir -p "$prefix/bin"
+install -m 755 "$tmp/mise/bin/mise" "$bin"
+echo "Installed mise $("$bin" --version 2>/dev/null | awk '{print $1}') at $bin."

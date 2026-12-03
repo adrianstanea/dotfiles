@@ -1,7 +1,12 @@
 # Oh My Zsh and its plugins.
 
 export ZSH=${ZSH:-$HOME/.oh-my-zsh}
-ZSH_THEME=${ZSH_THEME:-robbyrussell}
+# starship (45-cli-tools.zsh) draws the prompt when installed.
+if (( $+commands[starship] )); then
+  ZSH_THEME=""
+else
+  ZSH_THEME=${ZSH_THEME:-robbyrussell}
+fi
 
 plugins=(
   git

@@ -12,3 +12,4 @@ unzip = {{ promptBoolOnce . "features.unzip" "Install unzip (Arch Linux only)?" 
 ghosttyService = {{ promptBoolOnce . "features.ghosttyService" "Enable Ghostty for the graphical-session systemd target?" false }}
 copilotCli = {{ promptBoolOnce . "features.copilotCli" "Install the GitHub Copilot CLI standalone binary?" true }}
 fastfetch = {{ promptBoolOnce . "features.fastfetch" "Install fastfetch and show system info in new terminals?" true }}
+cliTools = {{ promptBoolOnce . "features.cliTools" "Install the modern CLI toolset with mise (replaces nvm)?" true }}
