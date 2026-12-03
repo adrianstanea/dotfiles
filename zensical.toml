@@ -1,0 +1,143 @@
+# Documentation site, built with Zensical (https://zensical.org), the
+# successor of Material for MkDocs. Build locally with `just docs` (or
+# `uvx zensical==0.1.5 serve`); GitHub Actions publishes it to GitHub Pages.
+
+[project]
+site_name = "dotfiles"
+site_description = "A chezmoi-managed development environment for Linux, WSL2 and dev containers"
+site_url = "https://adrianstanea.github.io/dotfiles/"
+repo_url = "https://github.com/adrianstanea/dotfiles"
+repo_name = "adrianstanea/dotfiles"
+edit_uri = "edit/main/docs/"
+docs_dir = "docs"
+site_dir = "site"
+copyright = "dotfiles by adrianstanea"
+
+nav = [
+  { "Home" = "README.md" },
+  { "Tutorials" = [
+    "tutorials/01-set-up-a-new-machine.md",
+    "tutorials/02-tour-of-the-shell.md",
+    "tutorials/03-everyday-git.md",
+    "tutorials/04-change-your-dotfiles.md",
+  ] },
+  { "How-to guides" = [
+    { "Dotfiles and machines" = [
+      "how-to/toggle-features.md",
+      "how-to/machine-local-settings.md",
+      "how-to/use-in-dev-containers.md",
+      "how-to/install-git-from-source.md",
+    ] },
+    { "Tools" = [
+      "how-to/manage-cli-tools.md",
+      "how-to/per-project-tool-versions.md",
+      "how-to/customize-prompt-and-greeting.md",
+    ] },
+    { "GitHub and Git" = [
+      "how-to/manage-github-accounts.md",
+      "how-to/use-jj.md",
+    ] },
+    { "Safety and security" = [
+      "how-to/guard-against-accidental-deletion.md",
+      "how-to/scan-for-security-issues.md",
+    ] },
+    { "Embedded and SDKs" = [
+      "how-to/activate-sdk-environments.md",
+    ] },
+    { "Maintenance" = [
+      "how-to/reclaim-wsl-disk-space.md",
+      "how-to/troubleshooting.md",
+      "how-to/build-the-docs.md",
+    ] },
+  ] },
+  { "Reference" = [
+    "reference/keybindings-and-aliases.md",
+    "reference/cli-tools.md",
+    "reference/repository-layout.md",
+    "reference/configuration.md",
+    "reference/chezmoi-scripts.md",
+    "reference/zsh-modules.md",
+    "reference/git.md",
+    "reference/environment-variables.md",
+    "reference/wsl-cleanup.md",
+  ] },
+  { "Explanation" = [
+    "explanation/chezmoi-model.md",
+    "explanation/shell-startup.md",
+    "explanation/tool-management.md",
+    "explanation/github-accounts.md",
+    "explanation/security-model.md",
+  ] },
+]
+
+[project.theme]
+language = "en"
+logo = "lucide/terminal"
+features = [
+  "content.action.edit",
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "teal"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true

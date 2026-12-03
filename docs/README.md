@@ -1,5 +1,7 @@
 # Dotfiles documentation
 
+Read it online at <https://adrianstanea.github.io/dotfiles/>, or locally with `just docs`.
+
 This is the central reference for this environment: what is installed, how it is configured, and how to get the most out of it. The docs follow the [Diátaxis](https://diataxis.fr) framework, so each page has one job:
 
 | | **Learning** (study) | **Working** (doing) |
@@ -47,6 +49,7 @@ Short recipes for when you already know what you want.
 **Maintenance**
 - [Reclaim disk space on WSL2](how-to/reclaim-wsl-disk-space.md)
 - [Troubleshoot common problems](how-to/troubleshooting.md)
+- [Build and preview these docs](how-to/build-the-docs.md)
 
 ## Reference
 

@@ -9,6 +9,9 @@
 | `install` | Bootstrap: installs chezmoi if needed, then `chezmoi init --apply --promptDefaults` on this checkout |
 | `scripts/install-git-from-source` | Standalone Git build script ([how-to](../how-to/install-git-from-source.md)) |
 | `docs/` | This documentation |
+| `zensical.toml` | Docs site config: navigation, theme, Markdown extensions ([how-to](../how-to/build-the-docs.md)) |
+| `justfile` | `just docs`, `just docs-build`, `just scan` |
+| `.github/workflows/docs.yml` | CI: builds the docs on PRs and deploys them to GitHub Pages from `main` |
 | `.pre-commit-config.yaml` | gitleaks pre-commit hook |
 | `.gitleaks.toml` | gitleaks rules: the defaults plus credentials in URLs |
 | `.github/workflows/secret-scan.yml` | CI: gitleaks + TruffleHog on push and PR, plus a weekly full rescan |

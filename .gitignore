@@ -13,3 +13,6 @@ Thumbs.db
 local.zsh
 90-local.zsh
 .gitconfig.local
+
+# Built documentation site (zensical build)
+site/

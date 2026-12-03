@@ -22,7 +22,7 @@ For dev containers, set VS Code's `dotfiles.repository` to `adrianstanea/dotfile
 
 ## Documentation
 
-**[docs/](docs/README.md)** is the central place to learn and look things up. It's organized with [Diátaxis](https://diataxis.fr):
+**[adrianstanea.github.io/dotfiles](https://adrianstanea.github.io/dotfiles/)** (source in [docs/](docs/README.md), preview locally with `just docs`) is the central place to learn and look things up. It's organized with [Diátaxis](https://diataxis.fr):
 
 - **Tutorials:** [set up a machine](docs/tutorials/01-set-up-a-new-machine.md), [tour the shell](docs/tutorials/02-tour-of-the-shell.md), [everyday Git](docs/tutorials/03-everyday-git.md), [change your dotfiles](docs/tutorials/04-change-your-dotfiles.md)
 - **How-to guides:** features, tools, GitHub accounts, security, SDKs, troubleshooting
