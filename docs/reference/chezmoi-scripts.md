@@ -23,7 +23,7 @@ Every installer in `home/`, in the order chezmoi runs them: `before_` scripts, t
 | `run_once_before_00-fix-home-ownership.sh` | once, first | none | `sudo chown -R` on `~/.local` and `~/.config` only if another user owns files there (some container images) | only then |
 | `run_once_install-uv.sh` | once | none | uv into `~/.local/bin` | no |
 | `run_after_install-git-source.sh.tmpl` | **always** | `gitSource` | `scripts/install-git-from-source`; rebuilds only when the version differs | yes |
-| `run_onchange_after_configure-cfs.sh.tmpl` | on change of `cfs` | `cfs`, Linux | CFS VS Code extension in the VS Code server, MCP port settings, `cfs-debug` in Claude Code, DAPLink udev rule | for the udev rule |
+| `run_onchange_after_configure-cfs.sh.tmpl` | on change of `cfs` | `cfs`, Linux | CFS VS Code extension in the VS Code server, MCP port settings, `cfs-debug` in Claude Code, debug-probe udev rule | for the udev rule |
 | `run_onchange_after_enable-ghostty-service.sh.tmpl` | on change | `ghosttyService` | `systemctl --user enable` Ghostty's unit | no |
 | `run_onchange_after_install-extra-packages.sh.tmpl` | on change | `ghostty`, `zsh`, `unzip`, `aiTooling` | `pacman -S --needed` on Arch; on apt systems only `stow` (`aiTooling`) | yes |
 | `run_onchange_after_install-external-skills.sh.tmpl` | on change of `externalSkills` | `aiTooling` | `gh skill install … --scope user` for each entry (gh 2.90+) | no |

@@ -4,7 +4,7 @@
 #   1. install the CFS extension bundled with the installed SDK into VS Code on this machine;
 #   2. give the CFS AI Debug Assistant (MCP) server a fixed port and start it on activation;
 #   3. register that server with Claude Code (user scope) as "cfs-debug";
-#   4. let OpenOCD and the serial console open the EV kit's DAPLink without sudo.
+#   4. let OpenOCD and the serial consoles open the debug probes (cfs.debugProbes) without sudo.
 # Re-runs when cfs.* in .chezmoidata/packages.yaml changes. Every step is idempotent.
 set -euo pipefail
 
@@ -12,8 +12,6 @@ cfs_version="{{ .cfs.version }}"
 cfs_home="$HOME/analog/cfs/$cfs_version"
 mcp_port="{{ .cfs.mcpPort }}"
 mcp_url="http://localhost:${mcp_port}/mcp"
-daplink_vid="{{ .cfs.daplink.vid }}"
-daplink_pid="{{ .cfs.daplink.pid }}"
 export PATH="$HOME/.local/bin:$PATH"
 
 if [[ ! -d "$cfs_home" ]]; then
@@ -81,13 +79,21 @@ else
   echo "  claude mcp add --scope user --transport http cfs-debug $mcp_url" >&2
 fi
 
-# --- 4. udev rule for the DAPLink debug probe ---------------------------------------------------
-rule_file=/etc/udev/rules.d/60-adi-daplink.rules
-rule_content="# ADI MAX EV kit onboard DAPLink (CMSIS-DAP): OpenOCD and the serial console without sudo.
+# --- 4. udev rule for the debug probes -------------------------------------------------------------
+rule_file=/etc/udev/rules.d/60-adi-debug-probes.rules
+old_rule_file=/etc/udev/rules.d/60-adi-daplink.rules # earlier name, DAPLink only
+rule_content="# ADI board debug probes (cfs.debugProbes): OpenOCD and serial consoles without sudo.
 # Managed by chezmoi (run_onchange_after_configure-cfs.sh.tmpl).
-SUBSYSTEM==\"usb\", ATTR{idVendor}==\"${daplink_vid}\", ATTR{idProduct}==\"${daplink_pid}\", MODE=\"0660\", GROUP=\"plugdev\"
-KERNEL==\"hidraw*\", ATTRS{idVendor}==\"${daplink_vid}\", ATTRS{idProduct}==\"${daplink_pid}\", MODE=\"0660\", GROUP=\"plugdev\"
-SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"${daplink_vid}\", ATTRS{idProduct}==\"${daplink_pid}\", MODE=\"0660\", GROUP=\"plugdev\""
+{{- range .cfs.debugProbes }}
+# {{ .name }}
+SUBSYSTEM==\"usb\", ATTR{idVendor}==\"{{ .vid }}\", ATTR{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
+KERNEL==\"hidraw*\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
+SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
+{{- end }}"
+if [[ -e "$old_rule_file" ]]; then
+  echo "Removing $old_rule_file, replaced by $rule_file (needs sudo)"
+  sudo rm -f "$old_rule_file"
+fi
 if [[ -r "$rule_file" ]] && [[ "$(cat "$rule_file")" == "$rule_content" ]]; then
   echo "udev rule $rule_file is up to date."
 elif command -v udevadm >/dev/null 2>&1; then
@@ -97,7 +103,7 @@ elif command -v udevadm >/dev/null 2>&1; then
   sudo udevadm trigger
   id -nG | grep -qw plugdev || echo "Add yourself to plugdev: sudo usermod -aG plugdev $USER" >&2
 else
-  echo "udevadm not found; the DAPLink will need sudo for OpenOCD." >&2
+  echo "udevadm not found; the debug probes will need sudo for OpenOCD." >&2
 fi
 
 echo "CFS is configured. In a WSL shell run 'adi-usb-attach' to attach the board, open VS Code,"

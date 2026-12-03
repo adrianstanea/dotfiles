@@ -30,7 +30,7 @@
 | `rm -r ...` | Guarded: refuses protected paths and unsaved Git work; `RM_GUARD=off` to bypass | `~/.local/bin/rm` |
 | `sec-scan [--quick] [dir]` | Run every security scanner over a project | `~/.local/bin` |
 | `wsl-cleanup` | Reclaim disk space (dry run by default) | `~/.local/bin` |
-| `adi-usb-attach` | Attach an ADI EV kit's DAPLink to WSL with usbipd (`features.cfs`) | `~/.local/bin` |
+| `adi-usb-attach` | Attach the ADI debug probes (`cfs.debugProbes`) to WSL with usbipd (`features.cfs`) | `~/.local/bin` |
 
 Oh My Zsh's [git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git) adds about 150 aliases. The most useful are `gst` (status), `gco` (checkout), `gcb` (checkout -b), `ga`/`gaa` (add), `gcmsg` (commit -m), `gp`/`gl` (push/pull), `glog` and `grbi` (rebase -i). Run `alias | grep git` for all of them.
 

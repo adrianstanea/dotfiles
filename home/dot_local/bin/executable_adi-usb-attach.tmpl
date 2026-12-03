@@ -1,33 +1,44 @@
 #!/usr/bin/env bash
-# Attach an ADI EV kit's onboard DAPLink (CMSIS-DAP debugger + serial console) to this WSL
-# distro with usbipd-win, so OpenOCD, the CFS debugger and the serial console see it.
+# Attach ADI board debug probes (cfs.debugProbes: the EV kits' DAPLink, the Olimex RISC-V JTAG,
+# ...) to this WSL distro with usbipd-win, so OpenOCD, the CFS debugger and serial consoles
+# see them.
 #
-# Never runs anything elevated: when the device is not shared yet, it prints the one-time
+# Never runs anything elevated: when a device is not shared yet, it prints the one-time
 # `usbipd bind` command to run in an administrator terminal on Windows.
 set -euo pipefail
 
-hwid="${ADI_USB_HWID:-{{ .cfs.daplink.vid }}:{{ .cfs.daplink.pid }}}"
+# name:vid:pid, from .chezmoidata/packages.yaml (cfs.debugProbes).
+probes=(
+{{- range .cfs.debugProbes }}
+  "{{ .name }}:{{ .vid }}:{{ .pid }}"
+{{- end }}
+)
 
 usage() {
   cat <<USAGE
-Usage: ${0##*/} [--auto] [--detach] [--hwid VID:PID]
+Usage: ${0##*/} [--auto] [--detach] [--list] [--hwid VID:PID | NAME]
 
-Attach the ADI DAPLink debug probe ($hwid) to WSL with usbipd-win.
+Attach the known ADI debug probes that are plugged in to WSL with usbipd-win.
+
+Known probes:
+$(printf '  %s\n' "${probes[@]}")
 
 Options:
-  --auto        Re-attach automatically after an unplug or reset (keeps running)
-  --detach      Detach the device from WSL instead
-  --hwid ID     Another VID:PID (default $hwid, or \$ADI_USB_HWID)
+  --auto        Re-attach automatically after an unplug or reset (one probe; keeps running)
+  --detach      Detach instead of attach
+  --list        Show the known probes and their state, change nothing
+  --hwid ID     Only this probe: a VID:PID or a probe name (also \$ADI_USB_HWID)
   -h, --help    Show this help
 USAGE
 }
 
-auto=0 detach=0
+auto=0 detach=0 list=0 only="${ADI_USB_HWID:-}"
 while (($#)); do
   case "$1" in
     --auto) auto=1 ;;
     --detach) detach=1 ;;
-    --hwid) hwid="$2"; shift ;;
+    --list) list=1 ;;
+    --hwid) only="$2"; shift ;;
     -h | --help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
@@ -51,40 +62,63 @@ if [[ -z "$usbipd" ]]; then
   exit 1
 fi
 
-line="$("$usbipd" list 2>/dev/null | tr -d '\r' | grep -i " ${hwid} " | head -1 || true)"
-if [[ -z "$line" ]]; then
-  echo "No device $hwid is connected to Windows. Plug in the board's debug USB port." >&2
-  exit 1
+# Resolve --hwid NAME to VID:PID; an unknown VID:PID is allowed as-is.
+selected=()
+for entry in "${probes[@]}"; do
+  name="${entry%%:*}" hwid="${entry#*:}"
+  if [[ -z "$only" || "$only" == "$name" || "$only" == "$hwid" ]]; then
+    selected+=("$name:$hwid")
+  fi
+done
+if [[ -n "$only" && ${#selected[@]} -eq 0 ]]; then
+  [[ "$only" == *:* ]] || { echo "Unknown probe '$only'." >&2; exit 2; }
+  selected=("custom:$only")
 fi
-busid="$(awk '{print $1}' <<<"$line")"
 
-if ((detach)); then
-  "$usbipd" detach --hardware-id "$hwid"
-  echo "Detached $hwid (bus $busid) from WSL."
-  exit 0
-fi
+devices="$("$usbipd" list 2>/dev/null | tr -d '\r')"
+found=0 failed=0
+for entry in "${selected[@]}"; do
+  name="${entry%%:*}" hwid="${entry#*:}"
+  line="$(grep -i " ${hwid} " <<<"$devices" | head -1 || true)"
+  if [[ -z "$line" ]]; then
+    ((list)) && echo "$name ($hwid): not connected"
+    continue
+  fi
+  found=1
+  busid="$(awk '{print $1}' <<<"$line")"
+  state="shared"
+  [[ "$line" == *"Not shared"* ]] && state="not shared"
+  [[ "$line" == *Attached* ]] && state="attached"
 
-case "$line" in
-  *"Not shared"*)
+  if ((list)); then
+    echo "$name ($hwid): bus $busid, $state"
+  elif ((detach)); then
+    if [[ "$state" == attached ]]; then
+      "$usbipd" detach --hardware-id "$hwid" && echo "Detached $name ($hwid)."
+    fi
+  elif [[ "$state" == "not shared" ]]; then
     cat >&2 <<EOF
-Device $hwid (bus $busid) is not shared yet. Once, in an administrator terminal on Windows, run:
+$name ($hwid, bus $busid) is not shared yet. Once, in an administrator terminal on Windows, run:
   usbipd bind --hardware-id $hwid
 then run ${0##*/} again.
 EOF
-    exit 1
-    ;;
-  *Attached*)
-    echo "Device $hwid (bus $busid) is already attached to WSL."
-    ;;
-  *)
-    if ((auto)); then
-      echo "Attaching $hwid (bus $busid) and re-attaching after resets; Ctrl+C to stop."
-      exec "$usbipd" attach --wsl --auto-attach --hardware-id "$hwid"
-    fi
-    "$usbipd" attach --wsl --hardware-id "$hwid"
-    echo "Attached $hwid (bus $busid) to WSL."
-    ;;
-esac
+    failed=1
+  elif [[ "$state" == attached ]]; then
+    echo "$name ($hwid, bus $busid) is already attached to WSL."
+  elif ((auto)); then
+    echo "Attaching $name ($hwid) and re-attaching after resets; Ctrl+C to stop."
+    exec "$usbipd" attach --wsl --auto-attach --hardware-id "$hwid"
+  else
+    "$usbipd" attach --wsl --hardware-id "$hwid" && echo "Attached $name ($hwid, bus $busid) to WSL." || failed=1
+  fi
+done
 
-sleep 1
-ls /dev/ttyACM* 2>/dev/null | sed 's/^/Serial console: /' || true
+if ((!found)); then
+  echo "None of the probes are connected to Windows. Plug in the board's debug USB port." >&2
+  exit 1
+fi
+if ((!list && !detach)); then
+  sleep 1
+  ls /dev/ttyACM* /dev/ttyUSB* 2>/dev/null | sed 's/^/Serial port: /' || true
+fi
+exit "$failed"

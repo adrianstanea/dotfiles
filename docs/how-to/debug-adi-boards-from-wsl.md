@@ -12,17 +12,18 @@ CodeFusion Studio (CFS) has an AI Debug Assistant: an MCP server inside the CFS 
      - installs the bundled extension into the VS Code **server** in WSL;
      - sets `cfs.mcp.port` (`cfs.mcpPort`, default 56448) and `cfs.mcp.runOnActivation` in `~/.vscode-server/data/Machine/settings.json`;
      - registers the server with Claude Code as `cfs-debug` (user scope);
-     - installs a udev rule, `/etc/udev/rules.d/60-adi-daplink.rules`, for the DAPLink probe (needs sudo).
-2. Share the probe with WSL **once**. Plug in the board's debug USB port, then in an administrator terminal on Windows run:
+     - installs a udev rule, `/etc/udev/rules.d/60-adi-debug-probes.rules`, for every probe in `cfs.debugProbes` (needs sudo).
+2. Share each probe with WSL **once**. Plug it in, then in an administrator terminal on Windows run:
 
    ```powershell
-   usbipd bind --hardware-id 0d28:0204
+   usbipd bind --hardware-id 0d28:0204   # DAPLink on the EV kit (M4 debug and serial console)
+   usbipd bind --hardware-id 15ba:002b   # Olimex ARM-USB-OCD-H (RISC-V core JTAG)
    ```
 
 ## Every session
 
 ```bash
-adi-usb-attach            # attach the DAPLink to WSL (add --auto to survive board resets)
+adi-usb-attach            # attach every known probe that is plugged in (--list shows their state)
 code ~/path/to/project    # the CFS extension starts the MCP server on activation
 claude mcp list           # cfs-debug should show as connected
 ```
@@ -31,6 +32,7 @@ Start a debug session in VS Code (F5, or ask Claude Code to call `debug_start`).
 
 ## Notes
 
+- **Another probe:** add it to `cfs.debugProbes` (name, vid, pid) and run `chezmoi apply`. `adi-usb-attach --hwid <name>` attaches only that one; `--auto` keeps one probe attached across board resets.
 - **Windows VS Code:** an older CFS extension installed there is ignored inside WSL windows, so you don't need to uninstall it.
 - **When the MCP isn't connected:**
   - VS Code must be open with the extension active.
