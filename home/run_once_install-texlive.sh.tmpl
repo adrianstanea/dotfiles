@@ -2,8 +2,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-texlive_year="{{ .packages.texlive.year }}"
-texlive_scheme="{{ .packages.texlive.scheme }}"
+texlive_year="{{ .texlive.year }}"
+texlive_scheme="{{ .texlive.scheme }}"
 texlive_dir="/usr/local/texlive/$texlive_year"
 
 if [[ -x "$texlive_dir/bin/x86_64-linux/tlmgr" ]]; then
