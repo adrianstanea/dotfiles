@@ -36,5 +36,14 @@ hyperfine = "latest"
 tealdeer = "latest"     # tldr
 ast-grep = "latest"     # use `ast-grep`; `sg` clashes with shadow-utils
 
+# Security (sec-scan runs them together; gitleaks also guards every commit)
+gitleaks = "latest"     # secrets in changes and history
+trufflehog = "latest"   # secrets, verified against the provider
+osv-scanner = "latest"  # known vulnerabilities in dependencies (lockfiles)
+trivy = "latest"        # container images, IaC and Dockerfile misconfigurations
+shellcheck = "latest"   # shell script bugs
+actionlint = "latest"   # GitHub Actions workflow errors
+zizmor = "latest"       # GitHub Actions security issues
+
 [settings]
 idiomatic_version_file_enable_tools = ["node"]

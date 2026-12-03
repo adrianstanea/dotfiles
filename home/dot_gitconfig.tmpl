@@ -68,6 +68,16 @@
 [alias]
 	dft = difftool --tool=difftastic
 	dlog = -c diff.external=difft log -p --ext-diff
+{{- if dig "features" "securityTools" true . }}
+
+# Secret scan on every commit in every repository (gitleaks via
+# ~/.local/bin/git-secret-scan). Config-based hooks (Git 2.54+) run alongside
+# each repository's own .git/hooks and pre-commit; older Git ignores this.
+# Skip once with SKIP_GITLEAKS=1 or --no-verify.
+[hook "secret-scan"]
+	event = pre-commit
+	command = "\"$HOME/.local/bin/git-secret-scan\""
+{{- end }}
 
 [filter "lfs"]
 	process = git-lfs filter-process

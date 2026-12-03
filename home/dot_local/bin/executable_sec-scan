@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# sec-scan: run the local security scanners over a project directory.
+#
+#   sec-scan [--quick] [dir]     (default: current directory)
+#
+#   secrets        gitleaks (working tree + git history) and, unless --quick,
+#                  trufflehog (verifies whether found credentials are live)
+#   dependencies   osv-scanner over every lockfile/manifest it recognizes
+#   misconfig      trivy: Dockerfiles, compose, Kubernetes, Terraform, ...
+#   shell          shellcheck over *.sh/*.bash and scripts with a sh/bash shebang
+#   GitHub Actions actionlint + zizmor, when .github/workflows exists
+#
+# Each scanner is skipped (with a note) when it is not installed. Exit status
+# is non-zero when any scanner reports findings.
+set -uo pipefail
+
+quick=0
+dir=.
+for arg in "$@"; do
+  case $arg in
+    --quick) quick=1 ;;
+    -h | --help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) dir=$arg ;;
+  esac
+done
+cd -- "$dir" || exit 2
+
+bold=$'\e[1m' red=$'\e[31m' green=$'\e[32m' dim=$'\e[2m' reset=$'\e[0m'
+[[ -t 1 ]] || bold='' red='' green='' dim='' reset=''
+failed=()
+
+run() {
+  local name=$1 tool=$2
+  shift 2
+  printf '\n%s== %s%s\n' "$bold" "$name" "$reset"
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    printf '%s%s is not installed; skipped (mise install %s)%s\n' "$dim" "$tool" "$tool" "$reset"
+    return
+  fi
+  if "$@"; then
+    printf '%sok%s\n' "$green" "$reset"
+  else
+    printf '%sfindings from %s%s\n' "$red" "$name" "$reset"
+    failed+=("$name")
+  fi
+}
+
+in_git=0
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 && in_git=1
+
+if ((in_git)); then
+  run "secrets: git history (gitleaks)" gitleaks gitleaks git --redact --no-banner --log-level warn .
+fi
+run "secrets: working tree (gitleaks)" gitleaks gitleaks dir --redact --no-banner --log-level warn .
+if ((!quick)); then
+  run "secrets: verified credentials (trufflehog)" trufflehog \
+    trufflehog filesystem . --results=verified --fail --no-update --log-level=-1
+fi
+
+# osv-scanner exits 128 when there is nothing to scan (no lockfiles).
+osv_scan() {
+  osv-scanner scan source -r .
+  local rc=$?
+  ((rc == 128)) && { echo "no lockfiles or manifests found"; return 0; }
+  return "$rc"
+}
+run "dependencies (osv-scanner)" osv-scanner osv_scan
+
+if ((!quick)); then
+  run "misconfiguration (trivy)" trivy \
+    trivy fs --scanners misconfig --exit-code 1 --quiet --skip-dirs node_modules --skip-dirs .venv .
+fi
+
+shell_files=()
+if ((in_git)); then
+  while IFS= read -r -d '' f; do
+    [[ -f $f && $f != *.tmpl ]] || continue   # chezmoi templates are not shell yet
+    if [[ $f == *.sh || $f == *.bash ]] || head -n1 -- "$f" 2>/dev/null | grep -Eq '^#!.*\b(ba)?sh\b'; then
+      shell_files+=("$f")
+    fi
+  done < <(git ls-files -z)
+fi
+if ((${#shell_files[@]})); then
+  run "shell scripts (shellcheck)" shellcheck shellcheck --severity=warning -- "${shell_files[@]}"
+fi
+
+if [[ -d .github/workflows ]]; then
+  run "GitHub Actions lint (actionlint)" actionlint actionlint
+  run "GitHub Actions security (zizmor)" zizmor zizmor --quiet --offline .github/workflows
+fi
+
+printf '\n'
+if ((${#failed[@]})); then
+  printf '%s%d scanner(s) reported findings:%s\n' "$red" "${#failed[@]}" "$reset"
+  printf '  - %s\n' "${failed[@]}"
+  exit 1
+fi
+printf '%sAll scanners passed.%s\n' "$green" "$reset"

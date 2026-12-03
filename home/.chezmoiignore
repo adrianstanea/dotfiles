@@ -4,3 +4,12 @@
 .config/zsh/local.zsh
 .config/zsh/90-local.zsh
 .gitconfig.local
+
+# Optional features that are plain files.
+{{- if not (dig "features" "rmGuard" true .) }}
+.local/bin/rm
+{{- end }}
+{{- if not (dig "features" "securityTools" true .) }}
+.local/bin/git-secret-scan
+.local/bin/sec-scan
+{{- end }}

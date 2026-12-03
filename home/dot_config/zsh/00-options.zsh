@@ -14,3 +14,6 @@ zsh_add_path() {
 }
 
 typeset -U path fpath
+
+# `rm *` and `rm path/*` pause 10 seconds before asking for confirmation.
+setopt RM_STAR_WAIT

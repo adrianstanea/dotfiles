@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# rm guard: a thin wrapper in ~/.local/bin, ahead of /usr/bin/rm on PATH.
+#
+# Non-recursive calls go straight to the real rm. Recursive calls (-r, -R,
+# --recursive) are refused when an operand:
+#   1. is a protected path or contains one (/, ~, ~/git-repos, its account
+#      directories, ~/.ssh, ~/.gnupg, ~/.config/gh, plus $RM_GUARD_PROTECT), or
+#   2. would destroy work Git can't restore: a repository (or a repository
+#      nested up to 3 levels below the operand) with uncommitted or untracked
+#      files, stashes, unpushed commits or no remote, or a directory inside a
+#      repository that holds uncommitted or untracked files. Ignored files
+#      (build output, venvs) never block.
+#
+# Bypass on purpose: RM_GUARD=off rm ..., or call /usr/bin/rm directly.
+# Extra protected paths: RM_GUARD_PROTECT="/path/one:/path/two".
+set -uo pipefail
+
+real_rm=/usr/bin/rm
+[[ -x $real_rm ]] || real_rm=/bin/rm
+
+recursive=0
+end_of_opts=0
+operands=()
+for arg in "$@"; do
+  if ((end_of_opts)) || [[ $arg != -* || $arg == - ]]; then
+    operands+=("$arg")
+  elif [[ $arg == -- ]]; then
+    end_of_opts=1
+  elif [[ $arg == --recursive ]]; then
+    recursive=1
+  elif [[ $arg != --* && $arg == *[rR]* ]]; then
+    recursive=1
+  fi
+done
+
+if ((!recursive)) || [[ ${RM_GUARD:-} == off ]]; then
+  exec "$real_rm" "$@"
+fi
+
+home=${HOME%/}
+protected=(/ "$home" "$home/git-repos" "$home/.ssh" "$home/.gnupg" "$home/.config/gh")
+for dir in "$home/git-repos"/*/; do
+  [[ -d $dir ]] && protected+=("${dir%/}")
+done
+IFS=: read -r -a extra <<<"${RM_GUARD_PROTECT:-}"
+for dir in "${extra[@]}"; do
+  [[ -n $dir ]] && protected+=("$(realpath -m -- "${dir/#\~/$home}")")
+done
+
+refuse() {
+  printf 'rm guard: refusing to remove %s: %s\n' "$1" "$2" >&2
+  printf 'rm guard: bypass deliberately with RM_GUARD=off rm ... (or /usr/bin/rm)\n' >&2
+  exit 1
+}
+
+# Why the repository at $1 can't be restored from its remote, if it can't.
+repo_unsafe() {
+  local top=$1
+  if [[ -n $(git -C "$top" status --porcelain 2>/dev/null | head -n1) ]]; then
+    echo "repository $top has uncommitted or untracked changes"
+  elif [[ -n $(git -C "$top" stash list 2>/dev/null | head -n1) ]]; then
+    echo "repository $top has stashes"
+  elif [[ -z $(git -C "$top" remote 2>/dev/null) ]]; then
+    echo "repository $top has no remote"
+  elif [[ -n $(git -C "$top" log --branches --not --remotes --oneline 2>/dev/null | head -n1) ]]; then
+    echo "repository $top has commits that are not pushed"
+  else
+    return 1
+  fi
+}
+
+for operand in "${operands[@]}"; do
+  # A symlink operand without a trailing slash removes the link only.
+  if [[ -L ${operand%/} && $operand != */ ]]; then
+    path=$(realpath -m -s -- "$operand")
+  else
+    path=$(realpath -m -- "$operand")
+  fi
+
+  for p in "${protected[@]}"; do
+    if [[ $path == "$p" || $p == "$path"/* || $path == / ]]; then
+      refuse "$operand" "protected path${p:+ ($p)}"
+    fi
+  done
+
+  [[ -d $path && ! -L ${operand%/} ]] || continue
+  command -v git >/dev/null 2>&1 || continue
+
+  # The operand itself is inside a repository.
+  if top=$(git -C "$path" rev-parse --show-toplevel 2>/dev/null); then
+    if [[ $path == "$top" ]]; then
+      reason=$(repo_unsafe "$top") && refuse "$operand" "$reason"
+    elif [[ -n $(git -C "$top" status --porcelain -- "$path" 2>/dev/null | head -n1) ]]; then
+      refuse "$operand" "it contains uncommitted or untracked files of $top"
+    fi
+  fi
+
+  # Repositories nested inside the operand.
+  while IFS= read -r gitdir; do
+    reason=$(repo_unsafe "${gitdir%/.git}") && refuse "$operand" "$reason"
+  done < <(find "$path" -mindepth 1 -maxdepth 3 -name .git -prune 2>/dev/null)
+done
+
+exec "$real_rm" "$@"

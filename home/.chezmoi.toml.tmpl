@@ -13,3 +13,5 @@ ghosttyService = {{ promptBoolOnce . "features.ghosttyService" "Enable Ghostty f
 copilotCli = {{ promptBoolOnce . "features.copilotCli" "Install the GitHub Copilot CLI standalone binary?" true }}
 fastfetch = {{ promptBoolOnce . "features.fastfetch" "Install fastfetch and show system info in new terminals?" true }}
 cliTools = {{ promptBoolOnce . "features.cliTools" "Install the modern CLI toolset with mise (replaces nvm)?" true }}
+rmGuard = {{ promptBoolOnce . "features.rmGuard" "Guard recursive rm against deleting protected paths and unsaved Git work?" true }}
+securityTools = {{ promptBoolOnce . "features.securityTools" "Scan every commit for secrets with a global gitleaks hook (and add sec-scan)?" true }}
