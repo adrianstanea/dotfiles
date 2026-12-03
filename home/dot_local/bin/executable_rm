@@ -37,6 +37,10 @@ if ((!recursive)) || [[ ${RM_GUARD:-} == off ]]; then
   exec "$real_rm" "$@"
 fi
 
+# Judge each path by its own repository, not one inherited from a caller such
+# as git filter-branch or a hook that exported GIT_DIR / GIT_WORK_TREE.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_PREFIX
+
 home=${HOME%/}
 protected=(/ "$home" "$home/git-repos" "$home/.ssh" "$home/.gnupg" "$home/.config/gh")
 for dir in "$home/git-repos"/*/; do
