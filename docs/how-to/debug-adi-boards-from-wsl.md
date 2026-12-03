@@ -16,9 +16,12 @@ CodeFusion Studio (CFS) has an AI Debug Assistant: an MCP server inside the CFS 
 2. Share each probe with WSL **once**. Plug it in, then in an administrator terminal on Windows run:
 
    ```powershell
-   usbipd bind --hardware-id 0d28:0204   # DAPLink on the EV kit (M4 debug and serial console)
-   usbipd bind --hardware-id 15ba:002b   # Olimex ARM-USB-OCD-H (RISC-V core JTAG)
+   usbipd bind --hardware-id 0d28:0204   # MAX32625PICO (DAPLink): Arm SWD
+   usbipd bind --hardware-id 15ba:002b   # Olimex ARM-USB-OCD-H: RISC-V JTAG
+   usbipd bind --hardware-id 0403:6015   # FT231X USB-UART bridge on the EV kit: serial console
    ```
+
+For the MAX78002EVKIT: the PICO's 10-pin cable goes to **JH8** (Arm SWD), the Olimex goes through its ARM-JTAG-20-10 adapter to **JH5** (RISC-V JTAG), and **CN2** is the USB-UART bridge (UART0 with JP20 installed, the default; UART1 with JP23). Power the kit from **J1** (5V) with **SW1** on. The PICO and the Olimex don't power the board.
 
 ## Every session
 

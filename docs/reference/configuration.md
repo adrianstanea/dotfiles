@@ -65,7 +65,7 @@ GitHub accounts and the rules that pick them ([explanation](../explanation/githu
 | `cfs.installerUrl` / `cfs.sha256` | Installer URL (`{version}` is replaced) and its pinned checksum; `"PENDING"` prints the value to pin |
 | `cfs.licenseUrl` | License terms the silent install accepts |
 | `cfs.mcpPort` | Fixed port of the CFS AI Debug Assistant (MCP) server, registered with Claude Code as `cfs-debug` |
-| `cfs.debugProbes[]` | `name`, `vid`, `pid` of each USB debug probe (EV kit DAPLink, Olimex ARM-USB-OCD-H), used by the udev rule and `adi-usb-attach` |
+| `cfs.debugProbes[]` | `name`, `vid`, `pid` of each USB debug probe or serial bridge (MAX32625PICO, Olimex ARM-USB-OCD-H, FT231X), used by the udev rule and `adi-usb-attach` |
 | `texlive.year` / `texlive.scheme` | TeX Live release and scheme |
 
 ### Not in `.chezmoidata`
