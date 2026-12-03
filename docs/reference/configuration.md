@@ -1,0 +1,61 @@
+# Feature flags and data files
+
+## Feature flags
+
+Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `[data.features]` in `~/.config/chezmoi/chezmoi.toml`. `install` answers every question with its default. See [Turn features on or off](../how-to/toggle-features.md).
+
+| Flag | Default | Effect | Platforms |
+| --- | --- | --- | --- |
+| `gitSource` | `true` | Build the latest stable Git into `/usr/local` on every apply | Linux (apt, dnf, pacman, zypper) |
+| `cliTools` | `true` | Install mise and the CLI toolset (replaces nvm) | Linux x86_64 / arm64 |
+| `fastfetch` | `true` | Install fastfetch; the greeting shows when it's installed | Linux x86_64 / arm64 |
+| `rmGuard` | `true` | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
+| `securityTools` | `true` | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
+| `copilotCli` | `true` | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
+| `cfs` | `false` | Silent install of CodeFusion Studio from `~/Downloads` | Linux |
+| `texlive` | `false` | TeX Live via the network installer (several GB) | Linux |
+| `ghostty` | `false` | `pacman -S ghostty` | Arch Linux |
+| `zsh` | `false` | `pacman -S zsh` (zsh is installed anyway by `run_once_before_install-zsh.sh`) | Arch Linux |
+| `unzip` | `false` | `pacman -S unzip` | Arch Linux |
+| `ghosttyService` | `false` | Enable Ghostty's user unit for `graphical-session.target` | Linux with systemd |
+
+Other values at the top level of `[data]`:
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `githubDefault` | `""` | Overrides `github.default` on this machine only |
+
+## Data files
+
+`home/.chezmoidata/*.yaml` are merged into the template data on every run. Editing them changes the rendered `run_onchange_` scripts, so the matching installers run again.
+
+### `github.yaml`
+
+GitHub accounts and the rules that pick them ([explanation](../explanation/github-accounts.md)).
+
+| Key | Meaning |
+| --- | --- |
+| `github.default` | Account used when no rule matches |
+| `github.accounts[].user` | GitHub login |
+| `github.accounts[].name` / `.email` | Commit identity (git and jj) |
+| `github.accounts[].dirs` | Directory trees owned by the account; longest match wins |
+| `github.accounts[].owners` | Repository owners (users/orgs) owned by the account; used outside the trees |
+
+### `tools.yaml`
+
+| Key | Meaning |
+| --- | --- |
+| `gh.minVersion` | Minimum gh version; older gh is upgraded (currently 2.90.0) |
+| `gh.extensions` | gh extensions to install (currently `github/gh-stack`) |
+| `uvTools[]` | `name` (PyPI), optional `python`, optional `spec` (for example `==1.2.3`) |
+
+### `packages.yaml`
+
+| Key | Meaning |
+| --- | --- |
+| `cfs.version` / `cfs.downloadPage` | CodeFusion Studio version and where to download it |
+| `texlive.year` / `texlive.scheme` | TeX Live release and scheme |
+
+### Not in `.chezmoidata`
+
+The CLI toolset list is `home/dot_config/mise/config.toml`, a real mise config, so `mise` commands read it directly.

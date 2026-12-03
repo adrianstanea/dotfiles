@@ -1,0 +1,89 @@
+# Security model: secrets, downloads and deletion
+
+A dotfiles repository is public by nature and runs code with your privileges on every machine. Three risks matter most:
+- **leaking secrets** into a repository;
+- **running something other than what you meant to download**;
+- **destroying work** that can't be recovered.
+
+## Secrets never enter the repository
+
+Secrets have dedicated, untracked homes: gh's `hosts.yml` for GitHub tokens, `~/.zshrc.secrets` (mode 600) for everything else, and `~/.gitconfig.local` for Git. The repository ignores these names twice, in `.gitignore` (Git) and `.chezmoiignore` (chezmoi), so neither tool can pick them up by accident. The templates that `run_once_create-local-settings.sh` writes are comment-only and never overwrite an existing file.
+
+Because mistakes happen anyway, leaks are caught in three independent layers:
+
+| Layer | Catches | Bypassed by |
+| --- | --- | --- |
+| pre-commit hook (gitleaks) | A secret in a staged change | `git commit --no-verify` |
+| CI (gitleaks + TruffleHog, also weekly on full history) | Anything that reached a push or PR, including `--no-verify` commits; TruffleHog also checks whether a credential is **live** | nothing, but it runs after the push |
+| GitHub push protection | Known token formats, rejected before they land | allow-listing in the UI |
+
+`.gitleaks.toml` adds two rules on top of the defaults: credentials embedded in URLs (`https://<user>:<token>@<host>`, `https://<token>@<host>`). These are a common leak path in Git remotes and scripts, and the default rules miss them when the token has no recognizable prefix.
+
+If a secret does get committed, **rotate it first**. Rewriting history doesn't help once it has been pushed.
+
+## Downloads are verified
+
+Installers fetch release binaries over HTTPS and **check a checksum before installing**:
+
+| Installer | Verification |
+| --- | --- |
+| mise | `SHASUMS256.txt` from the release |
+| Copilot CLI | `SHA256SUMS.txt` from the release |
+| fastfetch | The sha256 `digest` GitHub records for the release asset (the project publishes no checksum file); refuses to install if it's missing |
+| mise tools (aqua) | Checksums from the aqua registry, plus signatures where the project publishes them |
+| gh | Signed apt repository, or the release checksum file for the tarball |
+
+Some vendor installers are run as `curl | sh` (Oh My Zsh, uv, bun, cim, chezmoi's bootstrap). That trusts the vendor's HTTPS endpoint. It's the vendors' documented method, and each runs only once per machine.
+
+## Least privilege
+
+Everything that can live in `~/.local` does, so most installers never ask for sudo. The ones that do (zsh, Neovim into `/opt`, Git into `/usr/local`, distro packages) are listed in [chezmoi scripts](../reference/chezmoi-scripts.md). `wsl-cleanup` never runs sudo; it prints the privileged commands for you to review.
+
+## Secret scanning beyond this repository
+
+The same gitleaks check protects **every** repository on the machine, through a global, config-based Git hook (Git 2.54+). Older approaches each had a cost:
+
+- A global `core.hooksPath` disables every repository's own `.git/hooks`, and makes `pre-commit install` refuse to run.
+- A Git template directory only reaches new clones.
+
+Config-based hooks run alongside both, so work repositories with their own pre-commit setup keep working unchanged.
+
+The hook is a convenience layer, not a control: `--no-verify` skips it. Repositories that matter should still have CI scanning, as this one does.
+
+## Accidental deletion
+
+The most destructive everyday command is `rm -rf` with a wrong path, a stray space, or an empty variable (`rm -rf "$DIR/"`). AI agents running shell commands widen the risk. The rm guard is built around one question: **can this be restored?**
+
+- **Protected locations** (home, `~/git-repos` and its account directories, credential directories) can never be removed recursively, nor can any directory that contains them. That covers `rm -rf ~`, `rm -rf /home` and `rm -rf ~/git-repos/*`.
+- **Git work** is checked against what the remote can give back. A clean, pushed clone or ignored build output is restorable, so it may go. Uncommitted, untracked, stashed or unpushed work is not, so it may not.
+
+It is a `PATH` wrapper, not a shell alias, so scripts and agents launched from your shell get it too. It costs about 2 ms per call and adds nothing to non-recursive `rm`. `sudo` and absolute `/usr/bin/rm` calls bypass it on purpose, which leaves a deliberate escape hatch.
+
+## Scanning your projects
+
+`sec-scan` bundles scanners that cover different failure modes:
+
+- secrets: gitleaks, and trufflehog, which checks whether a credential is live;
+- vulnerable dependencies: osv-scanner, using the [OSV](https://osv.dev) database;
+- infrastructure and container misconfiguration: trivy;
+- shell bugs: shellcheck;
+- GitHub Actions weaknesses: actionlint and zizmor. Workflows are a common supply-chain entry point.
+
+All of them run locally and offline-capable, except trufflehog's verification and the databases' first download, and none needs an account.
+
+### Considered, not integrated
+
+These are worth adopting when a need appears:
+
+| Tool | Why you might add it |
+| --- | --- |
+| [Semgrep](https://github.com/semgrep/semgrep) | SAST rules for Python, C/C++, JS. Install with `uv tool install semgrep`; the best rules need a free account |
+| [grype](https://github.com/anchore/grype) / [syft](https://github.com/anchore/syft) | SBOM generation and image CVE scanning (overlaps with trivy) |
+| [age](https://github.com/FiloSottile/age) + [chezmoi encryption](https://www.chezmoi.io/user-guide/encryption/age/) | Commit **encrypted** secrets to this repo instead of keeping untracked files per machine |
+| [sops](https://github.com/getsops/sops) | Encrypted YAML/JSON secrets in project repositories |
+| SSH commit signing (`gpg.format = ssh`) | Verified commits on GitHub; needs a signing key per machine |
+| [cosign](https://github.com/sigstore/cosign) | Verify signed container images and release artifacts |
+
+## Further reading
+
+- [gitleaks](https://github.com/gitleaks/gitleaks) · [TruffleHog](https://github.com/trufflesecurity/trufflehog) · [GitHub push protection](https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations)
