@@ -36,6 +36,7 @@ nav = [
     { "GitHub and Git" = [
       "how-to/manage-github-accounts.md",
       "how-to/use-jj.md",
+      "how-to/write-commit-messages.md",
     ] },
     { "Safety and security" = [
       "how-to/guard-against-accidental-deletion.md",

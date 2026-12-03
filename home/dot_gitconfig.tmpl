@@ -78,6 +78,19 @@
 	event = pre-commit
 	command = "\"$HOME/.local/bin/git-secret-scan\""
 {{- end }}
+{{- if dig "features" "commitPolicy" true . }}
+
+# Commit message policy in every repository (~/.local/bin/git-commit-policy):
+# no Co-authored-by or AI attribution ever; `type(scope): Summary`, 72-column
+# lines and a Signed-off-by trailer unless the repo sets commitPolicy.format
+# to false. The sign-off is added from the per-directory identity.
+[hook "commit-policy-signoff"]
+	event = prepare-commit-msg
+	command = "\"$HOME/.local/bin/git-commit-policy\" sign"
+[hook "commit-policy"]
+	event = commit-msg
+	command = "\"$HOME/.local/bin/git-commit-policy\" check"
+{{- end }}
 
 [filter "lfs"]
 	process = git-lfs filter-process

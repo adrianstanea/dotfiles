@@ -57,10 +57,10 @@ l1
 ```bash
 cd ~/git-repos/adrianstanea/dotfiles
 git add home/dot_config/zsh/45-cli-tools.zsh
-git commit -m "Add l1 alias for one-per-line listings"
+git commit -m "feat(zsh): Add l1 alias for one-per-line listings"
 ```
 
-The pre-commit hook scans the change for secrets before the commit goes in.
+Before the commit goes in, the hooks scan the change for secrets and check the message against the [commit policy](../how-to/write-commit-messages.md): `type(scope): Summary`, no `Co-authored-by`, and a `Signed-off-by` that is added for you.
 
 ## 7. Update the docs
 

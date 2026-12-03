@@ -19,6 +19,8 @@
 | `[includeIf "hasconfig:remote.*.url:..."]` | | Per **owner** identity (HTTPS and SSH remotes) |
 | `[includeIf "gitdir:..."]` | | Per **directory** identity; comes after the owner rules, so it wins |
 | `[hook "secret-scan"]` | `event`, `command` | `pre-commit` → `~/.local/bin/git-secret-scan` (gitleaks on staged changes), in every repository; only with `features.securityTools` |
+| `[hook "commit-policy-signoff"]` | `event`, `command` | `prepare-commit-msg` → `git-commit-policy sign`: adds `Signed-off-by` from the directory's identity; only with `features.commitPolicy` |
+| `[hook "commit-policy"]` | `event`, `command` | `commit-msg` → `git-commit-policy check`: rejects messages that break the [commit policy](../how-to/write-commit-messages.md) |
 | `[filter "lfs"]`, `[lfs]` | | Git LFS, plus the `xet` custom transfer agent |
 | `[include]` | `path` | `~/.gitconfig.local` |
 
@@ -38,6 +40,16 @@ Oh My Zsh's git plugin adds shell aliases on top (`gst`, `gco`, …); see the [c
 | `~/.config/git/accounts/<account>.gitconfig` | `.chezmoitemplates/git-account.tmpl` | `[user] name/email` for one account |
 | `~/.config/git/gh-accounts.tsv` | `dot_config/git/gh-accounts.tsv.tmpl` | `kind<TAB>key<TAB>account` rows: `default`, `dir`, `owner` |
 | `~/.config/jj/config.toml` | `dot_config/jj/config.toml.tmpl` | jj `user` plus one `[[--scope]]` per account with `dirs` |
+
+## `git-commit-policy`
+
+Installed in `~/.local/bin`.
+
+| Command | Does |
+| --- | --- |
+| `sign <msg-file> [source]` | prepare-commit-msg: adds `Signed-off-by` (skipped for merges, squashes and opted-out repos) |
+| `check <msg-file>` | commit-msg: prints the reasons and exits 1 when the message breaks the policy |
+| `check-text` | Checks a message read from stdin |
 
 ## `git-credential-gh-account`
 

@@ -50,6 +50,10 @@ Config-based hooks run alongside both, so work repositories with their own pre-c
 
 The hook is a convenience layer, not a control: `--no-verify` skips it. Repositories that matter should still have CI scanning, as this one does.
 
+## Commit messages carry no AI attribution
+
+AI tools tend to add `Co-authored-by:` trailers or "Generated with …" lines to the commits they make. The global commit policy rejects both in every repository, so authorship stays with the person who signs off (`Signed-off-by`, added automatically). The same hook enforces the `type(scope): Summary` format from the ai-config project, so history stays uniform and reviewable. Repositories with an established convention of their own opt out of the format, but not of the co-author ban.
+
 ## Accidental deletion
 
 The most destructive everyday command is `rm -rf` with a wrong path, a stray space, or an empty variable (`rm -rf "$DIR/"`). AI agents running shell commands widen the risk. The rm guard is built around one question: **can this be restored?**

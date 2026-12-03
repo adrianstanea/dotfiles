@@ -10,6 +10,7 @@ Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `
 | `cliTools` | `true` | Install mise and the CLI toolset (replaces nvm) | Linux x86_64 / arm64 |
 | `fastfetch` | `true` | Install fastfetch; the greeting shows when it's installed | Linux x86_64 / arm64 |
 | `rmGuard` | `true` | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
+| `commitPolicy` | `true` | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
 | `securityTools` | `true` | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
 | `copilotCli` | `true` | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
 | `cfs` | `false` | Silent install of CodeFusion Studio from `~/Downloads` | Linux |
@@ -18,6 +19,12 @@ Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `
 | `zsh` | `false` | `pacman -S zsh` (zsh is installed anyway by `run_once_before_install-zsh.sh`) | Arch Linux |
 | `unzip` | `false` | `pacman -S unzip` | Arch Linux |
 | `ghosttyService` | `false` | Enable Ghostty's user unit for `graphical-session.target` | Linux with systemd |
+
+Per-repository Git setting (not chezmoi data):
+
+| Setting | Effect |
+| --- | --- |
+| `git config commitPolicy.format false` | This repository keeps its own message convention: no format checks and no automatic sign-off. The co-author ban stays |
 
 Other values at the top level of `[data]`:
 

@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# Commit message policy for every repository (features.commitPolicy), wired up
+# as config-based Git hooks in ~/.gitconfig (Git 2.54+). Mirrors the policy of
+# the datax-rt-framework-ai-config repository.
+#
+#   git-commit-policy sign <msg-file> [source] [sha]   prepare-commit-msg: add Signed-off-by
+#   git-commit-policy check <msg-file>                 commit-msg: reject violations
+#   git-commit-policy check-text                       check a message on stdin
+#
+# Always enforced, in every repository:
+#   - no Co-authored-by trailers (human or AI) and no AI attribution lines
+#     such as "Generated with Claude Code"
+#
+# Enforced unless the repository opts out with `git config commitPolicy.format false`:
+#   - subject `type(scope): Summary` or `type: Summary`: lowercase type, a real
+#     scope, capitalized imperative summary, no trailing punctuation, <= 72 chars
+#   - one blank line after the subject, no duplicated blank lines
+#   - body lines <= 72 chars, no trailing whitespace
+#   - a `Signed-off-by: Name <email>` trailer in the final trailer block
+#     (added automatically by `sign`)
+#
+# Git-generated subjects (Merge, Revert, fixup!/squash!/amend!) skip the format
+# checks. Bypass once on purpose: git commit --no-verify.
+set -uo pipefail
+
+usage() { sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; }
+
+format_enabled() {
+  [[ $(git config --bool commitPolicy.format 2>/dev/null) != false ]]
+}
+
+identity() {
+  local ident
+  ident=$(git var GIT_COMMITTER_IDENT 2>/dev/null) || return 1
+  printf '%s\n' "${ident% *}" | sed 's/ [0-9]*$//'   # drop "<timestamp> <tz>"
+}
+
+cmd_sign() {
+  local file=$1 source=${2:-}
+  [[ -f $file ]] || return 0
+  format_enabled || return 0
+  case $source in merge | squash) return 0 ;; esac
+  local who
+  who=$(identity) || return 0
+  git interpret-trailers --in-place --if-exists addIfDifferent \
+    --trailer "Signed-off-by: $who" "$file"
+}
+
+# Reads the message on stdin, prints one reason per line, returns 1 on failure.
+check_message() {
+  local -a lines=() reasons=()
+  local line in_scissors=0
+  while IFS= read -r line || [[ -n $line ]]; do
+    [[ $line == '# ------------------------ >8 ------------------------' ]] && in_scissors=1
+    ((in_scissors)) && continue
+    [[ $line =~ ^[[:space:]]*# ]] && continue
+    lines+=("$line")
+  done
+  while ((${#lines[@]})) && [[ -z ${lines[-1]} ]]; do unset 'lines[-1]'; done
+
+  local -i n=${#lines[@]} i
+  if ((n == 0)) || [[ -z ${lines[0]} ]]; then
+    echo "commit message must have a subject"
+    return 1
+  fi
+
+  # Always: no co-authors, no AI attribution.
+  for ((i = 0; i < n; i++)); do
+    shopt -s nocasematch
+    if [[ ${lines[i]} =~ ^[[:space:]]*co-authored-by[[:space:]]*: ]]; then
+      reasons+=("line $((i + 1)): Co-authored-by trailers are forbidden")
+    elif [[ ${lines[i]} =~ generated[[:space:]]+(with|by)[[:space:]].*(claude|copilot|chatgpt|openai|codex|cursor|gemini|aider|windsurf|\ ai\b|\[ai\]) ]]; then
+      reasons+=("line $((i + 1)): AI attribution lines are forbidden")
+    fi
+    shopt -u nocasematch
+  done
+
+  local subject=${lines[0]}
+  local generated=0
+  [[ $subject =~ ^(Merge\ |Revert\ \"|fixup!\ |squash!\ |amend!\ ) ]] && generated=1
+
+  if format_enabled && ((!generated)); then
+    local re='^([a-z][a-z0-9-]*)(\(([a-z0-9][a-z0-9._/-]*)\))?: ([^[:space:]].*)$'
+    if [[ $subject =~ $re ]]; then
+      local scope=${BASH_REMATCH[3]} summary=${BASH_REMATCH[4]}
+      [[ -n $scope && $scope =~ ^(commit|pr|stage)[0-9]*$ ]] &&
+        reasons+=("scope must describe the changed area, not a workflow placeholder")
+      [[ ${summary:0:1} =~ [A-Z] ]] || reasons+=("subject summary must be capitalized")
+      [[ $summary =~ ^(Added|Adds|Changed|Changes|Disabled|Disables|Documented|Documents|Enabled|Enables|Fixed|Fixes|Improved|Improves|Migrated|Migrates|Refactored|Refactors|Removed|Removes|Supported|Supports|Updated|Updates)([^[:alnum:]]|$) ]] &&
+        reasons+=("subject summary must use the imperative mood (Add, Fix, Update, ...)")
+      [[ ${summary: -1} =~ [.!?\;,:] ]] && reasons+=("subject must not end with punctuation")
+    else
+      reasons+=("subject must use 'type(scope): Summary' or 'type: Summary'")
+    fi
+    ((${#subject} > 72)) && reasons+=("subject is ${#subject} characters; maximum is 72")
+
+    if ((n > 1)) && [[ -n ${lines[1]} ]]; then
+      reasons+=("subject and body/trailers must be separated by one blank line")
+    fi
+    for ((i = 1; i < n - 1; i++)); do
+      if [[ -z ${lines[i]} && -z ${lines[i + 1]} ]]; then
+        reasons+=("blank lines between message sections must not be duplicated")
+        break
+      fi
+    done
+
+    local signoff_re='^Signed-off-by: .+ <[^<>[:space:]@]+@[^<>[:space:]@]+>$'
+    for ((i = 1; i < n; i++)); do
+      if ((${#lines[i]} > 72)) && ! [[ ${lines[i]} =~ $signoff_re ]]; then
+        reasons+=("line $((i + 1)) exceeds 72 characters")
+      fi
+      [[ ${lines[i]} != "${lines[i]%"${lines[i]##*[![:space:]]}"}" ]] &&
+        reasons+=("line $((i + 1)) has trailing whitespace")
+    done
+
+    local last_blank=0 has_signoff=0
+    for ((i = 0; i < n; i++)); do [[ -z ${lines[i]} ]] && last_blank=$i; done
+    if ((last_blank > 0)); then
+      for ((i = last_blank + 1; i < n; i++)); do
+        [[ ${lines[i]} =~ $signoff_re ]] && has_signoff=1
+      done
+    fi
+    ((has_signoff)) ||
+      reasons+=("a valid 'Signed-off-by: Name <email>' is required in the final trailer block")
+  fi
+
+  ((${#reasons[@]} == 0)) && return 0
+  printf '%s\n' "${reasons[@]}"
+  return 1
+}
+
+cmd_check() {
+  local file=$1 out
+  [[ -f $file ]] || return 0
+  if out=$(check_message <"$file"); then
+    return 0
+  fi
+  {
+    echo "commit-policy: commit rejected:"
+    printf '  - %s\n' "${out//$'\n'/$'\n'  - }"
+    echo
+    echo "  Format: type(scope): Summary   (e.g. 'fix(zsh): Load local.zsh before the greeting')"
+    echo "  Your message was saved; reuse it with: git commit -e -F \"$(git rev-parse --git-dir)/COMMIT_EDITMSG\""
+    echo "  Repo with another convention: git config commitPolicy.format false (co-author ban stays)"
+  } >&2
+  return 1
+}
+
+case ${1:-} in
+  sign) shift; cmd_sign "$@" ;;
+  check) shift; cmd_check "$@" ;;
+  check-text) check_message ;;
+  -h | --help | "") usage ;;
+  *) echo "git-commit-policy: unknown command: $1" >&2; usage >&2; exit 2 ;;
+esac

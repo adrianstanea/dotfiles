@@ -38,6 +38,7 @@ Short recipes for when you already know what you want.
 **GitHub and Git**
 - [Add a GitHub account or directory tree](how-to/manage-github-accounts.md)
 - [Use jj in an existing Git repository](how-to/use-jj.md)
+- [Write commits that pass the commit policy](how-to/write-commit-messages.md)
 
 **Safety and security**
 - [Guard against accidental deletion](how-to/guard-against-accidental-deletion.md)

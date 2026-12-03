@@ -9,6 +9,9 @@
 {{- if not (dig "features" "rmGuard" true .) }}
 .local/bin/rm
 {{- end }}
+{{- if not (dig "features" "commitPolicy" true .) }}
+.local/bin/git-commit-policy
+{{- end }}
 {{- if not (dig "features" "securityTools" true .) }}
 .local/bin/git-secret-scan
 .local/bin/sec-scan

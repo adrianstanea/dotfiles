@@ -8,7 +8,7 @@ In this tutorial you make changes in a throwaway repository and see how the Git 
 mkdir -p /tmp/git-playground && cd /tmp/git-playground
 git init -q
 printf 'def greet(name):\n    return "hi " + name\n' > app.py
-git add app.py && git commit -qm "Add greet"
+git add app.py && git commit -qm "feat: Add greet"
 ```
 
 ## 2. See a diff with delta
@@ -56,7 +56,7 @@ The panels on the left are Status, Files, Branches, Commits and Stash. Try:
 | `?` | Show every key for the current panel |
 | `q` | Quit |
 
-Stage `app.py`, commit it with the message `Add punctuation`, and quit. Run `git log --oneline` to see both commits.
+Stage `app.py`, commit it with the message `feat: Add punctuation`, and quit. Every commit must follow the [commit policy](../how-to/write-commit-messages.md); lazygit shows the hook's error if it doesn't. Run `git log --oneline` to see both commits.
 
 ## 6. See which GitHub account applies
 
@@ -79,7 +79,7 @@ jj git init --colocate      # use jj and git side by side in this repo
 jj                          # same as `jj log`: the commit graph
 echo '# playground' > README.md
 jj st                       # the working-copy commit already contains README.md
-jj describe -m "Add README" # name the current change
+jj describe -m "docs: Add README"   # name the current change
 jj new                      # start a new, empty change on top
 jj log
 ```

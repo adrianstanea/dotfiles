@@ -28,6 +28,7 @@
 | `dot_config/git/gh-accounts.tsv.tmpl` | `~/.config/git/gh-accounts.tsv` | Rules for the credential helper |
 | `dot_local/bin/executable_git-credential-gh-account` | `~/.local/bin/git-credential-gh-account` | Per-directory GitHub credentials |
 | `dot_local/bin/executable_rm` | `~/.local/bin/rm` | [rm guard](../how-to/guard-against-accidental-deletion.md) (`rmGuard`) |
+| `dot_local/bin/executable_git-commit-policy` | `~/.local/bin/git-commit-policy` | [Commit policy](../how-to/write-commit-messages.md) (`commitPolicy`) |
 | `dot_local/bin/executable_git-secret-scan` | `~/.local/bin/git-secret-scan` | Global commit hook (`securityTools`) |
 | `dot_local/bin/executable_sec-scan` | `~/.local/bin/sec-scan` | [Project security scan](../how-to/scan-for-security-issues.md) (`securityTools`) |
 | `dot_local/bin/executable_wsl-cleanup` | `~/.local/bin/wsl-cleanup` | [Disk cleanup](wsl-cleanup.md) |
