@@ -9,7 +9,7 @@ Every installer in `home/`, in the order chezmoi runs them: `before_` scripts, t
 | `run_once_before_install-zsh.sh` | once, first | none | Installs zsh (apt, dnf, pacman, zypper, apk) | yes |
 | `run_once_create-local-settings.sh` | once | none | Creates the untracked `~/.zshrc.secrets`, `local.zsh` and `~/.gitconfig.local` templates if missing | no |
 | `run_once_install-bun.sh` | once | none | Installs the required `unzip` package, then bun into `~/.bun` | only if `unzip` is missing |
-| `run_once_install-cfs.sh.tmpl` | once | `cfs` | CodeFusion Studio silent install from `~/Downloads` | no |
+| `run_onchange_install-cfs.sh.tmpl` | on change of `cfs` | `cfs` | Downloads CodeFusion Studio, checks `cfs.sha256`, installs it silently | for apt prerequisites |
 | `run_once_install-cim.sh` | once | none | cim into `~/.local/bin`; lists missing prerequisites | no |
 | `run_onchange_install-copilot-cli.sh.tmpl` | on change | `copilotCli` | Latest Copilot CLI, checksum verified | no |
 | `run_onchange_install-fastfetch.sh.tmpl` | on change | `fastfetch` | Latest fastfetch, sha256 from the GitHub release digest | no |
@@ -23,6 +23,7 @@ Every installer in `home/`, in the order chezmoi runs them: `before_` scripts, t
 | `run_once_before_00-fix-home-ownership.sh` | once, first | none | `sudo chown -R` on `~/.local` and `~/.config` only if another user owns files there (some container images) | only then |
 | `run_once_install-uv.sh` | once | none | uv into `~/.local/bin` | no |
 | `run_after_install-git-source.sh.tmpl` | **always** | `gitSource` | `scripts/install-git-from-source`; rebuilds only when the version differs | yes |
+| `run_onchange_after_configure-cfs.sh.tmpl` | on change of `cfs` | `cfs`, Linux | CFS VS Code extension in the VS Code server, MCP port settings, `cfs-debug` in Claude Code, DAPLink udev rule | for the udev rule |
 | `run_onchange_after_enable-ghostty-service.sh.tmpl` | on change | `ghosttyService` | `systemctl --user enable` Ghostty's unit | no |
 | `run_onchange_after_install-extra-packages.sh.tmpl` | on change | `ghostty`, `zsh`, `unzip`, `aiTooling` | `pacman -S --needed` on Arch; on apt systems only `stow` (`aiTooling`) | yes |
 | `run_onchange_after_install-external-skills.sh.tmpl` | on change of `externalSkills` | `aiTooling` | `gh skill install … --scope user` for each entry (gh 2.90+) | no |

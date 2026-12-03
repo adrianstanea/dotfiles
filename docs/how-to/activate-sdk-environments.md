@@ -6,7 +6,7 @@ SDK environments are heavy and change `PATH`, so they are **not** loaded at star
 | --- | --- | --- |
 | `ros2-env` | ROS 2 Humble, plus ros2/colcon completion | `/opt/ros/humble/local_setup.zsh` and `register-python-argcomplete3` |
 | `zephyr-env` | Zephyr (`zephyr-env.sh`), the SDK venv and the bundled tools on `PATH` | `$ZEPHYR_BASE` (default `~/analog/cfs/1.1.0/SDK/zephyr/zephyr`) |
-| `cfs-env` | CodeFusion Studio's `cfsutil` and its tools on `PATH` | `$CFS_HOME` (default `~/analog/cfs/2.3.0`) |
+| `cfs-env` | CodeFusion Studio's `cfsutil` and its tools on `PATH` | `$CFS_HOME` (default: the newest `~/analog/cfs/<version>`) |
 | `maxim-env` | The Maxim SDK `setenv.sh` | `$MAXIM_PATH` (default `~/MaximSDK`) |
 
 Each command prints a clear error and changes nothing when its SDK is missing.
@@ -24,14 +24,15 @@ export ZEPHYR_BASE=~/zephyrproject/zephyr
 
 ## Install CodeFusion Studio
 
-The installer needs a myAnalog login, so it can't be downloaded automatically.
+Turn on `features.cfs` ([how](toggle-features.md)) and run `chezmoi apply`:
 
-1. Download the version from `home/.chezmoidata/packages.yaml` (currently 2.3.0) from the [CodeFusion Studio install page](https://developer.analog.com/docs/codefusion-studio/latest/user-guide/installation/install-cfs/).
-2. Save it as `~/Downloads/CodeFusionStudio_2.3.0.run`.
-3. Turn on `features.cfs` ([how](toggle-features.md)) and run `chezmoi apply`. The installer runs silently and accepts the license.
-4. Install the VS Code extension it prints, then run `cfs-env`.
+- It downloads the version in `home/.chezmoidata/packages.yaml` (currently 2.4.0) and checks it against `cfs.sha256`.
+- It installs it silently, accepting the license.
+- It also sets up the VS Code extension and the Claude Code debug server.
 
-To move to a new version, change `cfs.version` in `packages.yaml` and point `CFS_HOME` at it.
+See [Debug ADI boards from WSL](debug-adi-boards-from-wsl.md).
+
+To move to a new version, change `cfs.version` and `cfs.sha256` in `packages.yaml`. `cfs-env` picks the newest installed version unless `CFS_HOME` is set.
 
 ## Use project-specific tools with an SDK
 

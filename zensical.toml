@@ -44,6 +44,7 @@ nav = [
     ] },
     { "Embedded and SDKs" = [
       "how-to/activate-sdk-environments.md",
+      "how-to/debug-adi-boards-from-wsl.md",
     ] },
     { "Maintenance" = [
       "how-to/reclaim-wsl-disk-space.md",

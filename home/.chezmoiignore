@@ -21,3 +21,6 @@
 .local/bin/git-secret-scan
 .local/bin/sec-scan
 {{- end }}
+{{- if not (dig "features" "cfs" false .) }}
+.local/bin/adi-usb-attach
+{{- end }}

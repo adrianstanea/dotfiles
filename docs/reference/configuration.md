@@ -14,7 +14,7 @@ Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `
 | `securityTools` | `true` | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
 | `aiTooling` | `true` | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
 | `copilotCli` | `true` | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
-| `cfs` | `false` | Silent install of CodeFusion Studio from `~/Downloads` | Linux |
+| `cfs` | `false` | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a DAPLink udev rule and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
 | `texlive` | `false` | TeX Live via the network installer (several GB) | Linux |
 | `ghostty` | `false` | `pacman -S ghostty` | Arch Linux |
 | `zsh` | `false` | `pacman -S zsh` (zsh is installed anyway by `run_once_before_install-zsh.sh`) | Arch Linux |
@@ -61,7 +61,11 @@ GitHub accounts and the rules that pick them ([explanation](../explanation/githu
 
 | Key | Meaning |
 | --- | --- |
-| `cfs.version` / `cfs.downloadPage` | CodeFusion Studio version and where to download it |
+| `cfs.version` / `cfs.downloadPage` | CodeFusion Studio version and its install guide |
+| `cfs.installerUrl` / `cfs.sha256` | Installer URL (`{version}` is replaced) and its pinned checksum; `"PENDING"` prints the value to pin |
+| `cfs.licenseUrl` | License terms the silent install accepts |
+| `cfs.mcpPort` | Fixed port of the CFS AI Debug Assistant (MCP) server, registered with Claude Code as `cfs-debug` |
+| `cfs.daplink.vid` / `.pid` | USB ID of the EV kits' onboard DAPLink, used by the udev rule and `adi-usb-attach` |
 | `texlive.year` / `texlive.scheme` | TeX Live release and scheme |
 
 ### Not in `.chezmoidata`

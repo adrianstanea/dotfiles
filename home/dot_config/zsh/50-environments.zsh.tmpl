@@ -38,7 +38,9 @@ setup_zephyr() {
 }
 
 setup_CFS() {
-  export CFS_HOME=${CFS_HOME:-$HOME/analog/cfs/2.3.0}
+  # Default: the newest version installed under ~/analog/cfs (numeric sort, descending).
+  local -a installed=($HOME/analog/cfs/<->.<->.<->(N/nOn))
+  export CFS_HOME=${CFS_HOME:-${installed[1]:-$HOME/analog/cfs/{{ .cfs.version }}}}
   [[ -d $CFS_HOME ]] || { print "CodeFusion Studio not found: $CFS_HOME" >&2; return 1; }
 
   zsh_add_path "$CFS_HOME/Utils/cfsutil/bin"

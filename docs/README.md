@@ -46,6 +46,7 @@ Short recipes for when you already know what you want.
 
 **Embedded and SDKs**
 - [Activate ROS 2, Zephyr, CodeFusion Studio or the Maxim SDK](how-to/activate-sdk-environments.md)
+- [Debug ADI boards from WSL with CodeFusion Studio and Claude Code](how-to/debug-adi-boards-from-wsl.md)
 
 **Maintenance**
 - [Reclaim disk space on WSL2](how-to/reclaim-wsl-disk-space.md)

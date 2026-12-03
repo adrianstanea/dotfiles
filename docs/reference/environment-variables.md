@@ -51,7 +51,7 @@ Read by the activation commands in `50-environments.zsh`; set them to use anothe
 
 | Variable | Default |
 | --- | --- |
-| `CFS_HOME` | `~/analog/cfs/2.3.0` |
+| `CFS_HOME` | newest `~/analog/cfs/<version>` |
 | `ZEPHYR_BASE` | `~/analog/cfs/1.1.0/SDK/zephyr/zephyr` |
 | `ZEPHYR_SDK_INSTALL_DIR` | `~/analog/cfs/1.1.0/Tools/zephyr-sdk` |
 | `MAXIM_PATH` / `MAXIM_LIBRARIES` | `~/MaximSDK` / `$MAXIM_PATH/Libraries` |

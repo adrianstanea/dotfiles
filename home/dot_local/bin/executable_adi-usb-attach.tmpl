@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Attach an ADI EV kit's onboard DAPLink (CMSIS-DAP debugger + serial console) to this WSL
+# distro with usbipd-win, so OpenOCD, the CFS debugger and the serial console see it.
+#
+# Never runs anything elevated: when the device is not shared yet, it prints the one-time
+# `usbipd bind` command to run in an administrator terminal on Windows.
+set -euo pipefail
+
+hwid="${ADI_USB_HWID:-{{ .cfs.daplink.vid }}:{{ .cfs.daplink.pid }}}"
+
+usage() {
+  cat <<USAGE
+Usage: ${0##*/} [--auto] [--detach] [--hwid VID:PID]
+
+Attach the ADI DAPLink debug probe ($hwid) to WSL with usbipd-win.
+
+Options:
+  --auto        Re-attach automatically after an unplug or reset (keeps running)
+  --detach      Detach the device from WSL instead
+  --hwid ID     Another VID:PID (default $hwid, or \$ADI_USB_HWID)
+  -h, --help    Show this help
+USAGE
+}
+
+auto=0 detach=0
+while (($#)); do
+  case "$1" in
+    --auto) auto=1 ;;
+    --detach) detach=1 ;;
+    --hwid) hwid="$2"; shift ;;
+    -h | --help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+  shift
+done
+
+if [[ -z "${WSL_DISTRO_NAME:-}" ]]; then
+  echo "${0##*/}: not running in WSL; plug the board in directly." >&2
+  exit 1
+fi
+
+usbipd=""
+for candidate in usbipd.exe "/mnt/c/Program Files/usbipd-win/usbipd.exe"; do
+  if command -v "$candidate" >/dev/null 2>&1 || [[ -x "$candidate" ]]; then
+    usbipd="$candidate"
+    break
+  fi
+done
+if [[ -z "$usbipd" ]]; then
+  echo "usbipd-win not found. On Windows run: winget install --exact dorssel.usbipd-win" >&2
+  exit 1
+fi
+
+line="$("$usbipd" list 2>/dev/null | tr -d '\r' | grep -i " ${hwid} " | head -1 || true)"
+if [[ -z "$line" ]]; then
+  echo "No device $hwid is connected to Windows. Plug in the board's debug USB port." >&2
+  exit 1
+fi
+busid="$(awk '{print $1}' <<<"$line")"
+
+if ((detach)); then
+  "$usbipd" detach --hardware-id "$hwid"
+  echo "Detached $hwid (bus $busid) from WSL."
+  exit 0
+fi
+
+case "$line" in
+  *"Not shared"*)
+    cat >&2 <<EOF
+Device $hwid (bus $busid) is not shared yet. Once, in an administrator terminal on Windows, run:
+  usbipd bind --hardware-id $hwid
+then run ${0##*/} again.
+EOF
+    exit 1
+    ;;
+  *Attached*)
+    echo "Device $hwid (bus $busid) is already attached to WSL."
+    ;;
+  *)
+    if ((auto)); then
+      echo "Attaching $hwid (bus $busid) and re-attaching after resets; Ctrl+C to stop."
+      exec "$usbipd" attach --wsl --auto-attach --hardware-id "$hwid"
+    fi
+    "$usbipd" attach --wsl --hardware-id "$hwid"
+    echo "Attached $hwid (bus $busid) to WSL."
+    ;;
+esac
+
+sleep 1
+ls /dev/ttyACM* 2>/dev/null | sed 's/^/Serial console: /' || true

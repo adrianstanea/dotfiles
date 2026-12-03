@@ -1,0 +1,75 @@
+{{- if .features.cfs -}}
+#!/usr/bin/env bash
+# Install CodeFusion Studio silently. Re-runs when cfs.* in .chezmoidata/packages.yaml changes,
+# so bumping cfs.version installs the new release next to the old one.
+set -euo pipefail
+
+cfs_version="{{ .cfs.version }}"
+cfs_sha256="{{ .cfs.sha256 }}"
+cfs_url="{{ .cfs.installerUrl | replace "{version}" .cfs.version }}"
+cfs_home="$HOME/analog/cfs/$cfs_version"
+installer_name="CodeFusionStudio_${cfs_version}.run"
+installer_path="$HOME/Downloads/$installer_name"
+
+if [[ -d "$cfs_home" ]]; then
+  echo "CodeFusion Studio $cfs_version already installed at $cfs_home."
+  exit 0
+fi
+
+mkdir -p "$HOME/Downloads"
+if [[ ! -r "$installer_path" ]]; then
+  echo "Downloading CodeFusion Studio $cfs_version (about 500 MB)..."
+  # download.analog.com sits behind Akamai, which stalls clients without a browser User-Agent.
+  curl -fL --retry 3 -A "Mozilla/5.0 (X11; Linux x86_64)" \
+    -o "$installer_path.part" "$cfs_url" || {
+    cat >&2 <<EOF
+Download failed: $cfs_url
+Download it from {{ .cfs.downloadPage }}, save it as
+  $installer_path
+and run "chezmoi apply" again.
+EOF
+    rm -f "$installer_path.part"
+    exit 1
+  }
+  mv "$installer_path.part" "$installer_path"
+fi
+
+actual_sha256="$(sha256sum "$installer_path" | cut -d' ' -f1)"
+if [[ "$cfs_sha256" == "PENDING" || -z "$cfs_sha256" ]]; then
+  echo "No cfs.sha256 pinned. Recorded checksum, set it in .chezmoidata/packages.yaml:" >&2
+  echo "  sha256: \"$actual_sha256\"" >&2
+elif [[ "$actual_sha256" != "$cfs_sha256" ]]; then
+  echo "Checksum mismatch for $installer_path" >&2
+  echo "  expected $cfs_sha256" >&2
+  echo "  actual   $actual_sha256" >&2
+  echo "Delete the file to download it again, or update cfs.sha256 for a new release." >&2
+  exit 1
+fi
+
+# Runtime libraries the Qt-based installer needs (from the CFS install guide).
+if command -v apt-get >/dev/null 2>&1; then
+  needed=(libfontconfig1 libdbus-1-3 libxcb-cursor0 libxcb-icccm4 libxcb-image0
+    libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0
+    libxkbcommon-x11-0 libgl1)
+  missing=()
+  for pkg in "${needed[@]}"; do
+    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed" || missing+=("$pkg")
+  done
+  if ((${#missing[@]})); then
+    echo "Installing CFS installer prerequisites: ${missing[*]}"
+    sudo apt-get install -y "${missing[@]}"
+  fi
+fi
+
+chmod +x "$installer_path"
+
+# --am: accept all installer messages, --al: accept the license, -c: non-interactive.
+# Turning on features.cfs is the license acceptance; the terms for each version are at:
+echo "Installing CodeFusion Studio $cfs_version and accepting its license:"
+echo "  {{ .cfs.licenseUrl }}"
+# The installer's default target is $HOME/analog/cfs/<version>, which cfs_home expects.
+"$installer_path" install --am --al -c
+
+echo "CodeFusion Studio $cfs_version installed at $cfs_home."
+echo "Activate the environment in a shell with: cfs-env"
+{{- end }}

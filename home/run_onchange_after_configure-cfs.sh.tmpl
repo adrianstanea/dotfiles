@@ -1,0 +1,105 @@
+{{- if and .features.cfs (eq .chezmoi.os "linux") -}}
+#!/usr/bin/env bash
+# Wire CodeFusion Studio into VS Code (WSL remote or native), Claude Code and USB debugging:
+#   1. install the CFS extension bundled with the installed SDK into VS Code on this machine;
+#   2. give the CFS AI Debug Assistant (MCP) server a fixed port and start it on activation;
+#   3. register that server with Claude Code (user scope) as "cfs-debug";
+#   4. let OpenOCD and the serial console open the EV kit's DAPLink without sudo.
+# Re-runs when cfs.* in .chezmoidata/packages.yaml changes. Every step is idempotent.
+set -euo pipefail
+
+cfs_version="{{ .cfs.version }}"
+cfs_home="$HOME/analog/cfs/$cfs_version"
+mcp_port="{{ .cfs.mcpPort }}"
+mcp_url="http://localhost:${mcp_port}/mcp"
+daplink_vid="{{ .cfs.daplink.vid }}"
+daplink_pid="{{ .cfs.daplink.pid }}"
+export PATH="$HOME/.local/bin:$PATH"
+
+if [[ ! -d "$cfs_home" ]]; then
+  echo "CodeFusion Studio $cfs_version is not installed at $cfs_home; skipping its configuration." >&2
+  exit 0
+fi
+
+# --- 1. VS Code extension -------------------------------------------------------------------
+# In WSL the extension must live in the VS Code *server* (~/.vscode-server), where the
+# extension host, the debugger and the usbipd-attached probe are. `code` on PATH in WSL is the
+# Windows CLI and would install it on the Windows side instead.
+vsix="$(ls "$cfs_home"/VSCode/*.vsix 2>/dev/null | head -1 || true)"
+# Newest VS Code server build on this machine (one directory per VS Code commit).
+vscode_cli="$(ls -td "$HOME"/.vscode-server/bin/*/bin/code-server 2>/dev/null | head -1 || true)"
+if [[ -z "$vscode_cli" ]] && command -v code >/dev/null 2>&1 && [[ "$(command -v code)" != /mnt/* ]]; then
+  vscode_cli="$(command -v code)"
+fi
+
+if [[ -z "$vsix" ]]; then
+  echo "No VS Code extension (.vsix) found in $cfs_home/VSCode; skipping the extension." >&2
+elif [[ -z "$vscode_cli" ]]; then
+  echo "VS Code (server) not found. Open this machine in VS Code once, then run 'chezmoi apply'." >&2
+else
+  echo "Installing $(basename "$vsix") with $vscode_cli"
+  "$vscode_cli" --install-extension "$vsix" --force
+fi
+
+# --- 2. VS Code machine settings for the MCP server ------------------------------------------
+# Machine settings of the VS Code server; native Linux uses the user settings instead.
+if [[ -d "$HOME/.vscode-server" ]]; then
+  settings="$HOME/.vscode-server/data/Machine/settings.json"
+else
+  settings="$HOME/.config/Code/User/settings.json"
+fi
+mkdir -p "$(dirname "$settings")"
+python3 - "$settings" "$mcp_port" <<'PY'
+import json, sys, pathlib
+path, port = pathlib.Path(sys.argv[1]), int(sys.argv[2])
+wanted = {"cfs.mcp.port": port, "cfs.mcp.runOnActivation": True}
+try:
+    data = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+except json.JSONDecodeError:
+    print(f"{path} has comments or is not plain JSON; add these settings by hand: {wanted}",
+          file=sys.stderr)
+    sys.exit(0)
+if all(data.get(k) == v for k, v in wanted.items()):
+    print(f"CFS MCP settings already set in {path}.")
+else:
+    data.update(wanted)
+    path.write_text(json.dumps(data, indent=4) + "\n")
+    print(f"Set {', '.join(wanted)} in {path}.")
+PY
+
+# --- 3. Claude Code registration ---------------------------------------------------------------
+if command -v claude >/dev/null 2>&1; then
+  current="$(claude mcp get cfs-debug 2>/dev/null || true)"
+  if grep -qF "$mcp_url" <<<"$current"; then
+    echo "Claude Code MCP server cfs-debug already points at $mcp_url."
+  else
+    [[ -n "$current" ]] && claude mcp remove --scope user cfs-debug >/dev/null 2>&1 || true
+    claude mcp add --scope user --transport http cfs-debug "$mcp_url"
+  fi
+else
+  echo "Claude Code not found; register the server later with:" >&2
+  echo "  claude mcp add --scope user --transport http cfs-debug $mcp_url" >&2
+fi
+
+# --- 4. udev rule for the DAPLink debug probe ---------------------------------------------------
+rule_file=/etc/udev/rules.d/60-adi-daplink.rules
+rule_content="# ADI MAX EV kit onboard DAPLink (CMSIS-DAP): OpenOCD and the serial console without sudo.
+# Managed by chezmoi (run_onchange_after_configure-cfs.sh.tmpl).
+SUBSYSTEM==\"usb\", ATTR{idVendor}==\"${daplink_vid}\", ATTR{idProduct}==\"${daplink_pid}\", MODE=\"0660\", GROUP=\"plugdev\"
+KERNEL==\"hidraw*\", ATTRS{idVendor}==\"${daplink_vid}\", ATTRS{idProduct}==\"${daplink_pid}\", MODE=\"0660\", GROUP=\"plugdev\"
+SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"${daplink_vid}\", ATTRS{idProduct}==\"${daplink_pid}\", MODE=\"0660\", GROUP=\"plugdev\""
+if [[ -r "$rule_file" ]] && [[ "$(cat "$rule_file")" == "$rule_content" ]]; then
+  echo "udev rule $rule_file is up to date."
+elif command -v udevadm >/dev/null 2>&1; then
+  echo "Writing $rule_file (needs sudo)"
+  printf '%s\n' "$rule_content" | sudo tee "$rule_file" >/dev/null
+  sudo udevadm control --reload-rules
+  sudo udevadm trigger
+  id -nG | grep -qw plugdev || echo "Add yourself to plugdev: sudo usermod -aG plugdev $USER" >&2
+else
+  echo "udevadm not found; the DAPLink will need sudo for OpenOCD." >&2
+fi
+
+echo "CFS is configured. In a WSL shell run 'adi-usb-attach' to attach the board, open VS Code,"
+echo "and check with 'claude mcp list' that cfs-debug is connected."
+{{- end }}
