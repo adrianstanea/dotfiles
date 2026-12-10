@@ -25,6 +25,10 @@ aiBootstrap:
     - dev-practices
     - agent-workflow
     - agent-hooks
+  # From claude-plugins-official (registered by Claude Code itself).
+  officialPlugins:
+    - feature-dev
+    - atlassian
 
 # Third-party skills installed at user scope with `gh skill install`. pin: a git ref to freeze,
 # or empty to track the latest tag.

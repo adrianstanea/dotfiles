@@ -15,30 +15,49 @@ marketplace = "adrianstanea"
 settings.setdefault("extraKnownMarketplaces", {})[marketplace] = {
     "source": {"source": "github", "repo": {{ .aiBootstrap.repo | quote }}}
 }
+# setdefault: a plugin the user disabled by hand stays disabled.
 enabled = settings.setdefault("enabledPlugins", {})
 for plugin in {{ .aiBootstrap.plugins | toJson }}:
-    enabled[f"{plugin}@{marketplace}"] = True
+    enabled.setdefault(f"{plugin}@{marketplace}", True)
+for plugin in {{ .aiBootstrap.officialPlugins | toJson }}:
+    enabled.setdefault(f"{plugin}@claude-plugins-official", True)
 
-# Outward-facing actions always need an explicit approval (the PR/push policy).
+settings.setdefault("env", {}).setdefault("CLAUDE_CODE_SUBAGENT_MODEL", "sonnet")
+
+allow = ["Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(git show *)"]
+
+# Outward-facing actions always need an explicit approval (the PR/push policy). Prefix rules
+# cannot see a method flag placed after the path, so the instructions still forbid unasked
+# writes through `gh api`.
 ask = [
-    "Bash(git push:*)",
-    "Bash(gh pr create:*)",
-    "Bash(gh pr ready:*)",
-    "Bash(gh pr merge:*)",
-    "Bash(gh pr comment:*)",
-    "Bash(gh pr review:*)",
-    # Writes; plain `gh api <path>` reads stay unprompted. A method flag placed after the
-    # path is not caught by prefix rules, so the instructions still forbid unasked writes.
-    "Bash(gh api -X:*)",
-    "Bash(gh api --method:*)",
-    "Bash(gh api graphql:*)",
-    "Bash(gh stack push:*)",
-    "Bash(gh stack submit:*)",
-    "Bash(gh stack sync:*)",
-    "Bash(gh stack merge:*)",
+    "Bash(git push *)",
+    "Bash(git push)",
+    *(f"Bash(gh {verb} *)" for verb in (
+        "pr create", "pr ready", "pr merge", "pr edit", "pr comment", "pr review", "pr close",
+        "pr reopen", "release create", "issue create", "issue comment",
+        "stack push", "stack submit", "stack sync", "stack merge",
+    )),
+    *(f"Bash(gh {verb})" for verb in (
+        "pr create", "pr ready", "pr merge", "pr edit", "pr comment", "pr review", "pr close",
+        "pr reopen", "release create", "issue create", "issue comment",
+    )),
+    "Bash(gh api -X *)",
+    "Bash(gh api --method *)",
+    "Bash(gh api --method=*)",
+    "Bash(gh api graphql *)",
+    "mcp__github__create_pull_request",
+    "mcp__github__update_pull_request",
+    "mcp__github__merge_pull_request",
+    "mcp__github__create_pull_request_review",
+    "mcp__github__add_issue_comment",
+    "mcp__github__create_issue",
+    "mcp__github__push_files",
+    "mcp__github__create_or_update_file",
 ]
-rules = settings.setdefault("permissions", {}).setdefault("ask", [])
-rules.extend(rule for rule in ask if rule not in rules)
+permissions = settings.setdefault("permissions", {})
+for key, managed in (("allow", allow), ("ask", ask)):
+    rules = permissions.setdefault(key, [])
+    rules.extend(rule for rule in managed if rule not in rules)
 
 json.dump(settings, sys.stdout, indent=2)
 sys.stdout.write("\n")
