@@ -24,7 +24,9 @@ name="fastfetch-linux-${arch}.tar.gz"
 # (fastfetch publishes no checksum file).
 release="$(curl --fail --silent --location \
   https://api.github.com/repos/fastfetch-cli/fastfetch/releases/latest 2>/dev/null || true)"
-tag="$(printf '%s\n' "$release" | sed -n 's/^  "tag_name": *"\([^"]*\)".*/\1/p' | head -n1)"
+# Here-strings, not printf pipes: a reader that stops early (head, awk exit) would kill the
+# writer with SIGPIPE, which pipefail turns into exit 141.
+tag="$(sed -n 's/^  "tag_name": *"\([^"]*\)".*/\1/p' <<<"$release" | head -n1)"
 if [[ ! "$tag" =~ ^v?[0-9] ]]; then
   echo "Could not resolve the latest fastfetch release (offline or rate-limited?); skipping." >&2
   exit 0
@@ -38,9 +40,9 @@ if [[ -n "$current" && "$current" == "${tag#v}" ]]; then
   exit 0
 fi
 
-digest="$(printf '%s\n' "$release" | awk -v want="$name" '
+digest="$(awk -v want="$name" '
   /^      "name": / { gsub(/.*"name": *"|".*/, ""); asset = $0 }
-  /^      "digest": / && asset == want { gsub(/.*"sha256:|".*/, ""); print; exit }')"
+  /^      "digest": / && asset == want { gsub(/.*"sha256:|".*/, ""); print; exit }' <<<"$release")"
 if [[ ! "$digest" =~ ^[0-9a-f]{64}$ ]]; then
   echo "No sha256 digest published for $name in $tag; refusing to install unverified." >&2
   exit 0

@@ -15,4 +15,9 @@ if ! command -v prek >/dev/null 2>&1; then
 fi
 
 cd "$repo"
-prek install --prepare-hooks
+prek install
+# Downloading the hook environments now is an optimisation: prek fetches them on first use.
+# Behind a TLS-intercepting proxy the download can fail, which must not fail the apply.
+if ! prek install-hooks; then
+  echo "warning: prek could not prepare the hook environments; they are fetched on the first commit" >&2
+fi
