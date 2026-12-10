@@ -1,8 +1,22 @@
 {{- if dig "features" "aiTooling" true . }}
+{{- $raw := printf "https://raw.githubusercontent.com/%s/%s" .aiBootstrap.repo .aiBootstrap.ref }}
 # Personal agent workflow rules, shared across every project (ai-bootstrap/claude/CLAUDE.md).
 # Bump aiBootstrap.ref in .chezmoidata/tools.yaml to update.
 [".claude/CLAUDE.md"]
     type = "file"
-    url = "https://raw.githubusercontent.com/{{ .aiBootstrap.repo }}/{{ .aiBootstrap.ref }}/claude/CLAUDE.md"
+    url = "{{ $raw }}/claude/CLAUDE.md"
+    refreshPeriod = "168h"
+
+# The same rules for GitHub Copilot (CLI and VS Code read ~/.copilot/instructions/).
+[".copilot/instructions/ai-bootstrap.instructions.md"]
+    type = "file"
+    url = "{{ $raw }}/claude/CLAUDE.md"
+    refreshPeriod = "168h"
+
+# The agent-hooks adapter on PATH, for Copilot hook files (Claude Code runs it from the plugin).
+[".local/bin/agent-check"]
+    type = "file"
+    url = "{{ $raw }}/plugins/agent-hooks/bin/agent-check"
+    executable = true
     refreshPeriod = "168h"
 {{- end }}
