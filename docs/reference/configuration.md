@@ -12,6 +12,7 @@ Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `
 | `rmGuard` | `true` | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
 | `commitPolicy` | `true` | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
 | `securityTools` | `true` | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
+| `aiTooling` | `true` | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
 | `copilotCli` | `true` | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
 | `cfs` | `false` | Silent install of CodeFusion Studio from `~/Downloads` | Linux |
 | `texlive` | `false` | TeX Live via the network installer (several GB) | Linux |

@@ -97,7 +97,7 @@ See [Keep machine-local settings and secrets](../how-to/machine-local-settings.m
 
 ```bash
 cd ~/dotfiles
-pre-commit run --all-files
+prek run --all-files
 ```
 
 ```text

@@ -20,7 +20,7 @@ Twenty-odd single-binary tools each have their own release naming, archive layou
 | zsh, Oh My Zsh | Needed before the shell config can work; system-level |
 | fzf | The Oh My Zsh fzf plugin expects `~/.fzf` |
 | Neovim | Must work in any shell, including root and bash in containers, so it's linked into `/usr/local/bin` |
-| uv | Manages Python and Python tools itself, and is needed by the pre-commit installer early on |
+| uv | Manages Python and Python tools itself, and is needed by the prek installer early on |
 | bun, gh, Copilot CLI, cim, fastfetch | Older dedicated installers (gh also uses its official apt repository, the Copilot CLI and cim have vendor installers); they work and are cheap to keep |
 | Git | Built from source into `/usr/local` for the newest version system-wide |
 

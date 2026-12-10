@@ -1,0 +1,8 @@
+{{- if dig "features" "aiTooling" true . }}
+# Personal agent workflow rules, shared across every project (ai-bootstrap/claude/CLAUDE.md).
+# Bump aiBootstrap.ref in .chezmoidata/tools.yaml to update.
+[".claude/CLAUDE.md"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/{{ .aiBootstrap.repo }}/{{ .aiBootstrap.ref }}/claude/CLAUDE.md"
+    refreshPeriod = "168h"
+{{- end }}

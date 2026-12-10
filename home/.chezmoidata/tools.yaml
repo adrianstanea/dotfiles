@@ -10,5 +10,30 @@ gh:
 uvTools:
   - name: skillevaluator
     python: "3.13"
-  - name: pre-commit
+  - name: prek # git hook manager; reads .pre-commit-config.yaml
   - name: graphifyy # installs the `graphify` command
+
+# ai-bootstrap: user CLAUDE.md and the "adrianstanea" plugin marketplace. Pin a commit so
+# `chezmoi apply` is reproducible; bump it to pick up changes.
+aiBootstrap:
+  repo: adrianstanea/ai-bootstrap
+  ref: main
+  plugins:
+    - git-workflow
+    - ci
+    - diagrams
+    - dev-practices
+    - agent-workflow
+    - agent-hooks
+
+# Third-party skills installed at user scope with `gh skill install`. pin: a git ref to freeze,
+# or empty to track the latest tag.
+externalSkills:
+  - {repo: github/gh-stack, skill: gh-stack}
+  - {repo: pydantic/skills, skill: pydantic}
+  - {repo: wdm0006/python-skills, skill: code-quality}
+  - {repo: wdm0006/python-skills, skill: api-design}
+  - {repo: wdm0006/python-skills, skill: testing-strategy}
+  - {repo: wshobson/agents, skill: bash-defensive-patterns, pin: c96b5f6552dba32e4492307493ee613581430715}
+  - {repo: wshobson/agents, skill: bats-testing-patterns, pin: c96b5f6552dba32e4492307493ee613581430715}
+  - {repo: bashly-framework/bashly-ai-kit, skill: bashly, pin: c20c1218daea434205b4c64ad2706f8ef2c4855a}

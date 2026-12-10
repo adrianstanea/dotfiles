@@ -15,4 +15,5 @@ fastfetch = {{ promptBoolOnce . "features.fastfetch" "Install fastfetch and show
 cliTools = {{ promptBoolOnce . "features.cliTools" "Install the modern CLI toolset with mise (replaces nvm)?" true }}
 rmGuard = {{ promptBoolOnce . "features.rmGuard" "Guard recursive rm against deleting protected paths and unsaved Git work?" true }}
 commitPolicy = {{ promptBoolOnce . "features.commitPolicy" "Enforce the commit message policy (no Co-authored-by, type(scope): Summary, sign-off) in every repo?" true }}
+aiTooling = {{ promptBoolOnce . "features.aiTooling" "Set up the AI-agent layer (Claude user settings and plugins, external skills, stow)?" true }}
 securityTools = {{ promptBoolOnce . "features.securityTools" "Scan every commit for secrets with a global gitleaks hook (and add sec-scan)?" true }}

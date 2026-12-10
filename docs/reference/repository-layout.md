@@ -12,7 +12,7 @@
 | `zensical.toml` | Docs site config: navigation, theme, Markdown extensions ([how-to](../how-to/build-the-docs.md)) |
 | `justfile` | `just docs`, `just docs-build`, `just scan` |
 | `.github/workflows/docs.yml` | CI: builds the docs on PRs and deploys them to GitHub Pages from `main` |
-| `.pre-commit-config.yaml` | gitleaks pre-commit hook |
+| `.pre-commit-config.yaml` | gitleaks pre-commit hook, run by prek |
 | `.gitleaks.toml` | gitleaks rules: the defaults plus credentials in URLs |
 | `.github/workflows/secret-scan.yml` | CI: gitleaks + TruffleHog on push and PR, plus a weekly full rescan |
 | `.gitignore` | Keeps `*.secrets`, `local.zsh`, `90-local.zsh` and `.gitconfig.local` out of Git |
@@ -31,6 +31,8 @@
 | `dot_local/bin/executable_git-commit-policy` | `~/.local/bin/git-commit-policy` | [Commit policy](../how-to/write-commit-messages.md) (`commitPolicy`) |
 | `dot_local/bin/executable_git-secret-scan` | `~/.local/bin/git-secret-scan` | Global commit hook (`securityTools`) |
 | `dot_local/bin/executable_sec-scan` | `~/.local/bin/sec-scan` | [Project security scan](../how-to/scan-for-security-issues.md) (`securityTools`) |
+| `dot_claude/modify_settings.json.tmpl` | `~/.claude/settings.json` | Merges the ai-bootstrap marketplace, plugins and ask rules into Claude's own settings (`aiTooling`) |
+| `.chezmoiexternal.toml.tmpl` | `~/.claude/CLAUDE.md` | Personal agent rules fetched from ai-bootstrap at `aiBootstrap.ref` (`aiTooling`) |
 | `dot_local/bin/executable_wsl-cleanup` | `~/.local/bin/wsl-cleanup` | [Disk cleanup](wsl-cleanup.md) |
 | `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | The CLI toolset |
 | `dot_config/starship.toml` | `~/.config/starship.toml` | Prompt |

@@ -5,8 +5,27 @@ packages=()
 if {{ if .features.ghostty }}true{{ else }}false{{ end }}; then packages+=(ghostty); fi
 if {{ if .features.zsh }}true{{ else }}false{{ end }}; then packages+=(zsh); fi
 if {{ if .features.unzip }}true{{ else }}false{{ end }}; then packages+=(unzip); fi
+# GNU Stow links config trees into project checkouts (features.aiTooling).
+apt_packages=()
+if {{ if dig "features" "aiTooling" true . }}true{{ else }}false{{ end }}; then
+  packages+=(stow)
+  apt_packages+=(stow)
+fi
 
 if ((${#packages[@]} == 0)); then
+  exit 0
+fi
+
+sudo_cmd=()
+((EUID == 0)) || sudo_cmd=(sudo)
+
+# Debian/Ubuntu (dev containers): only the packages that have no Arch-only caveat.
+if command -v apt-get >/dev/null 2>&1 && ! command -v pacman >/dev/null 2>&1; then
+  ((${#apt_packages[@]} == 0)) && exit 0
+  missing=()
+  for pkg in "${apt_packages[@]}"; do dpkg -s "$pkg" >/dev/null 2>&1 || missing+=("$pkg"); done
+  ((${#missing[@]} == 0)) && exit 0
+  "${sudo_cmd[@]}" apt-get install -y --no-install-recommends "${missing[@]}"
   exit 0
 fi
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install this repository's pre-commit hooks (secret scanning with gitleaks) in
+# Install this repository's git hooks with prek (secret scanning with gitleaks) in
 # the dotfiles checkout, so leaks are blocked at commit time on every machine.
 set -euo pipefail
 
@@ -9,15 +9,10 @@ if [[ ! -f "$repo/.pre-commit-config.yaml" ]]; then
   exit 0
 fi
 
-if ! command -v pre-commit >/dev/null 2>&1; then
-  if command -v uv >/dev/null 2>&1; then
-    uv tool install pre-commit
-    export PATH="$HOME/.local/bin:$PATH"
-  else
-    echo "pre-commit is not installed; install it (e.g. uv tool install pre-commit), then run: pre-commit install --install-hooks in $repo" >&2
-    exit 0
-  fi
+if ! command -v prek >/dev/null 2>&1; then
+  echo "prek is not installed; install it (uv tool install prek), then run: prek install in $repo" >&2
+  exit 0
 fi
 
 cd "$repo"
-pre-commit install --install-hooks
+prek install --prepare-hooks
