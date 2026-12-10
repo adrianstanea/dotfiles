@@ -5,6 +5,11 @@
 .config/zsh/90-local.zsh
 .gitconfig.local
 
+# A devcontainer can mount the host's ~/.config/git read-only; the host's chezmoi owns it there.
+{{- if eq (output "sh" "-c" "[ -d \"$HOME/.config/git\" ] && [ ! -w \"$HOME/.config/git\" ] && echo ro || true" | trim) "ro" }}
+.config/git/gh-accounts.tsv
+{{- end }}
+
 # Optional features that are plain files.
 {{- if not (dig "features" "rmGuard" true .) }}
 .local/bin/rm
