@@ -18,7 +18,7 @@ Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `
 | `texlive` | `false` | TeX Live via the network installer (several GB) | Linux |
 | `ghostty` | `false` | `pacman -S ghostty` | Arch Linux |
 | `zsh` | `false` | `pacman -S zsh` (zsh is installed anyway by `run_once_before_install-zsh.sh`) | Arch Linux |
-| `unzip` | `false` | `pacman -S unzip` | Arch Linux |
+| `unzip` | `false` | `pacman -S unzip` as an optional package; the Bun installer also installs it automatically when needed on supported Linux distributions | Linux |
 | `ghosttyService` | `false` | Enable Ghostty's user unit for `graphical-session.target` | Linux with systemd |
 
 Per-repository Git setting (not chezmoi data):

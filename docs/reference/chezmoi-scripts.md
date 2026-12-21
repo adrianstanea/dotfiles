@@ -8,7 +8,7 @@ Every installer in `home/`, in the order chezmoi runs them: `before_` scripts, t
 | --- | --- | --- | --- | --- |
 | `run_once_before_install-zsh.sh` | once, first | none | Installs zsh (apt, dnf, pacman, zypper, apk) | yes |
 | `run_once_create-local-settings.sh` | once | none | Creates the untracked `~/.zshrc.secrets`, `local.zsh` and `~/.gitconfig.local` templates if missing | no |
-| `run_once_install-bun.sh` | once | none | bun into `~/.bun` | no |
+| `run_once_install-bun.sh` | once | none | Installs the required `unzip` package, then bun into `~/.bun` | only if `unzip` is missing |
 | `run_once_install-cfs.sh.tmpl` | once | `cfs` | CodeFusion Studio silent install from `~/Downloads` | no |
 | `run_once_install-cim.sh` | once | none | cim into `~/.local/bin`; lists missing prerequisites | no |
 | `run_onchange_install-copilot-cli.sh.tmpl` | on change | `copilotCli` | Latest Copilot CLI, checksum verified | no |
