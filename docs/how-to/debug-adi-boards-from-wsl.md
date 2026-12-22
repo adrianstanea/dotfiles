@@ -53,7 +53,7 @@ Start a debug session in VS Code (F5, or ask Claude Code to call `debug_start`).
 
 - **Another probe:** add it to `cfs.debugProbes` (name, vid, pid) and run `chezmoi apply`. `adi-usb-attach --hwid <name>` (`daplink`, `olimex`, `ft231x`) acts on that probe only.
 - **Windows VS Code:** an older CFS extension installed there is ignored inside WSL windows, so you don't need to uninstall it.
-- **A serial port is in group `dialout`, not `plugdev`.** The EV kit's FT231X tty does this on every attach, even though the udev rule ends in `plugdev` when dry-run with `udevadm test`. Something resets the group about 0.1 s after the rule runs. Join `dialout` once with `sudo usermod -aG dialout $USER`, then run `wsl --shutdown` from Windows or open a new login shell. The configure script reminds you if you aren't in the group. Until then, `sudo udevadm trigger --action=add /sys/class/tty/ttyUSB1` fixes it until the next unplug.
+- **A serial port is in group `dialout`, not `plugdev`.** The EV kit's FT231X tty does this on every attach, even though the udev rule ends in `plugdev` when dry-run with `udevadm test`. Something resets the group about 0.1 s after the rule runs. When CFS is enabled, the Ansible udev role adds you to both groups; log out and back in (or run `wsl --shutdown` from Windows). Until the new membership takes effect, `sudo udevadm trigger --action=add /sys/class/tty/ttyUSB1` fixes it until the next unplug.
 - **When the MCP isn't connected:**
   - VS Code must be open with the extension active.
   - Run `(CFS) MCP: Server Status` from the Command Palette.

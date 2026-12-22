@@ -8,12 +8,13 @@
 | --- | --- |
 | `install` | Bootstrap: installs the pinned chezmoi release (sha256 checked) if needed, then `chezmoi init --apply --promptDefaults` on this checkout |
 | `scripts/provision` | Runs the Ansible playbook; used by chezmoi and `mise run provision` ([chezmoi scripts](chezmoi-scripts.md#system-provisioning-ansible)) |
+| `scripts/python/` | Testable settings merge helpers embedded or called by chezmoi scripts |
 | `ansible/` | `site.yml`, `ansible.cfg`, `requirements.yml` (pinned collections) and `roles/`: everything that needs root. Never deployed to `$HOME` |
 | `docs/` | This documentation |
 | `zensical.toml` | Docs site config: navigation, theme, Markdown extensions ([how-to](../how-to/build-the-docs.md)) |
-| `mise.toml` | Pinned repository dev tools and tasks: `mise run test`, `lint`, `fmt`, `render`, `docs`, `docs:build`, `scan` ([how-to](../how-to/test-the-dotfiles.md)) |
-| `tests/` | `render.py` (renders every template per fixture in `tests/fixtures/`), `lint.sh`, bats suites in `tests/bats/` |
-| `.github/workflows/ci.yml` | CI: `mise run test` on every push and PR |
+| `mise.toml` | Pinned repository dev tools and tasks: `mise run test`, `test:python`, `test:container`, `lint`, `fmt`, `render`, `docs`, `docs:build`, `scan` ([how-to](../how-to/test-the-dotfiles.md)) |
+| `tests/` | `render.py`, Python tests, bats suites, lint runner, and Docker-based integration harness in `tests/container/` |
+| `.github/workflows/ci.yml` | CI: `mise run test` plus a four-image install/apply matrix on every push and PR |
 | `.github/workflows/docs.yml` | CI: builds the docs on PRs and deploys them to GitHub Pages from `main` |
 | `.pre-commit-config.yaml` | prek hooks: gitleaks, `mise run lint`, bats |
 | `.gitleaks.toml` | gitleaks rules: the defaults plus credentials in URLs |

@@ -66,7 +66,7 @@ The dotfiles enforce that boundary in five layers:
    only to the repository, branches and publication state just confirmed.
 
 The VS Code policy is written to each detected local or remote Machine settings
-file by `run_onchange_after_40-configure-ai-approval-policy.sh`. It preserves
+file by `run_onchange_after_40-configure-ai-approval-policy.sh.tmpl`. It preserves
 unrelated settings and refuses JSON files it cannot parse safely.
 
 These controls deliberately complement each other. Instructions guide agent

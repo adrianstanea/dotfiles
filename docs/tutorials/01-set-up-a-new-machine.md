@@ -13,21 +13,24 @@ git clone https://github.com/adrianstanea/dotfiles.git ~/dotfiles
 
 `install` installs chezmoi into `~/.local/bin` if it is missing, then runs `chezmoi init --apply` against this checkout **without asking questions**. Every feature takes its default (see [feature flags](../reference/configuration.md#feature-flags)).
 
-You will see each installer report as it runs. Some examples:
+You will see Ansible and the user-level installers report as they run. For
+example:
 
 ```text
-Installing zsh...
 Installing mise 2026.12.15 (was not installed)...
+PLAY [Provision this machine] **************************************************
 mise ████████████████ 37/37 · installed 37 tools in 61.4s
 ```
 
 > If you would rather answer the feature questions yourself, run `chezmoi --source ~/dotfiles init` instead, then `chezmoi diff` and `chezmoi apply`.
 
-The installers that need `sudo` (zsh, Git from source, gh from its apt repository) will ask for your password.
+Ansible asks for your sudo password once for system packages, the login shell,
+and any enabled system-level features. Git-from-source is enabled by default
+on workstations; CFS and TeX Live are opt-in.
 
 ## 2. Start a login shell
 
-The installer made zsh your login shell with `chsh`. That takes effect at your next login:
+Ansible made zsh your login shell. That takes effect at your next login:
 
 - **WSL2:** in PowerShell, run `wsl --shutdown`, then open the distro again.
 - **Linux desktop:** log out and back in, or open a new terminal window.

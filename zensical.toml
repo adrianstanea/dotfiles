@@ -27,6 +27,7 @@ nav = [
       "how-to/machine-local-settings.md",
       "how-to/use-in-dev-containers.md",
       "how-to/install-git-from-source.md",
+      "how-to/migrate-to-ansible.md",
     ] },
     { "Tools" = [
       "how-to/manage-cli-tools.md",
@@ -52,6 +53,7 @@ nav = [
       "how-to/troubleshooting.md",
       "how-to/build-the-docs.md",
       "how-to/test-the-dotfiles.md",
+      "how-to/contribute.md",
     ] },
   ] },
   { "Reference" = [
@@ -67,6 +69,7 @@ nav = [
   ] },
   { "Explanation" = [
     "explanation/chezmoi-model.md",
+    "explanation/architecture.md",
     "explanation/shell-startup.md",
     "explanation/tool-management.md",
     "explanation/github-accounts.md",

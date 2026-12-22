@@ -17,9 +17,9 @@ Twenty-odd single-binary tools each have their own release naming, archive layou
 
 | Tool | Reason |
 | --- | --- |
-| zsh, gh, Git from source, CodeFusion Studio, TeX Live | Need root or the system package manager: the Ansible playbook in `ansible/` |
+| zsh, Git from source, CodeFusion Studio, TeX Live | Need root or the system package manager: the Ansible playbook in `ansible/` |
 | Oh My Zsh and plugins | Plain zsh files, not binaries: chezmoi externals at pinned commits |
-| gh | Uses its official apt repository where possible, so it updates with the system |
+| gh | Uses its official apt repository where possible, so it updates with the system; the `gh` Ansible role manages its repository and minimum version |
 | Git | Built from source into `/usr/local` for the newest version system-wide |
 
 uv, bun, Pixi, fzf, Neovim, cim, fastfetch and the Copilot CLI used to have their own installers (vendor `curl | sh` scripts, a git clone, a tarball in `/opt`). They moved to mise so that every user-level binary is checksum-verified and upgraded the same way. Bash and other non-zsh shells find them through the mise shims, which `~/.bashrc` puts on `PATH` (`modify_dot_bashrc`).

@@ -29,6 +29,7 @@ Short recipes for when you already know what you want.
 - [Keep machine-local settings and secrets](how-to/machine-local-settings.md)
 - [Use these dotfiles in a VS Code dev container](how-to/use-in-dev-containers.md)
 - [Install a newer Git from source](how-to/install-git-from-source.md)
+- [Prepare an existing machine for Ansible provisioning](how-to/migrate-to-ansible.md)
 
 **Tools**
 - [Add, upgrade or remove a CLI tool](how-to/manage-cli-tools.md)
@@ -53,6 +54,7 @@ Short recipes for when you already know what you want.
 - [Troubleshoot common problems](how-to/troubleshooting.md)
 - [Build and preview these docs](how-to/build-the-docs.md)
 - [Test the dotfiles](how-to/test-the-dotfiles.md): render, lint and bats checks, locally and in CI
+- [Contribute to the dotfiles](how-to/contribute.md): checks, focused changes and container testing
 
 ## Reference
 
@@ -73,6 +75,7 @@ Exact facts, organized like the repository.
 Background reading: the reasoning behind the design.
 
 - [How chezmoi manages this repository](explanation/chezmoi-model.md)
+- [How the dotfiles fit together](explanation/architecture.md)
 - [How the shell starts up](explanation/shell-startup.md)
 - [Why mise manages the CLI tools](explanation/tool-management.md)
 - [GitHub accounts per directory](explanation/github-accounts.md)
