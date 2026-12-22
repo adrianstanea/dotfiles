@@ -50,6 +50,33 @@ Config-based hooks run alongside both, so work repositories with their own pre-c
 
 The hook is a convenience layer, not a control: `--no-verify` skips it. Repositories that matter should still have CI scanning, as this one does.
 
+## GitHub publication requires approval
+
+AI agents may prepare commits, branches, titles and pull request descriptions.
+They must not publish a pull request without a separate, explicit approval.
+The dotfiles enforce that boundary in five layers:
+
+1. VS Code starts Copilot with manual permissions and global auto-approval off.
+2. Known GitHub and GitKraken pull request creation tools must request manual
+   approval even if a broad tool approval was saved previously.
+3. The GitHub Pull Requests extension's AI chat tools and autonomous coding
+   agent are disabled. Human-operated pull request UI remains available.
+4. Terminal rules require confirmation for every `gh` command and for direct
+   `curl` or `wget` access to GitHub's API.
+5. User-level instructions tell Copilot, Codex and Claude that preparing a
+   draft is not authorization to create it. Approval is single-use and applies
+   only to the repository, branches and publication state just confirmed.
+
+The VS Code policy is written to each detected local or remote Machine settings
+file by `run_onchange_after_configure-ai-approval-policy.sh`. It preserves
+unrelated settings and refuses JSON files it cannot parse safely.
+
+These controls deliberately complement each other. Instructions guide agent
+behavior, extension settings remove known publishing tools, and terminal rules
+show an approval prompt for shell-based alternatives. No token with write
+access can be made intrinsically aware of whether its caller is human or AI,
+so use the same credential carefully outside agent-enabled sessions.
+
 ## Commit messages carry no AI attribution
 
 AI tools tend to add `Co-authored-by:` trailers or "Generated with …" lines to the commits they make. The global commit policy rejects both in every repository, so authorship stays with the person who signs off (`Signed-off-by`, added automatically). The same hook enforces the `type(scope): Summary` format from the ai-config project, so history stays uniform and reviewable. Repositories with an established convention of their own opt out of the format, but not of the co-author ban.
