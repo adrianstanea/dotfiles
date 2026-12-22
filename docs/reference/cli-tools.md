@@ -64,7 +64,7 @@ Installed by mise on every machine from `~/.config/mise/config.toml`, or from a 
 | Tool | Command | Installed by | Location | Upgrade |
 | --- | --- | --- | --- | --- |
 | [zsh](https://www.zsh.org) | `zsh` | `run_once_before_10-install-zsh.sh` | system package | package manager |
-| [Oh My Zsh](https://ohmyz.sh) + plugins | — | `run_once_after_29-install-ohmyzsh.sh` | `~/.oh-my-zsh` | `omz update` |
+| [Oh My Zsh](https://ohmyz.sh) + plugins | — | `.chezmoiexternal.toml.tmpl`, commits pinned in `ohMyZsh` (`tools.yaml`) | `~/.oh-my-zsh` | bump a `ref`, then `chezmoi apply` (`omz update` is off) |
 | uv tools: skillevaluator, prek, graphify | — | `run_onchange_after_30-install-uv-tools.sh.tmpl` | `~/.local/bin` | `uv tool upgrade --all` |
 | [gh](https://cli.github.com) + gh-stack | `gh` | `run_onchange_after_11-install-gh.sh.tmpl` | apt repo, or `~/.local/bin` | package manager, or bump `gh.minVersion` |
 | rm guard | `rm` | `dot_local/bin/executable_rm` (`rmGuard`) | `~/.local/bin` | chezmoi |

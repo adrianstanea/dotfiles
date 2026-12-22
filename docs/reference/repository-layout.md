@@ -6,7 +6,7 @@
 
 | Path | Purpose |
 | --- | --- |
-| `install` | Bootstrap: installs chezmoi if needed, then `chezmoi init --apply --promptDefaults` on this checkout |
+| `install` | Bootstrap: installs the pinned chezmoi release (sha256 checked) if needed, then `chezmoi init --apply --promptDefaults` on this checkout |
 | `scripts/install-git-from-source` | Standalone Git build script ([how-to](../how-to/install-git-from-source.md)) |
 | `docs/` | This documentation |
 | `zensical.toml` | Docs site config: navigation, theme, Markdown extensions ([how-to](../how-to/build-the-docs.md)) |
@@ -39,7 +39,7 @@
 | `dot_claude/rules/github-publication-safety.md` | `~/.claude/rules/github-publication-safety.md` | [Pull requests need approval](../explanation/security-model.md#github-publication-requires-approval) (Claude Code) |
 | `dot_codex/AGENTS.md` | `~/.codex/AGENTS.md` | The same rule for Codex |
 | `dot_copilot/copilot-instructions.md` | `~/.copilot/copilot-instructions.md` | The same rule for the Copilot CLI |
-| `.chezmoiexternal.toml.tmpl` | `~/.config/nvim`, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check` | NvChad starter configuration and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`) |
+| `.chezmoiexternal.toml.tmpl` | `~/.oh-my-zsh` and its custom plugins, `~/.config/nvim`, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check` | Oh My Zsh at the commits pinned in `ohMyZsh`, the NvChad starter configuration, and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`) |
 | `dot_local/bin/executable_wsl-cleanup` | `~/.local/bin/wsl-cleanup` | [Disk cleanup](wsl-cleanup.md) |
 | `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | Core tools from mise (uv, bun, Pixi, fzf, Neovim, cim) |
 | `dot_config/mise/conf.d/*.toml` | `~/.config/mise/conf.d/` | Optional tool sets: `cli-tools` (`cliTools`), `copilot` (`copilotCli`), `fastfetch` (`fastfetch`) |

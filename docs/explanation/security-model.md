@@ -31,7 +31,7 @@ Installers fetch release binaries over HTTPS and **check a checksum before insta
 | mise tools (uv, bun, Neovim, the Copilot CLI, fastfetch, the CLI toolset, ...) | Checksums from the aqua registry or the release, plus signatures and GitHub attestations where the project publishes them |
 | gh | Signed apt repository, or the release checksum file for the tarball |
 
-Some vendor installers are still run as `curl | sh` (Oh My Zsh, chezmoi's bootstrap). That trusts the vendor's HTTPS endpoint. It's the vendors' documented method, and each runs only once per machine.
+Nothing is installed with `curl | sh`. `install` downloads a pinned chezmoi release and checks its sha256 before running it. Oh My Zsh and its plugins are chezmoi externals fetched as archives of pinned commits (`ohMyZsh` in `home/.chezmoidata/tools.yaml`), so an upstream change reaches a machine only when a ref is bumped here.
 
 ## Least privilege
 

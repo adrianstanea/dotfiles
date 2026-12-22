@@ -1,4 +1,20 @@
 {{- $f := includeTemplate "features" . | fromJson -}}
+# Oh My Zsh and plugins at the commits pinned in .chezmoidata/tools.yaml. `exact`
+# removes anything the archive doesn't contain, such as an old git clone's .git.
+[".oh-my-zsh"]
+    type = "archive"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/{{ .ohMyZsh.ref }}.tar.gz"
+    exact = true
+    stripComponents = 1
+{{- range .ohMyZsh.plugins }}
+
+[".oh-my-zsh/custom/plugins/{{ .name }}"]
+    type = "archive"
+    url = "https://github.com/{{ .repo }}/archive/{{ .ref }}.tar.gz"
+    exact = true
+    stripComponents = 1
+{{- end }}
+
 [".config/nvim"]
     type = "git-repo"
     url = "https://github.com/NvChad/starter.git"

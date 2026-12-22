@@ -34,7 +34,8 @@ All installers default to `~/.local`, with binaries in `~/.local/bin`.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `ZSH` | `~/.oh-my-zsh` | Oh My Zsh location |
+| `ZSH` | `~/.oh-my-zsh` | Oh My Zsh location (managed by chezmoi) |
+| `ZSH_CACHE_DIR` | `~/.cache/oh-my-zsh` | Oh My Zsh cache, outside the managed `$ZSH` |
 | `ZSH_THEME` | `""` with starship, otherwise `robbyrussell` | Oh My Zsh theme |
 | `ZSH_CONFIG_DIR` | `~/.config/zsh` | Module directory |
 | `EDITOR`, `VISUAL` | `nvim` | Editor for Git, jj and others |

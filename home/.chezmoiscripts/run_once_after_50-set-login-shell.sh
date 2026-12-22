@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Make zsh the login shell. Runs after the zsh and Oh My Zsh installers.
+# Make zsh the login shell. Runs after zsh is installed.
 # Takes effect at the next login (in WSL: `wsl --shutdown`, then reopen).
 
 if [[ "$(uname -s)" != "Linux" ]]; then

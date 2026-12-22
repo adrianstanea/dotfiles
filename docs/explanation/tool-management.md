@@ -17,7 +17,8 @@ Twenty-odd single-binary tools each have their own release naming, archive layou
 
 | Tool | Reason |
 | --- | --- |
-| zsh, Oh My Zsh | Needed before the shell config can work; system-level |
+| zsh | Needed before the shell config can work; system-level |
+| Oh My Zsh and plugins | Plain zsh files, not binaries: chezmoi externals at pinned commits |
 | gh | Uses its official apt repository where possible, so it updates with the system |
 | Git | Built from source into `/usr/local` for the newest version system-wide |
 

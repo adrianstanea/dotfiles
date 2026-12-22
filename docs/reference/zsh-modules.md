@@ -34,7 +34,7 @@ Prepends, when they exist: `~/bin`, `~/.local/share/mise/shims`, `~/.local/bin`,
 
 ## `20-oh-my-zsh.zsh`
 
-- `ZSH=~/.oh-my-zsh`. `ZSH_THEME` is `""` when starship is installed, otherwise `robbyrussell` (override with `ZSH_THEME`).
+- `ZSH=~/.oh-my-zsh`, deployed by chezmoi at a pinned commit; automatic updates are off and `ZSH_CACHE_DIR` is `~/.cache/oh-my-zsh`. `ZSH_THEME` is `""` when starship is installed, otherwise `robbyrussell` (override with `ZSH_THEME`).
 - `plugins=(git zsh-syntax-highlighting zsh-autosuggestions fzf fzf-tab fzf-zsh-plugin)`.
 
 ## `30-completion.zsh`

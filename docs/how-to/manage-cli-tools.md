@@ -66,7 +66,7 @@ node = "24"               # a major version instead of "lts"
 
 ## Tools that are not in mise
 
-A few tools have their own installers because they need root or come before mise: zsh, Oh My Zsh, gh and Git from source. The table in [chezmoi scripts](../reference/chezmoi-scripts.md) shows where each comes from. Python CLI tools go in `uvTools` in `home/.chezmoidata/tools.yaml`:
+A few tools have their own installers because they need root or come before mise: zsh, gh and Git from source. Oh My Zsh and its plugins are chezmoi externals pinned in `ohMyZsh` (`tools.yaml`). The table in [chezmoi scripts](../reference/chezmoi-scripts.md) shows where each comes from. Python CLI tools go in `uvTools` in `home/.chezmoidata/tools.yaml`:
 
 ```yaml
 uvTools:

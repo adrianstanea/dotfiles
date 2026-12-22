@@ -11,7 +11,6 @@ Every installer in `home/.chezmoiscripts/`, in the order chezmoi runs them: `bef
 | `run_onchange_after_13-install-cfs.sh.tmpl` | on change of `cfs` | `cfs` | Downloads CodeFusion Studio, checks `cfs.sha256`, installs it silently | for apt prerequisites |
 | `run_onchange_after_11-install-gh.sh.tmpl` | on change | none | gh ≥ `gh.minVersion` (apt repo, distro package or tarball), then `gh.extensions` | if available |
 | `run_onchange_before_20-install-mise.sh.tmpl` | on change of `mise` in `tools.yaml` | none | mise `mise.version` into `~/.local/bin`, checked against the pinned sha256; a newer mise is left alone | no |
-| `run_once_after_29-install-ohmyzsh.sh` | once | none | Oh My Zsh plus 4 custom plugins | no |
 | `run_once_after_14-install-texlive.sh.tmpl` | once | `texlive` | TeX Live `texlive.year` / `texlive.scheme` | yes |
 | `run_once_before_00-fix-home-ownership.sh` | once, first | none | `sudo chown -R` on `~/.local` and `~/.config` only if another user owns files there (some container images) | only then |
 | `run_after_12-install-git-source.sh.tmpl` | **always** | `gitSource` | `scripts/install-git-from-source`; rebuilds only when the version differs | yes |

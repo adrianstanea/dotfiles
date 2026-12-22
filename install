@@ -23,26 +23,43 @@ if [[ -z "$chezmoi_bin" && -x "$HOME/.local/bin/chezmoi" ]]; then
 fi
 
 if [[ -z "$chezmoi_bin" ]]; then
+  # Pinned release, verified against these sha256 values before it runs.
+  # To bump: take both lines from the release's chezmoi_<version>_checksums.txt.
+  version=2.75.0
+  case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64 | Linux-amd64)
+      arch=amd64 sha256=b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84
+      ;;
+    Linux-aarch64 | Linux-arm64)
+      arch=arm64 sha256=e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133
+      ;;
+    *)
+      echo "No pinned chezmoi build for $(uname -s) $(uname -m); install chezmoi first." >&2
+      exit 1
+      ;;
+  esac
+  name="chezmoi_${version}_linux_${arch}.tar.gz"
+  url="https://github.com/twpayne/chezmoi/releases/download/v${version}/${name}"
   install_dir="$HOME/.local/bin"
   download_dir="$(mktemp -d)"
   trap 'rm -rf "$download_dir"' EXIT
   mkdir -p "$install_dir"
 
   if command -v curl >/dev/null 2>&1; then
-    curl --fail --silent --show-error --location https://get.chezmoi.io \
-      --output "$download_dir/chezmoi-install.sh"
+    curl --fail --silent --show-error --location --retry 3 "$url" --output "$download_dir/$name"
   elif command -v wget >/dev/null 2>&1; then
-    wget --quiet https://get.chezmoi.io \
-      --output-document="$download_dir/chezmoi-install.sh"
+    wget --quiet --tries=3 "$url" --output-document="$download_dir/$name"
   else
     echo "Install curl or wget to download chezmoi." >&2
     exit 1
   fi
 
-  if ! sh "$download_dir/chezmoi-install.sh" -b "$install_dir"; then
-    echo "Failed to install chezmoi into $install_dir." >&2
+  if ! echo "$sha256  $download_dir/$name" | sha256sum --check --strict --quiet -; then
+    echo "Checksum mismatch for $name; refusing to install it." >&2
     exit 1
   fi
+  tar -xzf "$download_dir/$name" -C "$download_dir" chezmoi
+  install -m 755 "$download_dir/chezmoi" "$install_dir/chezmoi"
   chezmoi_bin="$install_dir/chezmoi"
 fi
 
