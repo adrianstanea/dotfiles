@@ -28,7 +28,7 @@ Shared facts (accounts, versions) live in `.chezmoidata`. Per-machine choices li
 chezmoi does not install software. Installation is done by `run_` scripts, and their prefix decides when they run:
 
 - `run_once_`: once per machine. Good for bootstrap steps whose result doesn't change, such as installing Oh My Zsh.
-- `run_onchange_`: whenever the **rendered** script changes. Putting a version, a list or a file checksum into the script makes "bump the version" or "add a tool" re-run exactly that installer. `run_onchange_after_install-mise-tools.sh.tmpl` includes the sha256 of `mise/config.toml` for this reason.
+- `run_onchange_`: whenever the **rendered** script changes. Putting a version, a list or a file checksum into the script makes "bump the version" or "add a tool" re-run exactly that installer. `run_onchange_after_20-install-mise-tools.sh.tmpl` includes the sha256 of `mise/config.toml` for this reason.
 - `run_`: every time. Only the Git-from-source check uses this, because it compares the installed version against upstream.
 - `before_` / `after_`: ordering around file writes. Shell hooks and the mise installer are written first, then `after_` scripts use them.
 

@@ -1,26 +1,47 @@
 # Feature flags and data files
 
+## Profiles
+
+`chezmoi init` asks for a **profile** once and stores it as `profile` under `[data]` in `~/.config/chezmoi/chezmoi.toml`. The profile picks the default of every feature flag; `install` uses `container` inside a container and `workstation` elsewhere.
+
+| Profile | For |
+| --- | --- |
+| `workstation` | Personal machine or WSL distribution with the full toolset |
+| `container` | Dev container or Codespace; no slow builds or GUI pieces |
+| `minimal` | Shell and Git configuration only, for servers and throwaway machines |
+
 ## Feature flags
 
-Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `[data.features]` in `~/.config/chezmoi/chezmoi.toml`. `install` answers every question with its default. See [Turn features on or off](../how-to/toggle-features.md).
+The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefaults`). An entry under `[data.features]` in `chezmoi.toml` overrides the profile; delete it to go back to the default. `chezmoi init` asks only about the heavy opt-in flags (`cfs`, `claudeResearch`, `texlive`, `ghostty`) and keeps every override already in the config. Templates read the merged flags through the `features` template (`home/.chezmoitemplates/features`), so a misspelled flag fails the render instead of silently reading as false. See [Turn features on or off](../how-to/toggle-features.md).
 
-| Flag | Default | Effect | Platforms |
-| --- | --- | --- | --- |
-| `gitSource` | `true` | Build the latest stable Git into `/usr/local` on every apply | Linux (apt, dnf, pacman, zypper) |
-| `cliTools` | `true` | Install mise and the CLI toolset (replaces nvm) | Linux x86_64 / arm64 |
-| `fastfetch` | `true` | Install fastfetch; the greeting shows when it's installed | Linux x86_64 / arm64 |
-| `rmGuard` | `true` | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
-| `commitPolicy` | `true` | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
-| `securityTools` | `true` | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
-| `aiTooling` | `true` | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
-| `copilotCli` | `true` | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
-| `cfs` | `false` | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
-| `claudeResearch` | `false` | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |
-| `texlive` | `false` | TeX Live via the network installer (several GB) | Linux |
-| `ghostty` | `false` | `pacman -S ghostty` | Arch Linux |
-| `zsh` | `false` | `pacman -S zsh` (zsh is installed anyway by `run_once_before_install-zsh.sh`) | Arch Linux |
-| `unzip` | `false` | `pacman -S unzip` as an optional package; the Bun installer also installs it automatically when needed on supported Linux distributions | Linux |
-| `ghosttyService` | `false` | Enable Ghostty's user unit for `graphical-session.target` | Linux with systemd |
+| Flag | workstation | container | minimal | Effect | Platforms |
+| --- | --- | --- | --- | --- | --- |
+| `gitSource` | on | off | off | Build the latest stable Git into `/usr/local` on every apply | Linux (apt, dnf, pacman, zypper) |
+| `cliTools` | on | on | off | Install mise and the CLI toolset (replaces nvm) | Linux x86_64 / arm64 |
+| `fastfetch` | on | off | off | Install fastfetch; the greeting shows when it's installed | Linux x86_64 / arm64 |
+| `rmGuard` | on | on | on | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
+| `commitPolicy` | on | on | on | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
+| `securityTools` | on | on | off | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
+| `aiTooling` | on | on | off | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
+| `copilotCli` | on | on | off | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
+| `cfs` | asked | asked | asked | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
+| `claudeResearch` | asked | asked | asked | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |
+| `texlive` | asked | asked | asked | TeX Live via the network installer (several GB) | Linux |
+| `ghostty` | asked | asked | asked | `pacman -S ghostty`, and enable Ghostty's user unit for `graphical-session.target` (not in containers) | Arch Linux with systemd |
+
+Asked flags default to off. The old `zsh`, `unzip` and `ghosttyService` flags are gone: zsh is always installed, unzip is a base package on Arch, and `ghostty` covers the service. A re-run of `chezmoi init` turns an old `ghosttyService = true` into `ghostty = true`.
+
+## Machine facts
+
+The `facts` template (`home/.chezmoitemplates/facts`) detects these on every apply. Set a value under `[data.facts]` in `chezmoi.toml` to override a wrong detection; the test fixtures in `tests/fixtures/` use this to render other machines.
+
+| Fact | Meaning |
+| --- | --- |
+| `osId` | `ID` from `/etc/os-release` (`ubuntu`, `debian`, `arch`, ...), else the Go OS name |
+| `pkgManager` | First of `pacman`, `apt-get`, `dnf`, `zypper`, `apk`, `brew` found on `PATH` |
+| `isArch` | Arch Linux or a derivative (`ID_LIKE` contains `arch`) |
+| `isWsl` | Linux kernel built by Microsoft (WSL2) |
+| `isContainer` | `/.dockerenv` or `/run/.containerenv` exists, or `REMOTE_CONTAINERS`, `CODESPACES` or `DEVCONTAINER` is set |
 
 Per-repository Git setting (not chezmoi data):
 
@@ -32,6 +53,7 @@ Other values at the top level of `[data]`:
 
 | Key | Default | Effect |
 | --- | --- | --- |
+| `profile` | asked | `workstation`, `container` or `minimal`; see [Profiles](#profiles) |
 | `githubDefault` | `""` | Overrides `github.default` on this machine only |
 
 ## Data files
@@ -57,6 +79,13 @@ GitHub accounts and the rules that pick them ([explanation](../explanation/githu
 | `gh.minVersion` | Minimum gh version; older gh is upgraded (currently 2.90.0) |
 | `gh.extensions` | gh extensions to install (currently `github/gh-stack`) |
 | `uvTools[]` | `name` (PyPI), optional `python`, optional `spec` (for example `==1.2.3`) |
+
+### `profiles.yaml`
+
+| Key | Meaning |
+| --- | --- |
+| `featureDefaults.<flag>.<profile>` | Default of each flag per profile; every flag must be listed |
+| `profiles.<name>` | The profiles and what each is for |
 
 ### `packages.yaml`
 

@@ -1,0 +1,15 @@
+{{- /*
+  Effective feature flags as JSON: the profile's defaults from
+  .chezmoidata/profiles.yaml, overridden by [data.features] in chezmoi.toml.
+  Usage: {{- $f := includeTemplate "features" . | fromJson }}
+*/ -}}
+{{- $profile := dig "profile" "workstation" . -}}
+{{- if not (hasKey .profiles $profile) -}}
+{{-   fail (printf "unknown profile %q in chezmoi.toml; use one of: %s" $profile (keys .profiles | sortAlpha | join ", ")) -}}
+{{- end -}}
+{{- $overrides := dig "features" dict . -}}
+{{- $out := dict -}}
+{{- range $name, $defaults := .featureDefaults -}}
+{{-   $_ := set $out $name (dig $name (index $defaults $profile) $overrides) -}}
+{{- end -}}
+{{- toJson $out -}}

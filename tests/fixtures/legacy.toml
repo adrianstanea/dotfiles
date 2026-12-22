@@ -1,18 +1,17 @@
-# Test fixture: every feature enabled.
+# Test fixture: a config written before profiles existed (no profile, old flags).
 [data]
 githubDefault = ""
-
 [data.features]
 gitSource = true
-cfs = true
-claudeResearch = true
-texlive = true
-ghostty = true
+cfs = false
+claudeResearch = false
+texlive = false
+ghostty = false
 zsh = true
 unzip = true
 ghosttyService = true
 copilotCli = true
-fastfetch = true
+fastfetch = false
 cliTools = true
 rmGuard = true
 commitPolicy = true

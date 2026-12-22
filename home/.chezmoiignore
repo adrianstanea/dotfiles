@@ -1,3 +1,4 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
 # Machine-local files created per machine; never manage them with chezmoi.
 .zshrc.secrets
 **/*.secrets
@@ -11,16 +12,16 @@
 {{- end }}
 
 # Optional features that are plain files.
-{{- if not (dig "features" "rmGuard" true .) }}
+{{- if not ($f.rmGuard) }}
 .local/bin/rm
 {{- end }}
-{{- if not (dig "features" "commitPolicy" true .) }}
+{{- if not ($f.commitPolicy) }}
 .local/bin/git-commit-policy
 {{- end }}
-{{- if not (dig "features" "securityTools" true .) }}
+{{- if not ($f.securityTools) }}
 .local/bin/git-secret-scan
 .local/bin/sec-scan
 {{- end }}
-{{- if not (dig "features" "cfs" false .) }}
+{{- if not ($f.cfs) }}
 .local/bin/adi-usb-attach
 {{- end }}

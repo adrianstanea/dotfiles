@@ -21,7 +21,7 @@ Rendered output is what chezmoi would run, so shellcheck sees the real script fo
 
 ## Fixtures
 
-Each file in `tests/fixtures/` is a chezmoi config whose `[data]` section stands in for the answers `chezmoi init` records. `all-on.toml` enables every feature and `all-off.toml` disables them all. When you add a feature flag, add it to both, or rendering fails on a missing key.
+Each file in `tests/fixtures/` is a chezmoi config whose `[data]` section stands in for the answers `chezmoi init` records, plus `[data.facts]` overrides that pretend to be another machine: an Arch workstation with every opt-in on, Ubuntu on WSL, a Debian dev container, the minimal profile, and a `legacy` config written before profiles existed. Add a fixture when a template branches on a new fact or profile.
 
 ## Commit-time hooks
 

@@ -1,4 +1,5 @@
-{{ if dig "features" "aiTooling" true . -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{ if $f.aiTooling -}}
 #!/usr/bin/env bash
 # Install the third-party skills listed in .chezmoidata/tools.yaml (externalSkills) at user
 # scope with `gh skill install` (gh >= 2.90). Re-runs when the list changes.

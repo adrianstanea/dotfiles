@@ -43,7 +43,7 @@ externalSkills:
   - {repo: bashly-framework/bashly-ai-kit, skill: bashly, pin: c20c1218daea434205b4c64ad2706f8ef2c4855a}
 
 # Claude Code research and ML tooling at user scope (features.claudeResearch). Bumping a
-# version re-runs run_onchange_after_install-claude-research.sh.tmpl.
+# version re-runs run_onchange_after_32-install-claude-research.sh.tmpl.
 claudeResearch:
   # MCP server, run on demand with uvx (needs uv). Apache-2.0, no credentials; it contacts
   # arxiv.org and caches PDFs in ~/.arxiv-mcp-server.

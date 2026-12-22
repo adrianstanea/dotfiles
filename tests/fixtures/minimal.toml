@@ -1,0 +1,17 @@
+# Test fixture: Minimal profile: shell and Git configuration only.
+[data]
+profile = "minimal"
+githubDefault = ""
+
+[data.facts]
+osId = "ubuntu"
+pkgManager = "apt-get"
+isArch = false
+isWsl = false
+isContainer = false
+
+[data.features]
+cfs = false
+claudeResearch = false
+texlive = false
+ghostty = false

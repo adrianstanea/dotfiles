@@ -1,4 +1,5 @@
-{{ if dig "features" "cliTools" true . -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{ if $f.cliTools -}}
 #!/usr/bin/env bash
 # Install the tools listed in ~/.config/mise/config.toml (features.cliTools).
 # Re-runs whenever that list changes: {{ include "dot_config/mise/config.toml" | sha256sum }}

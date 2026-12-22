@@ -1,4 +1,5 @@
-{{ if dig "features" "cliTools" true . -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{ if $f.cliTools -}}
 #!/usr/bin/env bash
 # Install or upgrade mise into ~/.local/bin (features.cliTools).
 # mise then installs the CLI toolset listed in ~/.config/mise/config.toml.

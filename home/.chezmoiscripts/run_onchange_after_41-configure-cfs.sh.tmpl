@@ -1,4 +1,5 @@
-{{- if and .features.cfs (eq .chezmoi.os "linux") -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{- if and $f.cfs (eq .chezmoi.os "linux") -}}
 #!/usr/bin/env bash
 # Wire CodeFusion Studio into VS Code (WSL remote or native), Claude Code and USB debugging:
 #   1. install the CFS extension bundled with the installed SDK into VS Code on this machine;
@@ -90,7 +91,7 @@ old_rule_file=/etc/udev/rules.d/60-adi-daplink.rules # earlier name, DAPLink onl
 # /dev/serial/by-id/ (it includes the serial number) to tell them apart.
 rule_content="# ADI board debug probes (cfs.debugProbes): OpenOCD and serial consoles without sudo,
 # plus stable names under /dev/adi/.
-# Managed by chezmoi (run_onchange_after_configure-cfs.sh.tmpl).
+# Managed by chezmoi (run_onchange_after_41-configure-cfs.sh.tmpl).
 {{- range .cfs.debugProbes }}
 # {{ .name }}
 SUBSYSTEM==\"usb\", ATTR{idVendor}==\"{{ .vid }}\", ATTR{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"

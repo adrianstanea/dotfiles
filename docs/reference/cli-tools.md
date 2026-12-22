@@ -48,21 +48,21 @@ Declared in `home/dot_config/mise/config.toml` and installed into `~/.local/shar
 
 | Tool | Command | Installed by | Location | Upgrade |
 | --- | --- | --- | --- | --- |
-| [zsh](https://www.zsh.org) | `zsh` | `run_once_before_install-zsh.sh` | system package | package manager |
-| [Oh My Zsh](https://ohmyz.sh) + plugins | — | `run_once_install-ohmyzsh.sh` | `~/.oh-my-zsh` | `omz update` |
-| [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `run_once_install-fzf.sh` | `~/.fzf` | `cd ~/.fzf && git pull && ./install --bin` |
-| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `run_once_install-nvim.sh.tmpl` and `.chezmoiexternal.toml.tmpl` | binary in `/opt/nvim-linux-*`; config in `~/.config/nvim` | re-run the script for Neovim; `chezmoi apply -R always` for NvChad |
-| [uv](https://docs.astral.sh/uv/) | `uv`, `uvx` | `run_once_install-uv.sh` | `~/.local/bin` | `uv self update` |
-| [Pixi](https://pixi.prefix.dev/) | `pixi` | `run_once_install-pixi.sh` | `~/.pixi/bin` | `pixi self-update` |
-| uv tools: skillevaluator, prek, graphify | — | `run_onchange_after_install-uv-tools.sh.tmpl` | `~/.local/bin` | `uv tool upgrade --all` |
-| [bun](https://bun.sh) | `bun` | `run_once_install-bun.sh` | `~/.bun` | `bun upgrade` |
-| [gh](https://cli.github.com) + gh-stack | `gh` | `run_onchange_install-gh.sh.tmpl` | apt repo, or `~/.local/bin` | package manager, or bump `gh.minVersion` |
-| [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `run_onchange_install-copilot-cli.sh.tmpl` | `~/.local/bin` | re-run the script |
+| [zsh](https://www.zsh.org) | `zsh` | `run_once_before_10-install-zsh.sh` | system package | package manager |
+| [Oh My Zsh](https://ohmyz.sh) + plugins | — | `run_once_after_29-install-ohmyzsh.sh` | `~/.oh-my-zsh` | `omz update` |
+| [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `run_once_after_24-install-fzf.sh` | `~/.fzf` | `cd ~/.fzf && git pull && ./install --bin` |
+| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `run_once_after_25-install-nvim.sh.tmpl` and `.chezmoiexternal.toml.tmpl` | binary in `/opt/nvim-linux-*`; config in `~/.config/nvim` | re-run the script for Neovim; `chezmoi apply -R always` for NvChad |
+| [uv](https://docs.astral.sh/uv/) | `uv`, `uvx` | `run_once_after_21-install-uv.sh` | `~/.local/bin` | `uv self update` |
+| [Pixi](https://pixi.prefix.dev/) | `pixi` | `run_once_after_23-install-pixi.sh` | `~/.pixi/bin` | `pixi self-update` |
+| uv tools: skillevaluator, prek, graphify | — | `run_onchange_after_30-install-uv-tools.sh.tmpl` | `~/.local/bin` | `uv tool upgrade --all` |
+| [bun](https://bun.sh) | `bun` | `run_once_after_22-install-bun.sh` | `~/.bun` | `bun upgrade` |
+| [gh](https://cli.github.com) + gh-stack | `gh` | `run_onchange_after_11-install-gh.sh.tmpl` | apt repo, or `~/.local/bin` | package manager, or bump `gh.minVersion` |
+| [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `run_onchange_after_28-install-copilot-cli.sh.tmpl` | `~/.local/bin` | re-run the script |
 | rm guard | `rm` | `dot_local/bin/executable_rm` (`rmGuard`) | `~/.local/bin` | chezmoi |
 | git-secret-scan, sec-scan | `sec-scan` | `dot_local/bin/` (`securityTools`) | `~/.local/bin` | chezmoi |
-| [cim](https://github.com/analogdevicesinc/cim) | `cim` | `run_once_install-cim.sh` | `~/.local/bin` | `cim utils update` |
-| [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `run_onchange_install-fastfetch.sh.tmpl` | `~/.local/bin` | `chezmoi execute-template < home/run_onchange_install-fastfetch.sh.tmpl \| bash` |
-| [Git](https://git-scm.com) (from source) | `git` | `run_after_install-git-source.sh.tmpl` | `/usr/local` | automatic on `chezmoi apply` |
+| [cim](https://github.com/analogdevicesinc/cim) | `cim` | `run_once_after_27-install-cim.sh` | `~/.local/bin` | `cim utils update` |
+| [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `run_onchange_after_26-install-fastfetch.sh.tmpl` | `~/.local/bin` | `chezmoi execute-template < home/.chezmoiscripts/run_onchange_after_26-install-fastfetch.sh.tmpl \| bash` |
+| [Git](https://git-scm.com) (from source) | `git` | `run_after_12-install-git-source.sh.tmpl` | `/usr/local` | automatic on `chezmoi apply` |
 | [ripgrep](https://github.com/BurntSushi/ripgrep), [tmux](https://github.com/tmux/tmux), [docker](https://docs.docker.com) | `rg`, `tmux`, `docker` | not managed: distro packages / Docker Desktop | system | package manager |
 
 ## Zsh plugins

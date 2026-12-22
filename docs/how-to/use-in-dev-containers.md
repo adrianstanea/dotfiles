@@ -17,7 +17,7 @@ Rebuild the container. VS Code clones the repository and runs `install`, which b
 ## What happens inside the container
 
 - Everything that installs into `~/.local` works without sudo: mise and its tools, fastfetch, the gh fallback tarball, uv, bun and the Copilot CLI.
-- `run_once_after_set-devcontainer-shell.sh` makes new VS Code terminals open in zsh straight away. It adds a marked block to `~/.bashrc` that `exec`s zsh in interactive bash, and writes `terminal.integrated.defaultProfile.linux = zsh` if no machine settings exist yet.
+- `run_once_after_92-set-devcontainer-shell.sh.tmpl` makes new VS Code terminals open in zsh straight away. It adds a marked block to `~/.bashrc` that `exec`s zsh in interactive bash, and writes `terminal.integrated.defaultProfile.linux = zsh` if no machine settings exist yet.
 - The fastfetch greeting is skipped in VS Code terminals (`TERM_PROGRAM=vscode`).
 - The host's directory trees don't exist in the container, so GitHub accounts are picked by **repository owner**, then the default. See [GitHub accounts](../explanation/github-accounts.md#containers).
 

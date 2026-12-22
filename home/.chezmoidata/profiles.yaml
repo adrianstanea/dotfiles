@@ -1,0 +1,65 @@
+# Feature registry: every feature flag with its default per machine profile.
+#
+# The profile (chezmoi.toml `profile`, chosen at `chezmoi init`) picks a column;
+# an explicit `[data.features]` entry in ~/.config/chezmoi/chezmoi.toml overrides it.
+# Templates read the merged result through the `features` template only:
+#
+#   {{- $f := includeTemplate "features" . | fromJson }}
+#   {{- if $f.cfs }} ... {{ end }}
+#
+# A feature missing here is a template error, so add new flags here first,
+# then to tests/fixtures/*.toml.
+featureDefaults:
+  gitSource: # build the latest stable Git from source (Ansible git_source role)
+    minimal: false
+    workstation: true
+    container: false
+  cfs: # Analog Devices CodeFusion Studio (prompted)
+    minimal: false
+    workstation: false
+    container: false
+  claudeResearch: # arXiv MCP server and CFS / Hugging Face plugins for Claude Code (prompted)
+    minimal: false
+    workstation: false
+    container: false
+  texlive: # TeX Live, scheme-full (prompted)
+    minimal: false
+    workstation: false
+    container: false
+  ghostty: # Ghostty terminal (Arch package) and its graphical-session service (prompted)
+    minimal: false
+    workstation: false
+    container: false
+  copilotCli: # GitHub Copilot CLI
+    minimal: false
+    workstation: true
+    container: true
+  fastfetch: # system info greeting in new terminals
+    minimal: false
+    workstation: true
+    container: false
+  cliTools: # the modern CLI toolset (~/.config/mise/conf.d/cli-tools.toml)
+    minimal: false
+    workstation: true
+    container: true
+  rmGuard: # ~/.local/bin/rm guard against deleting protected paths and unsaved work
+    minimal: true
+    workstation: true
+    container: true
+  commitPolicy: # commit message policy hooks in every repository
+    minimal: true
+    workstation: true
+    container: true
+  aiTooling: # Claude settings and plugins, external skills, stow
+    minimal: false
+    workstation: true
+    container: true
+  securityTools: # global gitleaks pre-commit hook and sec-scan (needs cliTools)
+    minimal: false
+    workstation: true
+    container: true
+
+profiles:
+  workstation: Personal machine or WSL distribution with the full toolset
+  container: Dev container or Codespace; no slow builds or GUI pieces
+  minimal: Shell and Git configuration only, for servers and throwaway machines

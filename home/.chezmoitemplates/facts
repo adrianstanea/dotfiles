@@ -1,0 +1,20 @@
+{{- /*
+  Machine facts as JSON, detected on every apply. A [data.facts] entry in
+  chezmoi.toml overrides a detected value (tests/fixtures use this).
+  Usage: {{- $facts := includeTemplate "facts" . | fromJson }}
+*/ -}}
+{{- $osRelease := dig "osRelease" dict .chezmoi -}}
+{{- $osId := dig "id" .chezmoi.os $osRelease -}}
+{{- $osLike := dig "idLike" "" $osRelease -}}
+{{- $pkgManager := "" -}}
+{{- range list "pacman" "apt-get" "dnf" "zypper" "apk" "brew" -}}
+{{-   if and (not $pkgManager) (lookPath .) -}}{{- $pkgManager = . -}}{{- end -}}
+{{- end -}}
+{{- $detected := dict
+      "osId" $osId
+      "pkgManager" $pkgManager
+      "isArch" (or (eq $osId "arch") (contains "arch" $osLike))
+      "isWsl" (and (eq .chezmoi.os "linux") (contains "microsoft" (lower (dig "kernel" "osrelease" "" .chezmoi))))
+      "isContainer" (or (stat "/.dockerenv") (stat "/run/.containerenv") (env "REMOTE_CONTAINERS") (env "CODESPACES") (env "DEVCONTAINER") | not | not)
+-}}
+{{- toJson (mergeOverwrite $detected (dig "facts" dict .)) -}}

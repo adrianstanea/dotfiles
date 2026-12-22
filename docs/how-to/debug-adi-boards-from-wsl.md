@@ -7,8 +7,8 @@ CodeFusion Studio (CFS) has an AI Debug Assistant: an MCP server inside the CFS 
 ## Set it up
 
 1. Turn on `features.cfs` ([how](toggle-features.md)) and run `chezmoi apply`.
-   - `run_onchange_install-cfs.sh` downloads the installer from `cfs.installerUrl` into `~/Downloads`, checks it against `cfs.sha256`, and installs it silently into `~/analog/cfs/<version>`. This accepts the [CFS license](https://download.analog.com/codefusion-studio/versions.html).
-   - `run_onchange_after_configure-cfs.sh` then does four things:
+   - `run_onchange_after_13-install-cfs.sh` downloads the installer from `cfs.installerUrl` into `~/Downloads`, checks it against `cfs.sha256`, and installs it silently into `~/analog/cfs/<version>`. This accepts the [CFS license](https://download.analog.com/codefusion-studio/versions.html).
+   - `run_onchange_after_41-configure-cfs.sh` then does four things:
      - installs the bundled extension into the VS Code **server** in WSL;
      - sets `cfs.mcp.port` (`cfs.mcpPort`, default 56448) and `cfs.mcp.runOnActivation` in `~/.vscode-server/data/Machine/settings.json`;
      - registers the server with Claude Code as `cfs-debug` (user scope);

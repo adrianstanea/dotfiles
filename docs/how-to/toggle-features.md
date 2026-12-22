@@ -1,6 +1,6 @@
 # Turn features on or off
 
-Optional parts of the setup are controlled by feature flags in your machine's chezmoi config. The full list with defaults is in [Feature flags](../reference/configuration.md#feature-flags).
+Optional parts of the setup are controlled by feature flags. Your machine's **profile** sets their defaults, and an entry in your chezmoi config overrides one. The full list with the defaults per profile is in [Feature flags](../reference/configuration.md#feature-flags).
 
 ## Change a flag
 
@@ -10,7 +10,7 @@ Optional parts of the setup are controlled by feature flags in your machine's ch
    chezmoi edit-config        # opens ~/.config/chezmoi/chezmoi.toml
    ```
 
-2. Edit the value under `[data.features]`:
+2. Add or edit the value under `[data.features]`. Delete a line to go back to the profile's default:
 
    ```toml
    [data.features]
@@ -24,9 +24,13 @@ Optional parts of the setup are controlled by feature flags in your machine's ch
    chezmoi apply
    ```
 
+## Change the profile
+
+Set `profile` under `[data]` to `workstation`, `container` or `minimal`, then `chezmoi apply`. Flags listed under `[data.features]` keep their values; delete them to take the new profile's defaults.
+
 ## Answer the questions again
 
-To be asked every feature question again, use the interactive init:
+To be asked the profile and opt-in questions again, use the interactive init:
 
 ```bash
 chezmoi --source ~/git-repos/adrianstanea/dotfiles init
@@ -44,8 +48,7 @@ Turning a flag off **stops future installs**. It never uninstalls anything:
 | `fastfetch` | `rm ~/.local/bin/fastfetch` (the greeting disappears by itself) |
 | `copilotCli` | `rm ~/.local/bin/copilot` |
 | `gitSource` | `sudo rm /usr/local/bin/git` and the rest of the `/usr/local` install |
-| `ghostty`, `zsh`, `unzip` | `sudo pacman -R <package>` |
-| `ghosttyService` | `systemctl --user disable app-com.mitchellh.ghostty.service` |
+| `ghostty` | `systemctl --user disable app-com.mitchellh.ghostty.service`, then `sudo pacman -R ghostty` |
 | `cfs` | Run the uninstaller in `~/analog/cfs/<version>`, or delete that directory |
 | `texlive` | `sudo rm -rf /usr/local/texlive/<year>` |
 

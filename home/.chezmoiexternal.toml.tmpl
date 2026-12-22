@@ -1,10 +1,11 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
 [".config/nvim"]
     type = "git-repo"
     url = "https://github.com/NvChad/starter.git"
     refreshPeriod = "168h"
     clone.args = ["--depth", "1"]
 
-{{- if dig "features" "aiTooling" true . }}
+{{- if $f.aiTooling }}
 {{- $raw := printf "https://raw.githubusercontent.com/%s/%s" .aiBootstrap.repo .aiBootstrap.ref }}
 # Personal agent workflow rules, shared across every project (ai-bootstrap/claude/CLAUDE.md).
 # Bump aiBootstrap.ref in .chezmoidata/tools.yaml to update.

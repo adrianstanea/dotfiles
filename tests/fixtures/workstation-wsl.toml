@@ -1,0 +1,17 @@
+# Test fixture: Ubuntu on WSL with the profile defaults.
+[data]
+profile = "workstation"
+githubDefault = ""
+
+[data.facts]
+osId = "ubuntu"
+pkgManager = "apt-get"
+isArch = false
+isWsl = true
+isContainer = false
+
+[data.features]
+cfs = false
+claudeResearch = false
+texlive = false
+ghostty = false

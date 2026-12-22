@@ -1,7 +1,8 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
 #!/usr/bin/env python3
 # chezmoi modify script for ~/.claude/settings.json: merge the managed keys into whatever
 # Claude Code has written, so its own edits (model, theme, ...) survive `chezmoi apply`.
-{{- if not (dig "features" "aiTooling" true .) }}
+{{- if not ($f.aiTooling) }}
 import sys
 sys.stdout.write(sys.stdin.read())
 {{- else }}

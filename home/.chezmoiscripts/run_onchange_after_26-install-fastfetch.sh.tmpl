@@ -1,4 +1,5 @@
-{{ if dig "features" "fastfetch" true . -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{ if $f.fastfetch -}}
 #!/usr/bin/env bash
 # Install or upgrade fastfetch into ~/.local/bin (features.fastfetch).
 # https://github.com/fastfetch-cli/fastfetch

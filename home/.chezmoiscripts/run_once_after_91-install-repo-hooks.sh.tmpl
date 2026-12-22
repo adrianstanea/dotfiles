@@ -2,6 +2,7 @@
 # Install this repository's git hooks with prek (secret scanning with gitleaks) in
 # the dotfiles checkout, so leaks are blocked at commit time on every machine.
 set -euo pipefail
+{{ template "lib.sh" . }}
 
 repo={{ .chezmoi.workingTree | quote }}
 if [[ ! -f "$repo/.pre-commit-config.yaml" ]]; then
@@ -9,10 +10,7 @@ if [[ ! -f "$repo/.pre-commit-config.yaml" ]]; then
   exit 0
 fi
 
-if ! command -v prek >/dev/null 2>&1; then
-  echo "prek is not installed; install it (uv tool install prek), then run: prek install in $repo" >&2
-  exit 0
-fi
+need prek "it is a uv tool in .chezmoidata/tools.yaml"
 
 cd "$repo"
 prek install

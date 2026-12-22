@@ -1,6 +1,6 @@
 # Keep machine-local settings and secrets
 
-Some settings belong to one machine only, and secrets must never be committed. Three untracked files are created once, as comment-only templates, by `run_once_create-local-settings.sh`. chezmoi never manages or overwrites them, and `.gitignore` plus `.chezmoiignore` keep them out of the repository.
+Some settings belong to one machine only, and secrets must never be committed. Three untracked files are created once, as comment-only templates, by `run_once_after_90-create-local-settings.sh`. chezmoi never manages or overwrites them, and `.gitignore` plus `.chezmoiignore` keep them out of the repository.
 
 | File | Loaded by | Use it for |
 | --- | --- | --- |

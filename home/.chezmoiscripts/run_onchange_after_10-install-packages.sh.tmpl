@@ -1,13 +1,13 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
-packages=()
-if {{ if .features.ghostty }}true{{ else }}false{{ end }}; then packages+=(ghostty); fi
-if {{ if .features.zsh }}true{{ else }}false{{ end }}; then packages+=(zsh); fi
-if {{ if .features.unzip }}true{{ else }}false{{ end }}; then packages+=(unzip); fi
+# unzip is a base package on Arch; zsh comes from run_once_before_10-install-zsh.sh.
+packages=(unzip)
+if {{ if $f.ghostty }}true{{ else }}false{{ end }}; then packages+=(ghostty); fi
 # GNU Stow links config trees into project checkouts (features.aiTooling).
 apt_packages=()
-if {{ if dig "features" "aiTooling" true . }}true{{ else }}false{{ end }}; then
+if {{ if $f.aiTooling }}true{{ else }}false{{ end }}; then
   packages+=(stow)
   apt_packages+=(stow)
 fi
@@ -31,7 +31,7 @@ fi
 
 if [[ "$(uname -s)" != Linux ]] || ! command -v pacman >/dev/null 2>&1; then
   echo "These optional packages are currently supported only on Arch Linux with pacman." >&2
-  echo "Install manually or disable features.ghostty, features.zsh, and features.unzip in chezmoi.toml." >&2
+  echo "Install them manually, or disable features.ghostty in chezmoi.toml." >&2
   exit 1
 fi
 

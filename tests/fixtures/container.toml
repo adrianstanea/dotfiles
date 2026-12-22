@@ -1,0 +1,17 @@
+# Test fixture: Debian dev container.
+[data]
+profile = "container"
+githubDefault = ""
+
+[data.facts]
+osId = "debian"
+pkgManager = "apt-get"
+isArch = false
+isWsl = false
+isContainer = true
+
+[data.features]
+cfs = false
+claudeResearch = false
+texlive = false
+ghostty = false

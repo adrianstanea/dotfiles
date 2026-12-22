@@ -4,7 +4,7 @@ Distro Git often lags behind. `scripts/install-git-from-source` builds the lates
 
 ## With chezmoi (default)
 
-`features.gitSource` is on by default, so `run_after_install-git-source.sh.tmpl` runs the script after **every** `chezmoi apply`. It only rebuilds when `/usr/local/bin/git` is missing or is a different version than the latest tag, so most runs finish quickly.
+`features.gitSource` is on by default, so `run_after_12-install-git-source.sh.tmpl` runs the script after **every** `chezmoi apply`. It only rebuilds when `/usr/local/bin/git` is missing or is a different version than the latest tag, so most runs finish quickly.
 
 ## By hand
 

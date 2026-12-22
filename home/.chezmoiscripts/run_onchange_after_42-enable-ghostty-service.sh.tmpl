@@ -1,9 +1,9 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{- $facts := includeTemplate "facts" . | fromJson -}}
+{{- if and $f.ghostty (not $facts.isContainer) -}}
 #!/usr/bin/env bash
+# Start Ghostty with the graphical session (features.ghostty).
 set -euo pipefail
-
-if ! {{ if .features.ghosttyService }}true{{ else }}false{{ end }}; then
-  exit 0
-fi
 
 unit=app-com.mitchellh.ghostty.service
 if [[ "$(uname -s)" != Linux ]]; then
@@ -22,3 +22,4 @@ if systemctl --user is-enabled --quiet "$unit"; then
 fi
 
 systemctl --user enable "$unit"
+{{ end -}}

@@ -1,3 +1,4 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
 # Managed by chezmoi. Machine-local settings (safe.directory, ...) go in ~/.gitconfig.local.
 {{- $default := .github.default -}}
 {{- if .githubDefault -}}
@@ -73,7 +74,7 @@
 [alias]
 	dft = difftool --tool=difftastic
 	dlog = -c diff.external=difft log -p --ext-diff
-{{- if dig "features" "securityTools" true . }}
+{{- if $f.securityTools }}
 
 # Secret scan on every commit in every repository (gitleaks via
 # ~/.local/bin/git-secret-scan). Config-based hooks (Git 2.54+) run alongside
@@ -83,7 +84,7 @@
 	event = pre-commit
 	command = "\"$HOME/.local/bin/git-secret-scan\""
 {{- end }}
-{{- if dig "features" "commitPolicy" true . }}
+{{- if $f.commitPolicy }}
 
 # Commit message policy in every repository (~/.local/bin/git-commit-policy):
 # no Co-authored-by or AI attribution ever; `type(scope): Summary`, 72-column

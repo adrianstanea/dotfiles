@@ -1,0 +1,17 @@
+# Test fixture: Arch workstation with every opt-in feature.
+[data]
+profile = "workstation"
+githubDefault = ""
+
+[data.facts]
+osId = "arch"
+pkgManager = "pacman"
+isArch = true
+isWsl = false
+isContainer = false
+
+[data.features]
+cfs = true
+claudeResearch = true
+texlive = true
+ghostty = true

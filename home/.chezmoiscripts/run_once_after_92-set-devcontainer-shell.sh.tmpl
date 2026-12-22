@@ -1,5 +1,8 @@
+{{- $facts := includeTemplate "facts" . | fromJson -}}
+{{- if $facts.isContainer -}}
 #!/usr/bin/env bash
 set -euo pipefail
+{{ template "lib.sh" . }}
 
 # In dev containers VS Code decides the terminal shell when its server starts,
 # so `chsh` alone is not picked up until the window reloads. Make new terminals
@@ -7,19 +10,7 @@ set -euo pipefail
 #   1. an interactive-bash hook in ~/.bashrc that execs zsh (containers only);
 #   2. a VS Code remote machine setting selecting the zsh terminal profile.
 
-in_container=false
-if [[ -n "${REMOTE_CONTAINERS:-}${CODESPACES:-}" || -f /.dockerenv ]]; then
-  in_container=true
-fi
-if [[ "$in_container" != true ]]; then
-  echo "Not in a container; skipping dev container shell setup."
-  exit 0
-fi
-
-if ! command -v zsh >/dev/null 2>&1; then
-  echo "zsh not found; skipping dev container shell setup." >&2
-  exit 0
-fi
+need zsh "it is installed before this script runs"
 
 bashrc="$HOME/.bashrc"
 marker="# >>> dotfiles: switch to zsh in containers >>>"
@@ -53,3 +44,4 @@ else
 EOF
 fi
 echo "New terminals will start in zsh; no reload or 'exec zsh' needed."
+{{ end -}}

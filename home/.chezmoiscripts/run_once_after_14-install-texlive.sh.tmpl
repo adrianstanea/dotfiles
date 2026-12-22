@@ -1,4 +1,5 @@
-{{- if .features.texlive -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{- if $f.texlive -}}
 #!/usr/bin/env bash
 set -euo pipefail
 

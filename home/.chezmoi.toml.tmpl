@@ -1,20 +1,27 @@
+{{- /* A container gets the container profile by default. */ -}}
+{{- $isContainer := or (stat "/.dockerenv") (stat "/run/.containerenv") (env "REMOTE_CONTAINERS") (env "CODESPACES") (env "DEVCONTAINER") | not | not -}}
+
+{{- /* Profile: picks the feature defaults in .chezmoidata/profiles.yaml */ -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile (workstation, container, minimal)" (list "workstation" "container" "minimal") (ternary "container" "workstation" $isContainer) -}}
+
+{{- /* Explicit feature overrides from an existing config survive re-init. */ -}}
+{{- $old := dig "features" dict . -}}
+{{- $skip := list "cfs" "claudeResearch" "texlive" "ghostty" "ghosttyService" "zsh" "unzip" -}}
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 
-data.githubDefault = {{ promptStringOnce . "githubDefault" "Default GitHub account override (blank uses the shared default)?" "" | quote }}
+[data]
+profile = {{ $profile | quote }}
+githubDefault = {{ promptStringOnce . "githubDefault" "Default GitHub account override (blank uses the shared default)?" "" | quote }}
 
+# Overrides of the profile defaults. Delete a line to fall back to the default;
+# add any flag from .chezmoidata/profiles.yaml to override it.
 [data.features]
-gitSource = {{ promptBoolOnce . "features.gitSource" "Build and install the latest stable Git from source?" true }}
 cfs = {{ promptBoolOnce . "features.cfs" "Install Analog Devices CodeFusion Studio?" false }}
 claudeResearch = {{ promptBoolOnce . "features.claudeResearch" "Register the arXiv MCP server and the CFS and Hugging Face plugins with Claude Code?" false }}
-texlive = {{ promptBoolOnce . "features.texlive" "Install TeX Live 2025 (scheme-full, several GB, takes a long time)?" false }}
-ghostty = {{ promptBoolOnce . "features.ghostty" "Install Ghostty (Arch Linux only)?" false }}
-zsh = {{ promptBoolOnce . "features.zsh" "Install Zsh (Arch Linux only)?" false }}
-unzip = {{ promptBoolOnce . "features.unzip" "Install unzip (Arch Linux only)?" false }}
-ghosttyService = {{ promptBoolOnce . "features.ghosttyService" "Enable Ghostty for the graphical-session systemd target?" false }}
-copilotCli = {{ promptBoolOnce . "features.copilotCli" "Install the GitHub Copilot CLI standalone binary?" true }}
-fastfetch = {{ promptBoolOnce . "features.fastfetch" "Install fastfetch and show system info in new terminals?" true }}
-cliTools = {{ promptBoolOnce . "features.cliTools" "Install the modern CLI toolset with mise (replaces nvm)?" true }}
-rmGuard = {{ promptBoolOnce . "features.rmGuard" "Guard recursive rm against deleting protected paths and unsaved Git work?" true }}
-commitPolicy = {{ promptBoolOnce . "features.commitPolicy" "Enforce the commit message policy (no Co-authored-by, type(scope): Summary, sign-off) in every repo?" true }}
-aiTooling = {{ promptBoolOnce . "features.aiTooling" "Set up the AI-agent layer (Claude user settings and plugins, external skills, stow)?" true }}
-securityTools = {{ promptBoolOnce . "features.securityTools" "Scan every commit for secrets with a global gitleaks hook (and add sec-scan)?" true }}
+texlive = {{ promptBoolOnce . "features.texlive" "Install TeX Live (scheme-full, several GB, takes a long time)?" false }}
+ghostty = {{ or (dig "ghosttyService" false $old) (promptBoolOnce . "features.ghostty" "Install Ghostty and enable it for the graphical session (Arch Linux)?" false) }}
+{{- range $name, $value := $old }}
+{{-   if not (has $name $skip) }}
+{{ $name }} = {{ $value }}
+{{-   end }}
+{{- end }}

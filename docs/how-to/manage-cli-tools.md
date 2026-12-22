@@ -28,7 +28,7 @@ The CLI toolset is declared in one file, `home/dot_config/mise/config.toml`, and
    chezmoi apply
    ```
 
-   The tool list is part of the installer's checksum, so `run_onchange_after_install-mise-tools.sh.tmpl` runs again and installs only the new tool.
+   The tool list is part of the installer's checksum, so `run_onchange_after_20-install-mise-tools.sh.tmpl` runs again and installs only the new tool.
 
 4. If the tool needs a shell hook or aliases, add a guarded block to `home/dot_config/zsh/45-cli-tools.zsh`:
 
