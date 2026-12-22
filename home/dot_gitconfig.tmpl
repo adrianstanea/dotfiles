@@ -28,6 +28,11 @@
 	helper = "!f() { h=\"$HOME/.local/bin/git-credential-gh-account\"; [ -x \"$h\" ] && exec \"$h\" \"$@\"; }; f"
 	useHttpPath = true
 
+# NvChad references this plugin on Codeberg; GitHub hosts the same repository
+# and remains reachable on networks that block Codeberg.
+[url "https://github.com/FelipeLema/cmp-async-path.git"]
+	insteadOf = https://codeberg.org/FelipeLema/cmp-async-path.git
+
 # Commit identity per account. Owner rules come first so directory rules win.
 {{- range .github.accounts }}
 {{- $user := .user }}
