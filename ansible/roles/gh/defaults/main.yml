@@ -1,0 +1,4 @@
+---
+gh_apt_keyring: /etc/apt/keyrings/githubcli-archive-keyring.gpg
+gh_package:
+  Archlinux: github-cli

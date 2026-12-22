@@ -28,7 +28,7 @@ Short recipes for when you already know what you want.
 - [Turn features on or off](how-to/toggle-features.md)
 - [Keep machine-local settings and secrets](how-to/machine-local-settings.md)
 - [Use these dotfiles in a VS Code dev container](how-to/use-in-dev-containers.md)
-- [Install the latest Git from source](how-to/install-git-from-source.md)
+- [Install a newer Git from source](how-to/install-git-from-source.md)
 
 **Tools**
 - [Add, upgrade or remove a CLI tool](how-to/manage-cli-tools.md)

@@ -1,0 +1,51 @@
+---
+# Let OpenOCD and serial consoles open the ADI debug probes (cfs.debugProbes) without
+# sudo, with stable names that survive re-plugging: /dev/adi/<name>-uart for the serial
+# port, /dev/adi/<name>-hid for the CMSIS-DAP interface. With two probes of the same kind
+# the last one wins; /dev/serial/by-id/ tells them apart.
+- name: Create the plugdev group
+  ansible.builtin.group:
+    name: plugdev
+    system: true
+  become: true
+
+- name: Read the existing groups
+  ansible.builtin.getent:
+    database: group
+
+# Some USB-UART ttys (the EV kits' FT231X) end up in dialout after attach even though
+# the rule sets plugdev, so join dialout too where it exists.
+- name: Add the user to plugdev and dialout
+  ansible.builtin.user:
+    name: "{{ ansible_facts['user_id'] }}"
+    groups: "{{ ['plugdev'] + (['dialout'] if 'dialout' in ansible_facts['getent_group'] else []) }}"
+    append: true
+  become: true
+  notify: Explain that the new groups need a new login
+
+- name: Check for udev
+  ansible.builtin.stat:
+    path: /etc/udev/rules.d
+  register: udev_rules_dir
+
+- name: Warn that udev is missing
+  ansible.builtin.debug:
+    msg: /etc/udev/rules.d is missing; the debug probes will need sudo for OpenOCD.
+  when: not udev_rules_dir.stat.exists
+
+- name: Remove the rule file with the earlier name
+  ansible.builtin.file:
+    path: "{{ udev_old_rule_file }}"
+    state: absent
+  become: true
+  when: udev_rules_dir.stat.exists
+  notify: Reload udev rules
+
+- name: Write the udev rule
+  ansible.builtin.template:
+    src: 60-adi-debug-probes.rules.j2
+    dest: "{{ udev_rule_file }}"
+    mode: "0644"
+  become: true
+  when: udev_rules_dir.stat.exists
+  notify: Reload udev rules

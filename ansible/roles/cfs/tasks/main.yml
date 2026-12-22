@@ -1,0 +1,47 @@
+---
+# Install CodeFusion Studio (cfs.version) into ~/analog/cfs/<version>, as the user. A new
+# cfs.version installs next to the old one. Turning on features.cfs accepts its license:
+# the terms for each version are at cfs.licenseUrl.
+- name: Set the CodeFusion Studio paths
+  ansible.builtin.set_fact:
+    cfs_home: "{{ ansible_facts['user_dir'] }}/analog/cfs/{{ cfs.version }}"
+    cfs_installer: "{{ ansible_facts['user_dir'] }}/Downloads/CodeFusionStudio_{{ cfs.version }}.run"
+
+- name: Check for CodeFusion Studio {{ cfs.version }}
+  ansible.builtin.stat:
+    path: "{{ cfs_home }}"
+  register: cfs_installed
+
+- name: Install CodeFusion Studio {{ cfs.version }}
+  when: not cfs_installed.stat.exists
+  block:
+    - name: Install the installer's runtime libraries
+      ansible.builtin.apt:
+        name: "{{ cfs_apt_prerequisites }}"
+        state: present
+      become: true
+      when: ansible_facts['os_family'] == 'Debian'
+
+    - name: Create ~/Downloads
+      ansible.builtin.file:
+        path: "{{ cfs_installer | dirname }}"
+        state: directory
+        mode: "0755"
+
+    # download.analog.com sits behind Akamai, which stalls clients without a browser
+    # User-Agent. ADI publishes no checksum; cfs.sha256 was recorded from a download.
+    - name: Download the installer (about 500 MB)
+      ansible.builtin.get_url:
+        url: "{{ cfs.installerUrl | replace('{version}', cfs.version) }}"
+        dest: "{{ cfs_installer }}"
+        checksum: "sha256:{{ cfs.sha256 }}"
+        headers:
+          User-Agent: Mozilla/5.0 (X11; Linux x86_64)
+        timeout: 600
+        mode: "0755"
+
+    - name: Run the installer, accepting the license at {{ cfs.licenseUrl }}
+      # --am: accept all installer messages, --al: accept the license, -c: no GUI.
+      ansible.builtin.command: "{{ cfs_installer }} install --am --al -c"
+      args:
+        creates: "{{ cfs_home }}"

@@ -17,3 +17,6 @@ local.zsh
 # Built documentation site (zensical build)
 site/
 .cache/
+
+# ansible-lint cache
+.ansible/

@@ -1,0 +1,42 @@
+---
+# System provisioning for the dotfiles: everything that needs root, plus installs
+# that belong with them. chezmoi runs this through scripts/provision with extra vars
+# rendered from its config (home/.chezmoitemplates/ansible-vars.json):
+#   features  feature flags after profile defaults and overrides
+#   facts     detected machine facts (isContainer, isWsl, ...)
+#   gh, git_source, rustup, cfs, texlive  pins from home/.chezmoidata
+# Tasks run as the user; only those marked `become: true` run as root.
+- name: Provision this machine
+  hosts: localhost
+  gather_facts: true
+  pre_tasks:
+    - name: Check that the chezmoi vars were passed
+      ansible.builtin.assert:
+        that:
+          - features is mapping
+          - facts is mapping
+        fail_msg: Run this playbook through scripts/provision, which passes the chezmoi vars.
+        quiet: true
+      tags: [always]
+  roles:
+    - role: packages
+      tags: [packages]
+    - role: shell
+      tags: [shell]
+    - role: gh
+      tags: [gh]
+    - role: git_source
+      tags: [git_source]
+      when: features.gitSource
+    - role: udev
+      tags: [udev]
+      when: features.cfs and not facts.isContainer
+    - role: cfs
+      tags: [cfs]
+      when: features.cfs
+    - role: texlive
+      tags: [texlive]
+      when: features.texlive
+    - role: services
+      tags: [services]
+      when: features.ghostty and not facts.isContainer

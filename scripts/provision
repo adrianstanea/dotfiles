@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Provision this machine with the Ansible playbook in ansible/ (system packages, gh,
+# login shell, Git from source, udev, CodeFusion Studio, TeX Live, services).
+#
+# Usage: scripts/provision [--vars FILE] [ansible-playbook options...]
+#   --vars FILE  extra vars as JSON; default: rendered from the chezmoi config with
+#                `chezmoi execute-template` (.chezmoitemplates/ansible-vars.json)
+#   e.g.  scripts/provision --check --diff
+#         scripts/provision --tags gh
+#
+# chezmoi runs this from run_onchange_before_30-provision.sh.tmpl. It installs the
+# pinned ansible-core with uv and the pinned collections, then runs the playbook as
+# the current user, becoming root only for tasks that need it.
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+log() { printf '%s\n' "$*"; }
+warn() { printf 'warning: %s\n' "$*" >&2; }
+die() {
+  printf 'error: %s\n' "$*" >&2
+  exit 1
+}
+has() { command -v "$1" >/dev/null 2>&1; }
+
+vars=""
+if [[ ${1:-} == --vars ]]; then
+  vars=${2:?--vars needs a file}
+  shift 2
+else
+  has chezmoi || die "chezmoi is needed to render the vars; or pass --vars FILE"
+  vars=$(mktemp)
+  trap 'rm -f "$vars"' EXIT
+  chezmoi execute-template '{{ includeTemplate "ansible-vars.json" . }}' >"$vars"
+fi
+
+# Privilege: root runs everything directly; otherwise Ansible becomes root with sudo.
+become=()
+sudo=()
+if ((EUID == 0)); then
+  become=(-e ansible_become=false)
+elif ! has sudo; then
+  warn "not root and sudo is missing: skipping system provisioning (see docs/explanation/architecture.md)"
+  exit 0
+else
+  sudo=(sudo)
+  if sudo -n true 2>/dev/null; then
+    :
+  elif [[ -t 0 ]]; then
+    become=(--ask-become-pass)
+  elif [[ -n ${SUDO_ASKPASS:-} ]]; then
+    # No terminal (an IDE or agent): sudo asks through the askpass helper.
+    sudo=(sudo -A)
+    # Ansible waits only 10 s for become by default; leave time to answer the prompt.
+    become=(-e 'ansible_become_flags=-H -A' --timeout 120)
+  else
+    die "sudo needs a password but there is no terminal; run 'mise run provision' in one"
+  fi
+fi
+
+# Ansible's modules run on the system Python (apt needs python3-apt from the distribution).
+if [[ ! -x /usr/bin/python3 ]]; then
+  log "Installing python3 for Ansible's modules..."
+  if has apt-get; then
+    "${sudo[@]}" apt-get update -qq
+    "${sudo[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 >/dev/null
+  elif has pacman; then
+    "${sudo[@]}" pacman -Syu --needed --noconfirm python
+  elif has dnf; then
+    "${sudo[@]}" dnf install -y python3
+  elif has zypper; then
+    "${sudo[@]}" zypper --non-interactive install python3
+  else
+    die "no supported package manager to install python3"
+  fi
+fi
+
+want=$(/usr/bin/python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["ansible_core_version"])' "$vars")
+have=$(ansible-playbook --version 2>/dev/null | sed -n '1s/.*\[core \([^]]*\)\].*/\1/p' || true)
+if [[ $have != "$want" ]]; then
+  log "Installing ansible-core $want (was ${have:-not installed})..."
+  if has uv; then
+    uv tool install --quiet --force "ansible-core==$want"
+  else
+    has mise || die "uv or mise is needed to install ansible-core"
+    mise exec uv@latest -- uv tool install --quiet --force "ansible-core==$want"
+  fi
+fi
+
+export ANSIBLE_CONFIG="$root/ansible/ansible.cfg"
+export ANSIBLE_COLLECTIONS_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/ansible/collections"
+ansible-galaxy collection install --upgrade -r "$root/ansible/requirements.yml" \
+  -p "$ANSIBLE_COLLECTIONS_PATH" >/dev/null
+
+ansible-playbook "$root/ansible/site.yml" -e "@$vars" "${become[@]}" "$@"

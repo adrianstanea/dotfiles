@@ -1,0 +1,6 @@
+---
+# Pinned collections; scripts/provision installs them into
+# ~/.local/share/dotfiles/ansible/collections.
+collections:
+  - name: community.general # pacman
+    version: "14.1.0"

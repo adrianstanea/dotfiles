@@ -6,14 +6,14 @@ Every change runs through the same checks locally, at commit time and in CI. The
 
 ```bash
 cd ~/git-repos/adrianstanea/dotfiles
-mise install           # once: installs the pinned chezmoi, shellcheck, shfmt, bats, actionlint, prek, uv
+mise install           # once: installs the pinned chezmoi, shellcheck, shfmt, bats, actionlint, prek, uv, ansible-lint
 mise run test          # render + lint + bats; what CI runs
 ```
 
 | Task | What it does |
 | --- | --- |
 | `mise run render` | Renders every template with each config in `tests/fixtures/` into `.cache/tests/<fixture>/`. A template error fails the task. |
-| `mise run lint` | `render`, then shellcheck over shell sources, bats files and every rendered script, `shfmt -i 2 -ci -d`, and actionlint |
+| `mise run lint` | `render`, then shellcheck over shell sources, bats files and every rendered script, `shfmt -i 2 -ci -d`, actionlint, and ansible-lint (production profile) over `ansible/` |
 | `mise run fmt` | Rewrites shell sources with shfmt |
 | `mise run test` | `lint`, then the bats suites in `tests/bats/` |
 

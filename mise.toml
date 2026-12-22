@@ -10,13 +10,15 @@ bats = "1.14.0"
 actionlint = "1.7.12"
 prek = "0.6.2"
 uv = "0.14.0"
+# Lints ansible/; Python 3.13 because ansible-core 2.22 needs it.
+"pipx:ansible-lint" = { version = "26.11.1", uvx_args = "--python 3.13 --with ansible-core==2.22.1" }
 
 [tasks.render]
 description = "Render every template for each test profile into .cache/tests"
 run = "tests/render.py"
 
 [tasks.lint]
-description = "shellcheck (sources and rendered templates), shfmt, actionlint"
+description = "shellcheck (sources and rendered templates), shfmt, actionlint, ansible-lint"
 depends = ["render"]
 run = "tests/lint.sh"
 
@@ -28,6 +30,10 @@ run = "tests/lint.sh --fix"
 description = "Lint, render and run the bats suite"
 depends = ["lint"]
 run = "bats tests/bats"
+
+[tasks.provision]
+description = "Run the Ansible provisioning for this machine; extra args go to ansible-playbook (e.g. --check --diff, --tags gh)"
+run = "scripts/provision"
 
 [tasks.docs]
 description = "Serve the docs with live reload at http://localhost:8000"

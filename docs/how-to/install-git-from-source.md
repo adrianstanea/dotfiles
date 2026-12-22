@@ -1,28 +1,21 @@
-# Install the latest Git from source
+# Install a newer Git from source
 
-Distro Git often lags behind. `scripts/install-git-from-source` builds the latest stable release. It works on its own: it needs only bash, a working `git`, `sudo` (or root) and network access, not chezmoi.
+Distro Git often lags behind. With `features.gitSource` (on by default in the workstation profile), the `git_source` Ansible role builds the Git release pinned in `gitSource` (`home/.chezmoidata/tools.yaml`) into `/usr/local`. The tarball is checked against the pinned sha256.
 
-## With chezmoi (default)
+## How it runs
 
-`features.gitSource` is on by default, so `run_after_12-install-git-source.sh.tmpl` runs the script after **every** `chezmoi apply`. It only rebuilds when `/usr/local/bin/git` is missing or is a different version than the latest tag, so most runs finish quickly.
+The role runs as part of the system provisioning ([chezmoi scripts](../reference/chezmoi-scripts.md#system-provisioning-ansible)). It does nothing when `/usr/local/bin/git --version` already matches the pin. Otherwise it:
 
-## By hand
+1. installs the build dependencies (apt, dnf, pacman or zypper);
+2. installs Rust into `~/.cargo` with the pinned rustup-init, as you, if `cargo` is missing (Git builds Rust code by default);
+3. downloads and unpacks the tarball, then runs `./configure` and `make` as you;
+4. runs `make install` as root, and deletes the build directory.
 
-```bash
-~/dotfiles/scripts/install-git-from-source                       # latest stable into /usr/local
-~/dotfiles/scripts/install-git-from-source --version 2.50.1 --prefix ~/.local
-~/dotfiles/scripts/install-git-from-source --force               # rebuild anyway
-```
+## Upgrade Git
 
-| Option | Effect |
-| --- | --- |
-| `--prefix DIR` | Install prefix (default `/usr/local`) |
-| `--version X.Y.Z` | A specific version instead of the latest stable |
-| `--no-deps` | Don't install build dependencies (apt, dnf, pacman or zypper) |
-| `--no-rust` | Build without Rust (`NO_RUST=1`); no rustup or cargo needed |
-| `--force` | Rebuild even if that version is installed |
-
-If `cargo` is missing, the script installs Rust with the official rustup installer, because Git builds Rust code by default. Pass `--no-rust` to avoid that.
+1. Pick the release from <https://www.kernel.org/pub/software/scm/git/> and copy its line from `sha256sums.asc`.
+2. Set `gitSource.version` and `gitSource.sha256` in `home/.chezmoidata/tools.yaml`.
+3. Run `chezmoi apply`, or just this role: `mise run provision --tags git_source`.
 
 ## Turn it off
 

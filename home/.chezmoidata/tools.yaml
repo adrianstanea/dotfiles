@@ -1,5 +1,5 @@
-# Machine-level tools for the AI-agent setup. Bumping a value re-runs the
-# matching run_onchange_ installer on the next `chezmoi apply`.
+# Pinned tool versions and checksums. Bumping a value re-runs whatever installs it
+# (a run_onchange_ script or the Ansible provisioning) on the next `chezmoi apply`.
 
 # mise itself, installed by run_onchange_before_20-install-mise.sh.tmpl. Bump the
 # version and both sha256 values together (from the release's SHASUMS256.txt).
@@ -21,9 +21,31 @@ ohMyZsh:
     - {name: fzf-tab, repo: Aloxaf/fzf-tab, ref: 24105b15714bfec37989ed5c5b6e60f572253019}
     - {name: fzf-zsh-plugin, repo: unixorn/fzf-zsh-plugin, ref: fc63436fab4ce1c5ae254e8c42a489089ffcd7d7}
 
+# ansible-core runs the system provisioning in ansible/ (scripts/provision installs
+# it with `uv tool install`). Its collections are pinned in ansible/requirements.yml.
+ansible:
+  core: "2.22.1"
+
+# Git built from source by the git_source role (features.gitSource). Bump the version and
+# sha256 together (https://www.kernel.org/pub/software/scm/git/sha256sums.asc). Git's Rust
+# code needs cargo; when it is missing, the pinned rustup-init below installs it as the user
+# (https://static.rust-lang.org/rustup/archive/<version>/<arch>-unknown-linux-gnu/rustup-init).
+gitSource:
+  version: "2.98.0"
+  sha256: e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
+  prefix: /usr/local
+rustup:
+  version: "1.29.4"
+  sha256:
+    x86_64: dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+    aarch64: 62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125
+
 gh:
-  # `gh skill install` needs 2.90 or newer; older gh is upgraded.
+  # Installed by the gh Ansible role from the distribution or GitHub's apt repository;
+  # `gh skill install` needs 2.90 or newer, so an older gh is upgraded.
   minVersion: "2.90.0"
+  # sha256 of https://cli.github.com/packages/githubcli-archive-keyring.gpg
+  aptKeySha256: 6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b  # gitleaks:allow (public sha256 of the key)
   extensions:
     - github/gh-stack
 

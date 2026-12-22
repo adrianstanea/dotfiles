@@ -59,17 +59,17 @@ Installed by mise on every machine from `~/.config/mise/config.toml`, or from a 
 | [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `conf.d/copilot.toml` | `copilotCli` |
 | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `conf.d/fastfetch.toml` | `fastfetch`; drives the greeting |
 
-## Installed by their own scripts
+## Installed outside mise
 
 | Tool | Command | Installed by | Location | Upgrade |
 | --- | --- | --- | --- | --- |
-| [zsh](https://www.zsh.org) | `zsh` | `run_once_before_10-install-zsh.sh` | system package | package manager |
+| [zsh](https://www.zsh.org) | `zsh` | `packages` Ansible role | system package | package manager |
 | [Oh My Zsh](https://ohmyz.sh) + plugins | — | `.chezmoiexternal.toml.tmpl`, commits pinned in `ohMyZsh` (`tools.yaml`) | `~/.oh-my-zsh` | bump a `ref`, then `chezmoi apply` (`omz update` is off) |
 | uv tools: skillevaluator, prek, graphify | — | `run_onchange_after_30-install-uv-tools.sh.tmpl` | `~/.local/bin` | `uv tool upgrade --all` |
-| [gh](https://cli.github.com) + gh-stack | `gh` | `run_onchange_after_11-install-gh.sh.tmpl` | apt repo, or `~/.local/bin` | package manager, or bump `gh.minVersion` |
+| [gh](https://cli.github.com) + gh-stack | `gh` | `gh` Ansible role | GitHub's apt repo or distro package | package manager, or bump `gh.minVersion` |
 | rm guard | `rm` | `dot_local/bin/executable_rm` (`rmGuard`) | `~/.local/bin` | chezmoi |
 | git-secret-scan, sec-scan | `sec-scan` | `dot_local/bin/` (`securityTools`) | `~/.local/bin` | chezmoi |
-| [Git](https://git-scm.com) (from source) | `git` | `run_after_12-install-git-source.sh.tmpl` | `/usr/local` | automatic on `chezmoi apply` |
+| [Git](https://git-scm.com) (from source) | `git` | `git_source` Ansible role (`gitSource`) | `/usr/local` | bump `gitSource.version` and `sha256` |
 | [ripgrep](https://github.com/BurntSushi/ripgrep), [tmux](https://github.com/tmux/tmux), [docker](https://docs.docker.com) | `rg`, `tmux`, `docker` | not managed: distro packages / Docker Desktop | system | package manager |
 
 ## Zsh plugins

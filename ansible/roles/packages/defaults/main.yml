@@ -1,0 +1,3 @@
+---
+# Installed everywhere: zsh for the managed shell config, unzip for tool archives.
+packages_base: [zsh, unzip]

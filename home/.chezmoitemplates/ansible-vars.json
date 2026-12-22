@@ -1,0 +1,17 @@
+{{- /*
+  Extra vars for ansible/site.yml as JSON: the single source of truth stays in
+  chezmoi (features, facts, .chezmoidata). Rendered by
+  run_onchange_before_30-provision.sh.tmpl and by `scripts/provision`.
+*/ -}}
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{- $facts := includeTemplate "facts" . | fromJson -}}
+{{- dict
+      "features" $f
+      "facts" $facts
+      "ansible_core_version" .ansible.core
+      "gh" .gh
+      "git_source" .gitSource
+      "rustup" .rustup
+      "cfs" .cfs
+      "texlive" .texlive
+    | toPrettyJson }}

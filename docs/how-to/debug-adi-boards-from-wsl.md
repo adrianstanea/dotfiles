@@ -7,12 +7,12 @@ CodeFusion Studio (CFS) has an AI Debug Assistant: an MCP server inside the CFS 
 ## Set it up
 
 1. Turn on `features.cfs` ([how](toggle-features.md)) and run `chezmoi apply`.
-   - `run_onchange_after_13-install-cfs.sh` downloads the installer from `cfs.installerUrl` into `~/Downloads`, checks it against `cfs.sha256`, and installs it silently into `~/analog/cfs/<version>`. This accepts the [CFS license](https://download.analog.com/codefusion-studio/versions.html).
-   - `run_onchange_after_41-configure-cfs.sh` then does four things:
+   - The `cfs` Ansible role downloads the installer from `cfs.installerUrl` into `~/Downloads`, checks it against `cfs.sha256`, and installs it silently into `~/analog/cfs/<version>`. This accepts the [CFS license](https://download.analog.com/codefusion-studio/versions.html).
+   - The `udev` role installs a udev rule, `/etc/udev/rules.d/60-adi-debug-probes.rules`, for every probe in `cfs.debugProbes`, and adds you to `plugdev` and `dialout` (log in again afterwards). The rule gives group `plugdev` access and creates stable names; see [Stable device names](#stable-device-names).
+   - `run_onchange_after_41-configure-cfs.sh` then does three things:
      - installs the bundled extension into the VS Code **server** in WSL;
      - sets `cfs.mcp.port` (`cfs.mcpPort`, default 56448) and `cfs.mcp.runOnActivation` in `~/.vscode-server/data/Machine/settings.json`;
-     - registers the server with Claude Code as `cfs-debug` (user scope);
-     - installs a udev rule, `/etc/udev/rules.d/60-adi-debug-probes.rules`, for every probe in `cfs.debugProbes` (needs sudo). It gives group `plugdev` access and creates stable names; see [Stable device names](#stable-device-names).
+     - registers the server with Claude Code as `cfs-debug` (user scope).
 2. Share each probe with WSL **once**. Plug it in, then in an administrator terminal on Windows run:
 
    ```powershell
@@ -58,5 +58,5 @@ Start a debug session in VS Code (F5, or ask Claude Code to call `debug_start`).
   - VS Code must be open with the extension active.
   - Run `(CFS) MCP: Server Status` from the Command Palette.
   - The port must match `cfs.mcpPort`.
-- **Newer CFS release:** change `cfs.version` and `cfs.sha256` in `home/.chezmoidata/packages.yaml`. If you don't know the checksum yet, set it to `"PENDING"` and the installer prints the value to pin.
+- **Newer CFS release:** change `cfs.version` and `cfs.sha256` in `home/.chezmoidata/packages.yaml`. Get the checksum with `sha256sum` on the downloaded installer; ADI doesn't publish one.
 - **CFS skills for Claude Code:** the CFS skills (`cfs-cli`, `cfs-workspace-bootstrap`, `cfs-ai-evaluation`) are a Claude Code plugin from ADI's AI Marketplace at <https://www.analog.com/build/>. Enable them per project, not here.

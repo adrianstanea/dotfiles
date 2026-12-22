@@ -35,7 +35,7 @@ Nothing is installed with `curl | sh`. `install` downloads a pinned chezmoi rele
 
 ## Least privilege
 
-Everything that can live in `~/.local` does, so most installers never ask for sudo. The ones that do (zsh, Git into `/usr/local`, distro packages) are listed in [chezmoi scripts](../reference/chezmoi-scripts.md). `wsl-cleanup` never runs sudo; it prints the privileged commands for you to review.
+Everything that can live in `~/.local` does, so most installers never ask for sudo. Everything that needs root is one Ansible playbook (`ansible/`), so sudo is asked for once per run and only tasks marked `become` use it; the roles are listed in [chezmoi scripts](../reference/chezmoi-scripts.md#system-provisioning-ansible). Its downloads are pinned too: the gh apt key, the Git tarball, rustup-init and the CFS installer are checked against sha256 values in `.chezmoidata`. `wsl-cleanup` never runs sudo; it prints the privileged commands for you to review.
 
 ## Secret scanning beyond this repository
 

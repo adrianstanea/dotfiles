@@ -7,7 +7,8 @@
 | Path | Purpose |
 | --- | --- |
 | `install` | Bootstrap: installs the pinned chezmoi release (sha256 checked) if needed, then `chezmoi init --apply --promptDefaults` on this checkout |
-| `scripts/install-git-from-source` | Standalone Git build script ([how-to](../how-to/install-git-from-source.md)) |
+| `scripts/provision` | Runs the Ansible playbook; used by chezmoi and `mise run provision` ([chezmoi scripts](chezmoi-scripts.md#system-provisioning-ansible)) |
+| `ansible/` | `site.yml`, `ansible.cfg`, `requirements.yml` (pinned collections) and `roles/`: everything that needs root. Never deployed to `$HOME` |
 | `docs/` | This documentation |
 | `zensical.toml` | Docs site config: navigation, theme, Markdown extensions ([how-to](../how-to/build-the-docs.md)) |
 | `mise.toml` | Pinned repository dev tools and tasks: `mise run test`, `lint`, `fmt`, `render`, `docs`, `docs:build`, `scan` ([how-to](../how-to/test-the-dotfiles.md)) |

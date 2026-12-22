@@ -17,7 +17,7 @@ Twenty-odd single-binary tools each have their own release naming, archive layou
 
 | Tool | Reason |
 | --- | --- |
-| zsh | Needed before the shell config can work; system-level |
+| zsh, gh, Git from source, CodeFusion Studio, TeX Live | Need root or the system package manager: the Ansible playbook in `ansible/` |
 | Oh My Zsh and plugins | Plain zsh files, not binaries: chezmoi externals at pinned commits |
 | gh | Uses its official apt repository where possible, so it updates with the system |
 | Git | Built from source into `/usr/local` for the newest version system-wide |

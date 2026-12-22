@@ -1,0 +1,9 @@
+# ADI board debug probes (cfs.debugProbes): OpenOCD and serial consoles without sudo,
+# plus stable names under /dev/adi/.
+# {{ ansible_managed }} (ansible/roles/udev).
+{% for probe in cfs.debugProbes %}
+# {{ probe.name }}
+SUBSYSTEM=="usb", ATTR{idVendor}=="{{ probe.vid }}", ATTR{idProduct}=="{{ probe.pid }}", MODE="0660", GROUP="plugdev"
+KERNEL=="hidraw*", ATTRS{idVendor}=="{{ probe.vid }}", ATTRS{idProduct}=="{{ probe.pid }}", MODE="0660", GROUP="plugdev", SYMLINK+="adi/{{ probe.name }}-hid"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="{{ probe.vid }}", ATTRS{idProduct}=="{{ probe.pid }}", MODE="0660", GROUP="plugdev", SYMLINK+="adi/{{ probe.name }}-uart"
+{% endfor %}

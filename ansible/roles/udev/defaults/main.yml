@@ -1,0 +1,3 @@
+---
+udev_rule_file: /etc/udev/rules.d/60-adi-debug-probes.rules
+udev_old_rule_file: /etc/udev/rules.d/60-adi-daplink.rules # earlier name, DAPLink only

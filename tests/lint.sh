@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Lint the repository: shellcheck over shell sources and over every rendered
 # template (run tests/render.py first), shfmt over non-template shell sources,
-# actionlint over the workflows. `--fix` rewrites files with shfmt instead.
+# actionlint over the workflows, ansible-lint over ansible/.
+# `--fix` rewrites files with shfmt instead.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -41,5 +42,8 @@ done
 run shellcheck "${rendered[@]}"
 
 run actionlint
+echo "==> ansible-lint"
+(cd ansible && PYTHONWARNINGS=ignore ANSIBLE_DEPRECATION_WARNINGS=false ansible-lint 2>&1 |
+  grep -v CryptographyDeprecationWarning) || status=1
 
 exit "$status"

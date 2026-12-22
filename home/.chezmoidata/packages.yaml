@@ -4,7 +4,7 @@ cfs:
   # Public download, no myAnalog login. {version} is replaced with cfs.version.
   installerUrl: "https://download.analog.com/codefusion-studio/{version}/CodeFusionStudio_{version}.run"
   # sha256 of the installer above. ADI publishes no checksum; this one was recorded from the
-  # first download. Update it together with cfs.version (the script prints the new value).
+  # first download. Update it together with cfs.version (sha256sum the new installer).
   sha256: "1e4c8df8032d3bf182a60d6a9cba87e0bca8976bea1b37aaea93d8d6021a8be4"
   licenseUrl: "https://download.analog.com/codefusion-studio/versions.html"
   # Fixed port for the CFS AI Debug Assistant (MCP) server, so the Claude Code registration

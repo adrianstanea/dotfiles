@@ -1,0 +1,104 @@
+---
+# Build Git (git_source.version, sha256-checked) into git_source.prefix. The build runs
+# as the user; only the package installs and `make install` run as root. Git's Rust
+# code needs cargo: an existing one is used, otherwise the pinned rustup-init installs
+# Rust into ~/.cargo as the user.
+- name: Read the installed Git version
+  ansible.builtin.command: "{{ git_source.prefix }}/bin/git --version"
+  register: git_source_installed
+  changed_when: false
+  failed_when: false
+
+- name: Build and install Git {{ git_source.version }}
+  when: git_source_installed.stdout != 'git version ' ~ git_source.version
+  block:
+    - name: Install the build dependencies
+      ansible.builtin.package:
+        name: "{{ git_source_build_deps[ansible_facts['os_family']] }}"
+        state: present
+      become: true
+
+    - name: Find cargo
+      ansible.builtin.shell: PATH="$HOME/.cargo/bin:$PATH" command -v cargo
+      register: git_source_cargo
+      changed_when: false
+      failed_when: false
+
+    - name: Install Rust with the pinned rustup-init
+      when: git_source_cargo.rc != 0
+      block:
+        - name: Create ~/.cache
+          ansible.builtin.file:
+            path: "{{ ansible_facts['user_dir'] }}/.cache"
+            state: directory
+            mode: "0755"
+
+        - name: Download rustup-init {{ rustup.version }}
+          ansible.builtin.get_url:
+            url: >-
+              https://static.rust-lang.org/rustup/archive/{{ rustup.version }}/{{
+              ansible_facts['architecture'] }}-unknown-linux-gnu/rustup-init
+            dest: "{{ ansible_facts['user_dir'] }}/.cache/rustup-init-{{ rustup.version }}"
+            checksum: "sha256:{{ rustup.sha256[ansible_facts['architecture']] }}"
+            mode: "0755"
+            timeout: 120
+
+        - name: Run rustup-init
+          ansible.builtin.command: >-
+            {{ ansible_facts['user_dir'] }}/.cache/rustup-init-{{ rustup.version }}
+            -y --profile minimal --no-modify-path
+          args:
+            creates: "{{ ansible_facts['user_dir'] }}/.cargo/bin/cargo"
+
+    - name: Create a build directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: git-build.
+      register: git_source_build
+
+    - name: Build and install
+      environment:
+        PATH: "{{ ansible_facts['user_dir'] }}/.cargo/bin:{{ ansible_facts['env']['PATH'] }}"
+      block:
+        - name: Download Git {{ git_source.version }}
+          ansible.builtin.get_url:
+            url: https://www.kernel.org/pub/software/scm/git/git-{{ git_source.version }}.tar.xz
+            dest: "{{ git_source_build.path }}/git.tar.xz"
+            checksum: "sha256:{{ git_source.sha256 }}"
+            mode: "0644"
+            timeout: 120
+          register: git_source_download
+          until: git_source_download is succeeded
+          retries: 3
+
+        - name: Unpack the source
+          ansible.builtin.unarchive:
+            src: "{{ git_source_build.path }}/git.tar.xz"
+            dest: "{{ git_source_build.path }}"
+            remote_src: true
+            extra_opts: [--strip-components=1]
+
+        - name: Configure
+          ansible.builtin.command: ./configure --prefix={{ git_source.prefix }}
+          args:
+            chdir: "{{ git_source_build.path }}"
+          changed_when: true
+
+        - name: Compile
+          ansible.builtin.command: make -j{{ ansible_facts['processor_vcpus'] | default(2) }} all
+          args:
+            chdir: "{{ git_source_build.path }}"
+          changed_when: true
+
+        - name: Install into {{ git_source.prefix }}
+          ansible.builtin.command: make install
+          args:
+            chdir: "{{ git_source_build.path }}"
+          become: true
+          changed_when: true
+      always:
+        - name: Remove the build directory
+          ansible.builtin.file:
+            path: "{{ git_source_build.path }}"
+            state: absent
+          become: true

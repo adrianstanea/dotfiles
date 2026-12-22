@@ -1,0 +1,80 @@
+---
+# GitHub CLI from the distribution, or on Debian/Ubuntu from GitHub's apt repository
+# (the distribution's gh lags far behind). Upgraded when older than gh.minVersion.
+- name: Add GitHub's apt repository
+  when: ansible_facts['os_family'] == 'Debian'
+  become: true
+  block:
+    - name: Download GitHub's apt signing key
+      ansible.builtin.get_url:
+        url: https://cli.github.com/packages/githubcli-archive-keyring.gpg
+        dest: "{{ gh_apt_keyring }}"
+        checksum: "sha256:{{ gh.aptKeySha256 }}"
+        mode: "0644"
+        timeout: 60
+
+    - name: Remove the one-line source written by the old installer script
+      ansible.builtin.file:
+        path: /etc/apt/sources.list.d/github-cli.list
+        state: absent
+
+    - name: Add the apt source
+      ansible.builtin.deb822_repository:
+        name: github-cli
+        types: deb
+        uris: https://cli.github.com/packages
+        suites: stable
+        components: main
+        signed_by: "{{ gh_apt_keyring }}"
+        install_python_debian: true
+      register: gh_apt_source
+
+    - name: Install gh from GitHub's repository
+      ansible.builtin.apt:
+        name: gh
+        state: present
+        update_cache: "{{ gh_apt_source is changed }}"
+
+- name: Install gh
+  ansible.builtin.package:
+    name: "{{ gh_package[ansible_facts['os_family']] | default('gh') }}"
+    state: present
+  become: true
+  when: ansible_facts['os_family'] != 'Debian'
+
+- name: Read the gh version
+  ansible.builtin.command: gh --version
+  register: gh_version
+  changed_when: false
+
+- name: Upgrade gh to at least {{ gh.minVersion }}
+  ansible.builtin.package:
+    name: "{{ gh_package[ansible_facts['os_family']] | default('gh') }}"
+    state: latest # noqa package-latest -- only when older than gh.minVersion
+  become: true
+  when: (gh_version.stdout | regex_search('[0-9]+[.][0-9]+[.][0-9]+')) is version(gh.minVersion, '<')
+
+- name: Check whether gh is logged in
+  ansible.builtin.command: gh auth status
+  register: gh_auth
+  changed_when: false
+  failed_when: false
+
+- name: Install gh extensions
+  when: gh_auth.rc == 0
+  block:
+    - name: List installed gh extensions
+      ansible.builtin.command: gh extension list
+      register: gh_installed
+      changed_when: false
+
+    - name: Install missing gh extensions
+      ansible.builtin.command: gh extension install {{ item }}
+      loop: "{{ gh.extensions }}"
+      when: item not in gh_installed.stdout
+      changed_when: true
+
+- name: Explain how to get the gh extensions later
+  ansible.builtin.debug:
+    msg: gh is not logged in; run 'gh auth login', then 'mise run provision --tags gh' for the extensions.
+  when: gh_auth.rc != 0

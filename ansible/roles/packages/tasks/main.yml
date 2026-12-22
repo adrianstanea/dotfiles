@@ -1,0 +1,26 @@
+---
+- name: Refresh the apt cache when it is older than an hour
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  become: true
+  changed_when: false
+  when: ansible_facts['os_family'] == 'Debian'
+
+- name: Check that Ghostty is available on this distribution
+  ansible.builtin.assert:
+    that: ansible_facts['os_family'] == 'Archlinux'
+    fail_msg: >-
+      features.ghostty installs the Arch package; install Ghostty yourself on
+      {{ ansible_facts['distribution'] }}, or turn the feature off in chezmoi.toml.
+    quiet: true
+  when: features.ghostty
+
+- name: Install base packages
+  ansible.builtin.package:
+    name: >-
+      {{ packages_base
+         + (['stow'] if features.aiTooling else [])
+         + (['ghostty'] if features.ghostty else []) }}
+    state: present
+  become: true

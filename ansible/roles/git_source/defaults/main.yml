@@ -1,0 +1,9 @@
+---
+git_source_build_deps:
+  Debian: [build-essential, gettext, perl, xz-utils, libcurl4-openssl-dev, libexpat1-dev,
+           libpcre2-dev, libssl-dev, zlib1g-dev]
+  Archlinux: [base-devel, gettext, perl, xz, curl, expat, pcre2, openssl, zlib]
+  RedHat: [gcc, make, gettext, perl, xz, libcurl-devel, expat-devel, pcre2-devel, openssl-devel,
+           zlib-devel]
+  Suse: [gcc, make, gettext-tools, perl, xz, libcurl-devel, libexpat-devel, pcre2-devel,
+         libopenssl-devel, zlib-devel]

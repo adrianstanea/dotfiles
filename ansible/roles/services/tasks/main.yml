@@ -1,0 +1,20 @@
+---
+# Start Ghostty with the graphical session (features.ghostty), from the systemd user
+# unit its package ships.
+- name: Find Ghostty's systemd user unit
+  ansible.builtin.stat:
+    path: "{{ item }}/{{ services_ghostty_unit }}"
+  loop: [/usr/lib/systemd/user, /usr/share/systemd/user]
+  register: services_ghostty_unit_files
+
+- name: Enable Ghostty's user service
+  ansible.builtin.systemd_service:
+    name: "{{ services_ghostty_unit }}"
+    enabled: true
+    scope: user
+  when: services_ghostty_unit_files.results | selectattr('stat.exists') | list | length > 0
+
+- name: Warn that Ghostty's unit is missing
+  ansible.builtin.debug:
+    msg: Ghostty's systemd user unit was not found; is the ghostty package installed?
+  when: services_ghostty_unit_files.results | selectattr('stat.exists') | list | length == 0

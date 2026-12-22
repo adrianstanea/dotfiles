@@ -1,0 +1,4 @@
+---
+# ansible-lint settings for this directory (tests/lint.sh runs it from here).
+profile: production
+offline: false

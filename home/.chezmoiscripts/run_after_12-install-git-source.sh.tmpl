@@ -1,7 +1,0 @@
-{{- $f := includeTemplate "features" . | fromJson -}}
-{{- if $f.gitSource -}}
-#!/usr/bin/env bash
-set -euo pipefail
-
-exec "{{ .chezmoi.workingTree }}/scripts/install-git-from-source"
-{{- end }}

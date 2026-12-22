@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Provision the system with Ansible (ansible/site.yml through scripts/provision):
+# packages, gh, login shell, Git from source, udev, CodeFusion Studio, TeX Live and
+# services. Runs after mise is installed and before the dotfiles are written. It re-runs
+# when the vars below or any file under ansible/ changes; hashes of those files:
+{{- $root := .chezmoi.workingTree }}
+{{- range $path := glob (joinPath $root "ansible/**") | concat (list (joinPath $root "scripts/provision")) }}
+{{-   if not (or (stat $path).isDir (contains "/.ansible/" $path)) }}
+# {{ include $path | sha256sum }} {{ trimPrefix (print $root "/") $path }}
+{{-   end }}
+{{- end }}
+set -euo pipefail
+{{ template "lib.sh" . }}
+
+vars="$(mktemp)"
+trap 'rm -f "$vars"' EXIT
+cat >"$vars" <<'EOF'
+{{ includeTemplate "ansible-vars.json" . }}
+EOF
+
+log "Provisioning the system with Ansible (scripts/provision)..."
+{{ joinPath $root "scripts/provision" | quote }} --vars "$vars"

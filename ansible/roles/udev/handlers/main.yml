@@ -1,0 +1,13 @@
+---
+- name: Reload udev rules
+  ansible.builtin.shell: |
+    command -v udevadm >/dev/null || exit 0
+    udevadm control --reload-rules
+    # "add" re-runs the whole rule set, so attached devices get the group and links.
+    udevadm trigger --action=add --subsystem-match=usb --subsystem-match=tty --subsystem-match=hidraw
+  become: true
+  changed_when: true
+
+- name: Explain that the new groups need a new login
+  ansible.builtin.debug:
+    msg: Log out and back in (WSL - wsl --shutdown) for the plugdev/dialout membership.

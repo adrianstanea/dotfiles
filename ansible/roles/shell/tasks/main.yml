@@ -1,0 +1,27 @@
+---
+# Make zsh the login shell; takes effect at the next login (WSL: `wsl --shutdown`).
+# Prefer the canonical paths: on merged-/usr systems `command -v` can return /usr/sbin/zsh.
+- name: Find zsh
+  ansible.builtin.shell: |
+    for p in /usr/bin/zsh /bin/zsh; do [ -x "$p" ] && echo "$p" && exit 0; done
+    command -v zsh
+  register: shell_zsh
+  changed_when: false
+
+- name: List zsh in /etc/shells
+  ansible.builtin.lineinfile:
+    path: /etc/shells
+    line: "{{ shell_zsh.stdout }}"
+  become: true
+
+- name: Read the current login shell
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ ansible_facts['user_id'] }}"
+
+- name: Set zsh as the login shell
+  ansible.builtin.user:
+    name: "{{ ansible_facts['user_id'] }}"
+    shell: "{{ shell_zsh.stdout }}"
+  become: true
+  when: (ansible_facts['getent_passwd'][ansible_facts['user_id']][5] | basename) != 'zsh'

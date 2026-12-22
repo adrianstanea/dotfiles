@@ -1,0 +1,56 @@
+---
+# TeX Live texlive.year with texlive.scheme into /usr/local/texlive/<year>. scheme-full
+# downloads several GB; the install shows no progress here and can take hours.
+- name: Set the TeX Live paths
+  ansible.builtin.set_fact:
+    texlive_dir: /usr/local/texlive/{{ texlive.year }}
+    texlive_platform: "{{ ansible_facts['architecture'] }}-linux"
+
+- name: Check for TeX Live {{ texlive.year }}
+  ansible.builtin.stat:
+    path: "{{ texlive_dir }}/bin/{{ texlive_platform }}/tlmgr"
+  register: texlive_installed
+
+- name: Install TeX Live {{ texlive.year }}
+  when: not texlive_installed.stat.exists
+  block:
+    - name: Create a download directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: texlive.
+      register: texlive_tmp
+
+    - name: Download the installer
+      ansible.builtin.get_url:
+        url: "{{ texlive_mirror }}/install-tl-unx.tar.gz"
+        dest: "{{ texlive_tmp.path }}/install-tl.tar.gz"
+        checksum: "sha512:{{ texlive_mirror }}/install-tl-unx.tar.gz.sha512"
+        mode: "0644"
+        timeout: 120
+
+    - name: Unpack the installer
+      ansible.builtin.unarchive:
+        src: "{{ texlive_tmp.path }}/install-tl.tar.gz"
+        dest: "{{ texlive_tmp.path }}"
+        remote_src: true
+        extra_opts: [--strip-components=1]
+
+    - name: Write the installation profile
+      ansible.builtin.template:
+        src: texlive.profile.j2
+        dest: "{{ texlive_tmp.path }}/texlive.profile"
+        mode: "0644"
+
+    - name: Run install-tl (slow; several GB)
+      ansible.builtin.command: ./install-tl -profile texlive.profile
+      args:
+        chdir: "{{ texlive_tmp.path }}"
+        creates: "{{ texlive_dir }}/bin/{{ texlive_platform }}/tlmgr"
+      become: true
+  always:
+    - name: Remove the download directory
+      ansible.builtin.file:
+        path: "{{ texlive_tmp.path }}"
+        state: absent
+      become: true
+      when: texlive_tmp.path is defined

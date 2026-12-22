@@ -4,8 +4,9 @@
 # Wire CodeFusion Studio into VS Code (WSL remote or native), Claude Code and USB debugging:
 #   1. install the CFS extension bundled with the installed SDK into VS Code on this machine;
 #   2. give the CFS AI Debug Assistant (MCP) server a fixed port and start it on activation;
-#   3. register that server with Claude Code (user scope) as "cfs-debug";
-#   4. let OpenOCD and the serial consoles open the debug probes (cfs.debugProbes) without sudo.
+#   3. register that server with Claude Code (user scope) as "cfs-debug".
+# The installation itself and the udev rule for the debug probes are the cfs and udev
+# Ansible roles (ansible/roles).
 # Re-runs when cfs.* in .chezmoidata/packages.yaml changes. Every step is idempotent.
 set -euo pipefail
 
@@ -80,42 +81,6 @@ if command -v claude >/dev/null 2>&1; then
 else
   echo "Claude Code not found; register the server later with:" >&2
   echo "  claude mcp add --scope user --transport http cfs-debug $mcp_url" >&2
-fi
-
-# --- 4. udev rule for the debug probes -------------------------------------------------------------
-rule_file=/etc/udev/rules.d/60-adi-debug-probes.rules
-old_rule_file=/etc/udev/rules.d/60-adi-daplink.rules # earlier name, DAPLink only
-# Each probe also gets fixed names that survive re-plugging, other USB ports and attach order:
-# /dev/adi/<name>-uart for its serial port and /dev/adi/<name>-hid for its HID (CMSIS-DAP)
-# interface. With two probes of the same kind plugged in, the last one wins; use
-# /dev/serial/by-id/ (it includes the serial number) to tell them apart.
-rule_content="# ADI board debug probes (cfs.debugProbes): OpenOCD and serial consoles without sudo,
-# plus stable names under /dev/adi/.
-# Managed by chezmoi (run_onchange_after_41-configure-cfs.sh.tmpl).
-{{- range .cfs.debugProbes }}
-# {{ .name }}
-SUBSYSTEM==\"usb\", ATTR{idVendor}==\"{{ .vid }}\", ATTR{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
-KERNEL==\"hidraw*\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\", SYMLINK+=\"adi/{{ .name }}-hid\"
-SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\", SYMLINK+=\"adi/{{ .name }}-uart\"
-{{- end }}"
-if [[ -e "$old_rule_file" ]]; then
-  echo "Removing $old_rule_file, replaced by $rule_file (needs sudo)"
-  sudo rm -f "$old_rule_file"
-fi
-if [[ -r "$rule_file" ]] && [[ "$(cat "$rule_file")" == "$rule_content" ]]; then
-  echo "udev rule $rule_file is up to date."
-elif command -v udevadm >/dev/null 2>&1; then
-  echo "Writing $rule_file (needs sudo)"
-  printf '%s\n' "$rule_content" | sudo tee "$rule_file" >/dev/null
-  sudo udevadm control --reload-rules
-  # "add" re-runs the whole rule set, so devices attached before this rule get its group and links.
-  sudo udevadm trigger --action=add --subsystem-match=usb --subsystem-match=tty --subsystem-match=hidraw
-  grep -qw plugdev <<<"$(id -nG)" || echo "Add yourself to plugdev: sudo usermod -aG plugdev $USER" >&2
-  # Some USB-UART ttys (seen with the EV kits' FT231X) end up in dialout after attach even
-  # though this rule sets plugdev, so be in both groups.
-  grep -qw dialout <<<"$(id -nG)" || echo "Add yourself to dialout: sudo usermod -aG dialout $USER" >&2
-else
-  echo "udevadm not found; the debug probes will need sudo for OpenOCD." >&2
 fi
 
 echo "CFS is configured. In a WSL shell run 'adi-usb-attach' to attach the board, open VS Code,"

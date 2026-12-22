@@ -13,11 +13,11 @@ repos:
   - repo: local
     hooks:
       - id: lint
-        name: render templates, shellcheck, shfmt, actionlint
+        name: render templates, shellcheck, shfmt, actionlint, ansible-lint
         entry: mise run lint
         language: system
         pass_filenames: false
-        files: ^(home/|install$|scripts/|tests/|\.github/workflows/|mise\.toml$)
+        files: ^(home/|ansible/|install$|scripts/|tests/|\.github/workflows/|mise\.toml$)
       - id: bats
         name: bats
         entry: mise exec -- bats tests/bats

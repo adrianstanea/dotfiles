@@ -16,7 +16,7 @@ The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefa
 
 | Flag | workstation | container | minimal | Effect | Platforms |
 | --- | --- | --- | --- | --- | --- |
-| `gitSource` | on | off | off | Build the latest stable Git into `/usr/local` on every apply | Linux (apt, dnf, pacman, zypper) |
+| `gitSource` | on | off | off | Build the Git release pinned in `gitSource` into `/usr/local` (Ansible `git_source` role) | Linux (apt, dnf, pacman, zypper) |
 | `cliTools` | on | on | off | The CLI toolset in `~/.config/mise/conf.d/cli-tools.toml`, from Node (replaces nvm) to the security scanners. mise and the core tools are always installed | Linux x86_64 / arm64 |
 | `fastfetch` | on | off | off | Install fastfetch with mise; the greeting shows when it's installed | Linux x86_64 / arm64 |
 | `rmGuard` | on | on | on | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
@@ -92,7 +92,7 @@ GitHub accounts and the rules that pick them ([explanation](../explanation/githu
 | Key | Meaning |
 | --- | --- |
 | `cfs.version` / `cfs.downloadPage` | CodeFusion Studio version and its install guide |
-| `cfs.installerUrl` / `cfs.sha256` | Installer URL (`{version}` is replaced) and its pinned checksum; `"PENDING"` prints the value to pin |
+| `cfs.installerUrl` / `cfs.sha256` | Installer URL (`{version}` is replaced) and its pinned checksum (required; ADI publishes none, so record it from a download) |
 | `cfs.licenseUrl` | License terms the silent install accepts |
 | `cfs.mcpPort` | Fixed port of the CFS AI Debug Assistant (MCP) server, registered with Claude Code as `cfs-debug` |
 | `cfs.debugProbes[]` | `name`, `vid`, `pid` of each USB debug probe or serial bridge (MAX32625PICO, Olimex ARM-USB-OCD-H, FT231X), used by the udev rule and `adi-usb-attach` |
