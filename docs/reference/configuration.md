@@ -15,6 +15,7 @@ Asked once by `chezmoi init` (from `home/.chezmoi.toml.tmpl`) and stored under `
 | `aiTooling` | `true` | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
 | `copilotCli` | `true` | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
 | `cfs` | `false` | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
+| `claudeResearch` | `false` | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |
 | `texlive` | `false` | TeX Live via the network installer (several GB) | Linux |
 | `ghostty` | `false` | `pacman -S ghostty` | Arch Linux |
 | `zsh` | `false` | `pacman -S zsh` (zsh is installed anyway by `run_once_before_install-zsh.sh`) | Arch Linux |
@@ -66,6 +67,8 @@ GitHub accounts and the rules that pick them ([explanation](../explanation/githu
 | `cfs.licenseUrl` | License terms the silent install accepts |
 | `cfs.mcpPort` | Fixed port of the CFS AI Debug Assistant (MCP) server, registered with Claude Code as `cfs-debug` |
 | `cfs.debugProbes[]` | `name`, `vid`, `pid` of each USB debug probe or serial bridge (MAX32625PICO, Olimex ARM-USB-OCD-H, FT231X), used by the udev rule and `adi-usb-attach` |
+| `claudeResearch.arxivMcpVersion` | Pinned version of `arxiv-mcp-server` run by `uvx` |
+| `claudeResearch.marketplaces[]` / `plugins[]` | Marketplaces (`name`, `source`) and plugin ids (`plugin@marketplace`) installed at user scope |
 | `texlive.year` / `texlive.scheme` | TeX Live release and scheme |
 
 ### Not in `.chezmoidata`

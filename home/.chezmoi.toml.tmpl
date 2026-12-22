@@ -5,6 +5,7 @@ data.githubDefault = {{ promptStringOnce . "githubDefault" "Default GitHub accou
 [data.features]
 gitSource = {{ promptBoolOnce . "features.gitSource" "Build and install the latest stable Git from source?" true }}
 cfs = {{ promptBoolOnce . "features.cfs" "Install Analog Devices CodeFusion Studio?" false }}
+claudeResearch = {{ promptBoolOnce . "features.claudeResearch" "Register the arXiv MCP server and the CFS and Hugging Face plugins with Claude Code?" false }}
 texlive = {{ promptBoolOnce . "features.texlive" "Install TeX Live 2025 (scheme-full, several GB, takes a long time)?" false }}
 ghostty = {{ promptBoolOnce . "features.ghostty" "Install Ghostty (Arch Linux only)?" false }}
 zsh = {{ promptBoolOnce . "features.zsh" "Install Zsh (Arch Linux only)?" false }}

@@ -41,3 +41,16 @@ externalSkills:
   - {repo: wshobson/agents, skill: bash-defensive-patterns, pin: c96b5f6552dba32e4492307493ee613581430715}
   - {repo: wshobson/agents, skill: bats-testing-patterns, pin: c96b5f6552dba32e4492307493ee613581430715}
   - {repo: bashly-framework/bashly-ai-kit, skill: bashly, pin: c20c1218daea434205b4c64ad2706f8ef2c4855a}
+
+# Claude Code research and ML tooling at user scope (features.claudeResearch). Bumping a
+# version re-runs run_onchange_after_install-claude-research.sh.tmpl.
+claudeResearch:
+  # MCP server, run on demand with uvx (needs uv). Apache-2.0, no credentials; it contacts
+  # arxiv.org and caches PDFs in ~/.arxiv-mcp-server.
+  arxivMcpVersion: "0.8.2"
+  marketplaces:
+    - name: adi-codefusion-studio
+      source: analogdevicesinc/codefusion-studio
+  plugins:
+    - id: cfs-skills@adi-codefusion-studio # v1.2.0, needs CodeFusion Studio 2.4.0 or newer
+    - id: huggingface-skills@claude-plugins-official # v1.0.35; its MCP needs a one-time /mcp login

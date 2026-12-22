@@ -1,0 +1,54 @@
+{{- if dig "features" "claudeResearch" false . -}}
+#!/usr/bin/env bash
+# Register research and ML tooling with Claude Code at user scope (features.claudeResearch):
+#   1. the arXiv MCP server "arxiv", pinned, started on demand by uvx;
+#   2. the plugin marketplaces and plugins listed under claudeResearch in .chezmoidata/tools.yaml.
+# Re-runs when claudeResearch changes. Every step is idempotent.
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+arxiv_version="{{ .claudeResearch.arxivMcpVersion }}"
+
+if ! command -v claude >/dev/null 2>&1; then
+  echo "Claude Code not found; install it, then run 'chezmoi apply' again." >&2
+  exit 0
+fi
+if ! command -v uvx >/dev/null 2>&1; then
+  echo "uv (uvx) not found; it runs the arXiv MCP server. Skipping 'arxiv'." >&2
+  skip_arxiv=1
+fi
+
+# --- 1. arXiv MCP server ---------------------------------------------------------------------
+if [[ -z "${skip_arxiv:-}" ]]; then
+  current="$(claude mcp get arxiv 2>/dev/null || true)"
+  if grep -qF "arxiv-mcp-server==$arxiv_version" <<<"$current"; then
+    echo "Claude Code MCP server arxiv already pinned to $arxiv_version."
+  else
+    [[ -n "$current" ]] && claude mcp remove --scope user arxiv >/dev/null 2>&1 || true
+    claude mcp add --transport stdio --scope user arxiv -- uvx "arxiv-mcp-server==$arxiv_version"
+  fi
+fi
+
+# --- 2. Plugin marketplaces ------------------------------------------------------------------
+known_marketplaces="$(claude plugin marketplace list 2>/dev/null || true)"
+{{- range .claudeResearch.marketplaces }}
+if grep -qF "{{ .name }}" <<<"$known_marketplaces"; then
+  echo "Marketplace {{ .name }} already added."
+else
+  claude plugin marketplace add --scope user "{{ .source }}"
+fi
+{{- end }}
+
+# --- 3. Plugins --------------------------------------------------------------------------------
+installed_plugins="$(claude plugin list 2>/dev/null || true)"
+{{- range .claudeResearch.plugins }}
+if grep -qF "{{ .id }}" <<<"$installed_plugins"; then
+  echo "Plugin {{ .id }} already installed."
+else
+  claude plugin install --scope user "{{ .id }}"
+fi
+{{- end }}
+
+echo "Claude Code research tooling is registered. In Claude Code run /mcp once to log in to"
+echo "Hugging Face, and keep its write tools disabled in the Hugging Face MCP settings."
+{{- end }}
