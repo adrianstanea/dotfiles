@@ -1,5 +1,5 @@
 # Documentation site, built with Zensical (https://zensical.org), the
-# successor of Material for MkDocs. Build locally with `just docs` (or
+# successor of Material for MkDocs. Build locally with `mise run docs` (or
 # `uvx zensical==0.1.5 serve`); GitHub Actions publishes it to GitHub Pages.
 
 [project]
@@ -51,6 +51,7 @@ nav = [
       "how-to/reclaim-wsl-disk-space.md",
       "how-to/troubleshooting.md",
       "how-to/build-the-docs.md",
+      "how-to/test-the-dotfiles.md",
     ] },
   ] },
   { "Reference" = [

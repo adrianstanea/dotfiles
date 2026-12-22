@@ -53,7 +53,7 @@ if command -v apt-get >/dev/null 2>&1; then
     libxkbcommon-x11-0 libgl1)
   missing=()
   for pkg in "${needed[@]}"; do
-    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed" || missing+=("$pkg")
+    [[ $(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null) == "install ok installed" ]] || missing+=("$pkg")
   done
   if ((${#missing[@]})); then
     echo "Installing CFS installer prerequisites: ${missing[*]}"

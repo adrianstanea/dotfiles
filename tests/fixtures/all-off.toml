@@ -1,0 +1,20 @@
+# Test fixture: every feature disabled.
+[data]
+githubDefault = ""
+
+[data.features]
+gitSource = false
+cfs = false
+claudeResearch = false
+texlive = false
+ghostty = false
+zsh = false
+unzip = false
+ghosttyService = false
+copilotCli = false
+fastfetch = false
+cliTools = false
+rmGuard = false
+commitPolicy = false
+aiTooling = false
+securityTools = false

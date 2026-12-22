@@ -33,7 +33,7 @@ for arg in "$@"; do
   fi
 done
 
-if ((!recursive)) || [[ ${RM_GUARD:-} == off ]]; then
+if ((! recursive)) || [[ ${RM_GUARD:-} == off ]]; then
   exec "$real_rm" "$@"
 fi
 

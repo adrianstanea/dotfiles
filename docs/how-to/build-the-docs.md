@@ -5,11 +5,11 @@ The site is built by [Zensical](https://zensical.org), the successor of Material
 ## Preview locally
 
 ```bash
-just docs              # serves http://localhost:8000 and reloads on every save
-just docs-build        # builds the static site into site/ (git-ignored)
+mise run docs          # serves http://localhost:8000 and reloads on every save
+mise run docs:build    # builds the static site into site/ (git-ignored)
 ```
 
-Both run Zensical through `uvx` at the version pinned in `justfile`, so nothing needs installing beyond uv. Without just:
+Both run Zensical through `uvx` at the version pinned in `mise.toml`, so nothing needs installing beyond uv. Without mise:
 
 ```bash
 uvx zensical==0.1.5 serve
@@ -30,4 +30,4 @@ Admonitions (`!!! note`), content tabs, Mermaid diagrams and keyboard keys (`++c
 
 ## Upgrade Zensical
 
-Change the version in both `justfile` and `.github/workflows/docs.yml`, run `just docs-build`, and check the result.
+Change the version in both `mise.toml` and `.github/workflows/docs.yml`, run `mise run docs:build`, and check the result.

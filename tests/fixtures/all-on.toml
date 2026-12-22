@@ -1,0 +1,20 @@
+# Test fixture: every feature enabled.
+[data]
+githubDefault = ""
+
+[data.features]
+gitSource = true
+cfs = true
+claudeResearch = true
+texlive = true
+ghostty = true
+zsh = true
+unzip = true
+ghosttyService = true
+copilotCli = true
+fastfetch = true
+cliTools = true
+rmGuard = true
+commitPolicy = true
+aiTooling = true
+securityTools = true

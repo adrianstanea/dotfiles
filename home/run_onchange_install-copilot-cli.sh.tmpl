@@ -1,12 +1,9 @@
+{{ if dig "features" "copilotCli" true . -}}
 #!/usr/bin/env bash
 # Install or upgrade the standalone GitHub Copilot CLI into ~/.local/bin (features.copilotCli).
 # https://github.com/github/copilot-cli
 set -euo pipefail
 
-{{ if not (dig "features" "copilotCli" true .) -}}
-echo "features.copilotCli is disabled; skipping Copilot CLI."
-exit 0
-{{ end -}}
 if [[ "$(uname -s)" != "Linux" ]]; then
   echo "Skipping Copilot CLI install: Linux only." >&2
   exit 0
@@ -47,3 +44,4 @@ tar -xzf "$tmp/$name" -C "$tmp"
 mkdir -p "$prefix/bin"
 install -m 755 "$tmp/copilot" "$bin"
 echo "Installed $("$bin" --version 2>/dev/null | head -n1) at $bin."
+{{ end -}}

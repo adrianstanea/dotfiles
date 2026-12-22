@@ -19,7 +19,9 @@ dir=.
 for arg in "$@"; do
   case $arg in
     --quick) quick=1 ;;
-    -h | --help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help)
+      sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0
+      ;;
     *) dir=$arg ;;
   esac
 done
@@ -52,7 +54,7 @@ if ((in_git)); then
   run "secrets: git history (gitleaks)" gitleaks gitleaks git --redact --no-banner --log-level warn .
 fi
 run "secrets: working tree (gitleaks)" gitleaks gitleaks dir --redact --no-banner --log-level warn .
-if ((!quick)); then
+if ((! quick)); then
   run "secrets: verified credentials (trufflehog)" trufflehog \
     trufflehog filesystem . --results=verified --fail --no-update --log-level=-1
 fi
@@ -61,12 +63,14 @@ fi
 osv_scan() {
   osv-scanner scan source -r .
   local rc=$?
-  ((rc == 128)) && { echo "no lockfiles or manifests found"; return 0; }
+  ((rc == 128)) && {
+    echo "no lockfiles or manifests found"; return 0
+  }
   return "$rc"
 }
 run "dependencies (osv-scanner)" osv-scanner osv_scan
 
-if ((!quick)); then
+if ((! quick)); then
   run "misconfiguration (trivy)" trivy \
     trivy fs --scanners misconfig --exit-code 1 --quiet --skip-dirs node_modules --skip-dirs .venv .
 fi
@@ -74,8 +78,8 @@ fi
 shell_files=()
 if ((in_git)); then
   while IFS= read -r -d '' f; do
-    [[ -f $f && $f != *.tmpl ]] || continue   # chezmoi templates are not shell yet
-    if [[ $f == *.sh || $f == *.bash ]] || head -n1 -- "$f" 2>/dev/null | grep -Eq '^#!.*\b(ba)?sh\b'; then
+    [[ -f $f && $f != *.tmpl ]] || continue # chezmoi templates are not shell yet
+    if [[ $f == *.sh || $f == *.bash ]] || grep -Eq '^#!.*\b(ba)?sh\b' <<<"$(head -n1 -- "$f" 2>/dev/null)"; then
       shell_files+=("$f")
     fi
   done < <(git ls-files -z)

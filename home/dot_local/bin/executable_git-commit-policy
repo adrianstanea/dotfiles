@@ -32,7 +32,7 @@ format_enabled() {
 identity() {
   local ident
   ident=$(git var GIT_COMMITTER_IDENT 2>/dev/null) || return 1
-  printf '%s\n' "${ident% *}" | sed 's/ [0-9]*$//'   # drop "<timestamp> <tz>"
+  printf '%s\n' "${ident% *}" | sed 's/ [0-9]*$//' # drop "<timestamp> <tz>"
 }
 
 cmd_sign() {
@@ -79,7 +79,7 @@ check_message() {
   local generated=0
   [[ $subject =~ ^(Merge\ |Revert\ \"|fixup!\ |squash!\ |amend!\ ) ]] && generated=1
 
-  if format_enabled && ((!generated)); then
+  if format_enabled && ((! generated)); then
     local re='^([a-z][a-z0-9-]*)(\(([a-z0-9][a-z0-9._/-]*)\))?: ([^[:space:]].*)$'
     if [[ $subject =~ $re ]]; then
       local scope=${BASH_REMATCH[3]} summary=${BASH_REMATCH[4]}
@@ -147,9 +147,18 @@ cmd_check() {
 }
 
 case ${1:-} in
-  sign) shift; cmd_sign "$@" ;;
-  check) shift; cmd_check "$@" ;;
+  sign)
+    shift
+    cmd_sign "$@"
+    ;;
+  check)
+    shift
+    cmd_check "$@"
+    ;;
   check-text) check_message ;;
   -h | --help | "") usage ;;
-  *) echo "git-commit-policy: unknown command: $1" >&2; usage >&2; exit 2 ;;
+  *)
+    echo "git-commit-policy: unknown command: $1" >&2
+    usage >&2; exit 2
+    ;;
 esac

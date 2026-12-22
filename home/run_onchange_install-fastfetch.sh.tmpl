@@ -1,12 +1,9 @@
+{{ if dig "features" "fastfetch" true . -}}
 #!/usr/bin/env bash
 # Install or upgrade fastfetch into ~/.local/bin (features.fastfetch).
 # https://github.com/fastfetch-cli/fastfetch
 set -euo pipefail
 
-{{ if not (dig "features" "fastfetch" true .) -}}
-echo "features.fastfetch is disabled; skipping fastfetch."
-exit 0
-{{ end -}}
 if [[ "$(uname -s)" != "Linux" ]]; then
   echo "Skipping fastfetch install: Linux only." >&2
   exit 0
@@ -58,3 +55,4 @@ tar -xzf "$tmp/$name" -C "$tmp"
 mkdir -p "$prefix/bin"
 install -m 755 "$tmp/fastfetch-linux-${arch}/usr/bin/fastfetch" "$bin"
 echo "Installed $("$bin" --version 2>/dev/null | head -n1) at $bin."
+{{ end -}}

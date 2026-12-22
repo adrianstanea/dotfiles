@@ -23,8 +23,10 @@ fi
 # In WSL the extension must live in the VS Code *server* (~/.vscode-server), where the
 # extension host, the debugger and the usbipd-attached probe are. `code` on PATH in WSL is the
 # Windows CLI and would install it on the Windows side instead.
+# shellcheck disable=SC2012 # one file name, no special characters
 vsix="$(ls "$cfs_home"/VSCode/*.vsix 2>/dev/null | head -1 || true)"
 # Newest VS Code server build on this machine (one directory per VS Code commit).
+# shellcheck disable=SC2012 # ls -t sorts by mtime; the paths are hex commit ids
 vscode_cli="$(ls -td "$HOME"/.vscode-server/bin/*/bin/code-server 2>/dev/null | head -1 || true)"
 if [[ -z "$vscode_cli" ]] && command -v code >/dev/null 2>&1 && [[ "$(command -v code)" != /mnt/* ]]; then
   vscode_cli="$(command -v code)"
@@ -107,10 +109,10 @@ elif command -v udevadm >/dev/null 2>&1; then
   sudo udevadm control --reload-rules
   # "add" re-runs the whole rule set, so devices attached before this rule get its group and links.
   sudo udevadm trigger --action=add --subsystem-match=usb --subsystem-match=tty --subsystem-match=hidraw
-  id -nG | grep -qw plugdev || echo "Add yourself to plugdev: sudo usermod -aG plugdev $USER" >&2
+  grep -qw plugdev <<<"$(id -nG)" || echo "Add yourself to plugdev: sudo usermod -aG plugdev $USER" >&2
   # Some USB-UART ttys (seen with the EV kits' FT231X) end up in dialout after attach even
   # though this rule sets plugdev, so be in both groups.
-  id -nG | grep -qw dialout || echo "Add yourself to dialout: sudo usermod -aG dialout $USER" >&2
+  grep -qw dialout <<<"$(id -nG)" || echo "Add yourself to dialout: sudo usermod -aG dialout $USER" >&2
 else
   echo "udevadm not found; the debug probes will need sudo for OpenOCD." >&2
 fi

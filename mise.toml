@@ -1,0 +1,42 @@
+# Repository dev tools and tasks. Run `mise tasks` to list them and
+# `mise run <task>` to run one; CI runs the same tasks.
+# Versions are pinned so local runs and CI agree; bump them deliberately.
+
+[tools]
+chezmoi = "2.75.0"
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+bats = "1.14.0"
+actionlint = "1.7.12"
+prek = "0.6.2"
+uv = "0.14.0"
+
+[tasks.render]
+description = "Render every template for each test profile into .cache/tests"
+run = "tests/render.py"
+
+[tasks.lint]
+description = "shellcheck (sources and rendered templates), shfmt, actionlint"
+depends = ["render"]
+run = "tests/lint.sh"
+
+[tasks.fmt]
+description = "Format shell sources with shfmt"
+run = "tests/lint.sh --fix"
+
+[tasks.test]
+description = "Lint, render and run the bats suite"
+depends = ["lint"]
+run = "bats tests/bats"
+
+[tasks.docs]
+description = "Serve the docs with live reload at http://localhost:8000"
+run = "uvx zensical==0.1.5 serve"
+
+[tasks."docs:build"]
+description = "Build the docs site into site/ (what GitHub Pages publishes)"
+run = "uvx zensical==0.1.5 build --clean"
+
+[tasks.scan]
+description = "Run every security scanner over this repository"
+run = "sec-scan"

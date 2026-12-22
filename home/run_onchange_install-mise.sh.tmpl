@@ -1,13 +1,10 @@
+{{ if dig "features" "cliTools" true . -}}
 #!/usr/bin/env bash
 # Install or upgrade mise into ~/.local/bin (features.cliTools).
 # mise then installs the CLI toolset listed in ~/.config/mise/config.toml.
 # https://github.com/jdx/mise
 set -euo pipefail
 
-{{ if not (dig "features" "cliTools" true .) -}}
-echo "features.cliTools is disabled; skipping mise."
-exit 0
-{{ end -}}
 if [[ "$(uname -s)" != "Linux" ]]; then
   echo "Skipping mise install: Linux only." >&2
   exit 0
@@ -48,3 +45,4 @@ tar -xzf "$tmp/$name" -C "$tmp"
 mkdir -p "$prefix/bin"
 install -m 755 "$tmp/mise/bin/mise" "$bin"
 echo "Installed mise $("$bin" --version 2>/dev/null | awk '{print $1}') at $bin."
+{{ end -}}

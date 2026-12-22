@@ -1,7 +1,8 @@
-# Blocks commits that contain secrets. Installed automatically by chezmoi
-# (run_once_after_install-repo-hooks.sh.tmpl); manually: pre-commit install.
-# Gitleaks reads its rules from .gitleaks.toml. CI repeats the scan, so
-# `git commit --no-verify` is still caught before merge.
+# Commit-time checks, run by prek (installed automatically by chezmoi in
+# run_once_after_install-repo-hooks.sh.tmpl; manually: prek install).
+# Gitleaks reads its rules from .gitleaks.toml. The local hooks call the same
+# mise tasks as CI (.github/workflows/ci.yml), so `git commit --no-verify` is
+# still caught before merge.
 minimum_pre_commit_version: "3.2.0"
 default_install_hook_types: [pre-commit]
 repos:
@@ -9,3 +10,17 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
+  - repo: local
+    hooks:
+      - id: lint
+        name: render templates, shellcheck, shfmt, actionlint
+        entry: mise run lint
+        language: system
+        pass_filenames: false
+        files: ^(home/|install$|scripts/|tests/|\.github/workflows/|mise\.toml$)
+      - id: bats
+        name: bats
+        entry: mise exec -- bats tests/bats
+        language: system
+        pass_filenames: false
+        files: ^(home/dot_local/bin/|tests/bats/)

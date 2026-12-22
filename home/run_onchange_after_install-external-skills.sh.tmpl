@@ -1,12 +1,9 @@
+{{ if dig "features" "aiTooling" true . -}}
 #!/usr/bin/env bash
 # Install the third-party skills listed in .chezmoidata/tools.yaml (externalSkills) at user
 # scope with `gh skill install` (gh >= 2.90). Re-runs when the list changes.
 set -euo pipefail
 
-{{ if not (dig "features" "aiTooling" true .) -}}
-echo "features.aiTooling is disabled; skipping external skills."
-exit 0
-{{ end -}}
 if ! gh skill --help >/dev/null 2>&1; then
   echo "gh skill is unavailable (gh older than 2.90?); skipping external skills." >&2
   exit 0
@@ -29,3 +26,4 @@ install_skill() {
 install_skill {{ .repo | quote }} {{ .skill | quote }} {{ get . "pin" | default "" | quote }}
 {{ end }}
 exit "$failed"
+{{ end -}}

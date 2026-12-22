@@ -10,9 +10,11 @@
 | `scripts/install-git-from-source` | Standalone Git build script ([how-to](../how-to/install-git-from-source.md)) |
 | `docs/` | This documentation |
 | `zensical.toml` | Docs site config: navigation, theme, Markdown extensions ([how-to](../how-to/build-the-docs.md)) |
-| `justfile` | `just docs`, `just docs-build`, `just scan` |
+| `mise.toml` | Pinned repository dev tools and tasks: `mise run test`, `lint`, `fmt`, `render`, `docs`, `docs:build`, `scan` ([how-to](../how-to/test-the-dotfiles.md)) |
+| `tests/` | `render.py` (renders every template per fixture in `tests/fixtures/`), `lint.sh`, bats suites in `tests/bats/` |
+| `.github/workflows/ci.yml` | CI: `mise run test` on every push and PR |
 | `.github/workflows/docs.yml` | CI: builds the docs on PRs and deploys them to GitHub Pages from `main` |
-| `.pre-commit-config.yaml` | gitleaks pre-commit hook, run by prek |
+| `.pre-commit-config.yaml` | prek hooks: gitleaks, `mise run lint`, bats |
 | `.gitleaks.toml` | gitleaks rules: the defaults plus credentials in URLs |
 | `.github/workflows/secret-scan.yml` | CI: gitleaks + TruffleHog on push and PR, plus a weekly full rescan |
 | `.gitattributes` | Stores images, fonts, archives and packages with Git LFS (needs `git lfs install`) |

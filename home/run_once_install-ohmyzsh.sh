@@ -17,10 +17,10 @@ else
 fi
 
 declare -A plugins=(
-  [zsh-syntax-highlighting]="https://github.com/zsh-users/zsh-syntax-highlighting.git"
-  [zsh-autosuggestions]="https://github.com/zsh-users/zsh-autosuggestions"
-  [fzf-tab]="https://github.com/Aloxaf/fzf-tab"
-  [fzf-zsh-plugin]="https://github.com/unixorn/fzf-zsh-plugin.git"
+  ["zsh-syntax-highlighting"]="https://github.com/zsh-users/zsh-syntax-highlighting.git"
+  ["zsh-autosuggestions"]="https://github.com/zsh-users/zsh-autosuggestions"
+  ["fzf-tab"]="https://github.com/Aloxaf/fzf-tab"
+  ["fzf-zsh-plugin"]="https://github.com/unixorn/fzf-zsh-plugin.git"
 )
 
 mkdir -p "$custom_plugins"
