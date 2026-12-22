@@ -4,6 +4,7 @@
 
 [tools]
 node = "lts"            # replaces nvm; honours .nvmrc / .node-version
+"npm:@devcontainers/cli" = "latest"  # devcontainer: build, run and inspect dev containers
 
 # Shell and navigation
 zoxide = "latest"       # z / zi: frecency-based cd

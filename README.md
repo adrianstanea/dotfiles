@@ -7,7 +7,7 @@ My personal development environment for Linux, WSL2 and VS Code dev containers, 
 - **CLI tools:** about 30, managed by mise and checksum verified, Node included.
 - **Git:** delta and difftastic diffs, lazygit and jj, and GitHub accounts and commit identities picked automatically by directory.
 - **Safety:** secret scanning on every commit, a guard that stops `rm -rf` from wiping your repos or unpushed work, and `sec-scan` for whole-project checks.
-- **Also installed:** Neovim with NvChad, uv, Pixi, bun, gh, the Copilot CLI, cim and embedded SDK helpers.
+- **Also installed:** Neovim with NvChad, uv, Pixi, bun, gh, the Copilot and Dev Container CLIs, cim and embedded SDK helpers.
 
 ## Quick start
 

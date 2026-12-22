@@ -9,6 +9,7 @@ Declared in `home/dot_config/mise/config.toml` and installed into `~/.local/shar
 | Tool | Command | What for | Config (source → target) | Learn |
 | --- | --- | --- | --- | --- |
 | [node](https://nodejs.org) | `node`, `npm`, `npx` | JavaScript runtime, LTS (replaces nvm) | `.nvmrc` / `mise.toml` per project | [mise Node docs](https://mise.jdx.dev/lang/node.html) |
+| [Dev Container CLI](https://github.com/devcontainers/cli) | `devcontainer` | Build, run and inspect Dev Containers outside VS Code | `dot_config/mise/config.toml` → `~/.config/mise/config.toml` | [CLI reference](https://github.com/devcontainers/cli/blob/main/docs/specs/devcontainer-reference.md) |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | `z`, `zi` | Directory jumping by frecency | none | [README](https://github.com/ajeetdsouza/zoxide#getting-started) |
 | [atuin](https://github.com/atuinsh/atuin) | Ctrl-R, `atuin` | SQLite shell history, optional E2E sync | `dot_config/atuin/config.toml` → `~/.config/atuin/config.toml` | [docs](https://docs.atuin.sh) |
 | [starship](https://github.com/starship/starship) | prompt | Fast, informative prompt | `dot_config/starship.toml` → `~/.config/starship.toml` | [config reference](https://starship.rs/config/) |
