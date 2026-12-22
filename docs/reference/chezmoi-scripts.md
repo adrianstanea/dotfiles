@@ -24,6 +24,7 @@ Every installer in `home/`, in the order chezmoi runs them: `before_` scripts, t
 | `run_once_install-uv.sh` | once | none | uv into `~/.local/bin` | no |
 | `run_after_install-git-source.sh.tmpl` | **always** | `gitSource` | `scripts/install-git-from-source`; rebuilds only when the version differs | yes |
 | `run_onchange_after_configure-cfs.sh.tmpl` | on change of `cfs` | `cfs`, Linux | CFS VS Code extension in the VS Code server, MCP port settings, `cfs-debug` in Claude Code, debug-probe udev rule | for the udev rule |
+| `run_onchange_after_configure-ai-approval-policy.sh` | on change | none | Merges the [pull request approval policy](../explanation/security-model.md#github-publication-requires-approval) into each VS Code settings file it finds (Machine and User) | no |
 | `run_onchange_after_install-claude-research.sh.tmpl` | on change of `claudeResearch` | `claudeResearch` | `arxiv` MCP server, ADI CodeFusion Studio marketplace and the `cfs-skills` and `huggingface-skills` plugins in Claude Code (user scope) | no |
 | `run_onchange_after_enable-ghostty-service.sh.tmpl` | on change | `ghosttyService` | `systemctl --user enable` Ghostty's unit | no |
 | `run_onchange_after_install-extra-packages.sh.tmpl` | on change | `ghostty`, `zsh`, `unzip`, `aiTooling` | `pacman -S --needed` on Arch; on apt systems only `stow` (`aiTooling`) | yes |

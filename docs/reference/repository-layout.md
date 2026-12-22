@@ -32,6 +32,9 @@
 | `dot_local/bin/executable_git-secret-scan` | `~/.local/bin/git-secret-scan` | Global commit hook (`securityTools`) |
 | `dot_local/bin/executable_sec-scan` | `~/.local/bin/sec-scan` | [Project security scan](../how-to/scan-for-security-issues.md) (`securityTools`) |
 | `dot_claude/modify_settings.json.tmpl` | `~/.claude/settings.json` | Merges the ai-bootstrap marketplace, plugins and ask rules into Claude's own settings (`aiTooling`) |
+| `dot_claude/rules/github-publication-safety.md` | `~/.claude/rules/github-publication-safety.md` | [Pull requests need approval](../explanation/security-model.md#github-publication-requires-approval) (Claude Code) |
+| `dot_codex/AGENTS.md` | `~/.codex/AGENTS.md` | The same rule for Codex |
+| `dot_copilot/copilot-instructions.md` | `~/.copilot/copilot-instructions.md` | The same rule for the Copilot CLI |
 | `.chezmoiexternal.toml.tmpl` | `~/.config/nvim`, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check` | NvChad starter configuration and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`) |
 | `dot_local/bin/executable_wsl-cleanup` | `~/.local/bin/wsl-cleanup` | [Disk cleanup](wsl-cleanup.md) |
 | `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | The CLI toolset |
