@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Keep agent GitHub publication behind explicit user approval.
+# helper sha256: {{ include (printf "%s/scripts/python/merge_vscode_settings.py" .chezmoi.workingTree) | sha256sum }}
+set -euo pipefail
+
+settings_paths=()
+for directory in \
+  "$HOME/.vscode-server/data/Machine" \
+  "$HOME/.vscode-server-insiders/data/Machine" \
+  "$HOME/.config/Code/User" \
+  "$HOME/.config/Code - Insiders/User"; do
+  if [[ -d $directory ]]; then
+    settings_paths+=("$directory/settings.json")
+  fi
+done
+
+if ((${#settings_paths[@]} == 0)); then
+  echo "No VS Code settings directory found; skipping AI approval policy."
+  exit 0
+fi
+
+command -v python3 >/dev/null 2>&1 || {
+  echo "python3 is required to update VS Code approval policy." >&2
+  exit 1
+}
+
+python3 {{ printf "%s/scripts/python/merge_vscode_settings.py" .chezmoi.workingTree | quote }} "${settings_paths[@]}"

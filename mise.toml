@@ -12,6 +12,7 @@ prek = "0.6.2"
 uv = "0.14.0"
 # Lints ansible/; Python 3.13 because ansible-core 2.22 needs it.
 "pipx:ansible-lint" = { version = "26.11.1", uvx_args = "--python 3.13 --with ansible-core==2.22.1" }
+"pipx:pytest" = { version = "9.0.2", uvx_args = "--python 3.13" }
 
 [tasks.render]
 description = "Render every template for each test profile into .cache/tests"
@@ -27,9 +28,17 @@ description = "Format shell sources with shfmt"
 run = "tests/lint.sh --fix"
 
 [tasks.test]
-description = "Lint, render and run the bats suite"
-depends = ["lint"]
+description = "Lint, render, run pytest and the bats suite"
+depends = ["lint", "test:python"]
 run = "bats tests/bats"
+
+[tasks."test:python"]
+description = "Run pytest for extracted settings merges"
+run = "PYTHONPATH=. pytest -q tests/python"
+
+[tasks."test:container"]
+description = "Run install and provisioning checks in all supported container images"
+run = "tests/container/run.sh --all"
 
 [tasks.provision]
 description = "Run the Ansible provisioning for this machine; extra args go to ansible-playbook (e.g. --check --diff, --tags gh)"

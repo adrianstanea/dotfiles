@@ -12,7 +12,9 @@ shfmt_opts=(-i 2 -ci)
 
 # Shell sources that are not chezmoi templates (templates are checked rendered).
 sources() {
-  printf '%s\n' install scripts/* tests/*.sh
+  printf '%s\n' install
+  find scripts -maxdepth 1 -type f
+  find tests -type f -name '*.sh'
   find home -type f ! -name '*.tmpl' \( -name 'run_*' -o -path '*/dot_local/bin/*' \)
 }
 mapfile -t files < <(sources | sort -u)

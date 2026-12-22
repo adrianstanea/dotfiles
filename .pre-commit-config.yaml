@@ -1,7 +1,7 @@
 # Commit-time checks, run by prek (installed automatically by chezmoi in
 # run_once_after_install-repo-hooks.sh.tmpl; manually: prek install).
-# Gitleaks reads its rules from .gitleaks.toml. The local hooks call the same
-# mise tasks as CI (.github/workflows/ci.yml), so `git commit --no-verify` is
+# Gitleaks reads its rules from .gitleaks.toml. The local hooks run the same
+# checks as CI (.github/workflows/ci.yml), so `git commit --no-verify` is
 # still caught before merge.
 minimum_pre_commit_version: "3.2.0"
 default_install_hook_types: [pre-commit]
@@ -24,3 +24,9 @@ repos:
         language: system
         pass_filenames: false
         files: ^(home/dot_local/bin/|tests/bats/)
+      - id: pytest
+        name: pytest
+        entry: mise run test:python
+        language: system
+        pass_filenames: false
+        files: ^(scripts/python/|tests/python/)
