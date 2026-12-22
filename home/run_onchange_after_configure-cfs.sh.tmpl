@@ -82,13 +82,18 @@ fi
 # --- 4. udev rule for the debug probes -------------------------------------------------------------
 rule_file=/etc/udev/rules.d/60-adi-debug-probes.rules
 old_rule_file=/etc/udev/rules.d/60-adi-daplink.rules # earlier name, DAPLink only
-rule_content="# ADI board debug probes (cfs.debugProbes): OpenOCD and serial consoles without sudo.
+# Each probe also gets fixed names that survive re-plugging, other USB ports and attach order:
+# /dev/adi/<name>-uart for its serial port and /dev/adi/<name>-hid for its HID (CMSIS-DAP)
+# interface. With two probes of the same kind plugged in, the last one wins; use
+# /dev/serial/by-id/ (it includes the serial number) to tell them apart.
+rule_content="# ADI board debug probes (cfs.debugProbes): OpenOCD and serial consoles without sudo,
+# plus stable names under /dev/adi/.
 # Managed by chezmoi (run_onchange_after_configure-cfs.sh.tmpl).
 {{- range .cfs.debugProbes }}
 # {{ .name }}
 SUBSYSTEM==\"usb\", ATTR{idVendor}==\"{{ .vid }}\", ATTR{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
-KERNEL==\"hidraw*\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
-SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\"
+KERNEL==\"hidraw*\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\", SYMLINK+=\"adi/{{ .name }}-hid\"
+SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"{{ .vid }}\", ATTRS{idProduct}==\"{{ .pid }}\", MODE=\"0660\", GROUP=\"plugdev\", SYMLINK+=\"adi/{{ .name }}-uart\"
 {{- end }}"
 if [[ -e "$old_rule_file" ]]; then
   echo "Removing $old_rule_file, replaced by $rule_file (needs sudo)"
@@ -100,8 +105,12 @@ elif command -v udevadm >/dev/null 2>&1; then
   echo "Writing $rule_file (needs sudo)"
   printf '%s\n' "$rule_content" | sudo tee "$rule_file" >/dev/null
   sudo udevadm control --reload-rules
-  sudo udevadm trigger
+  # "add" re-runs the whole rule set, so devices attached before this rule get its group and links.
+  sudo udevadm trigger --action=add --subsystem-match=usb --subsystem-match=tty --subsystem-match=hidraw
   id -nG | grep -qw plugdev || echo "Add yourself to plugdev: sudo usermod -aG plugdev $USER" >&2
+  # Some USB-UART ttys (seen with the EV kits' FT231X) end up in dialout after attach even
+  # though this rule sets plugdev, so be in both groups.
+  id -nG | grep -qw dialout || echo "Add yourself to dialout: sudo usermod -aG dialout $USER" >&2
 else
   echo "udevadm not found; the debug probes will need sudo for OpenOCD." >&2
 fi

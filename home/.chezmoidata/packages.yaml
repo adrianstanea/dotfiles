@@ -11,15 +11,16 @@ cfs:
   # stays valid across VS Code restarts.
   mcpPort: 56448
   # USB debug probes and serial bridges for ADI boards: udev rule (no sudo for OpenOCD /
-  # serial ports) and the devices adi-usb-attach shares into WSL with usbipd.
+  # serial ports, stable names /dev/adi/<name>-uart and /dev/adi/<name>-hid) and the devices
+  # adi-usb-attach shares into WSL with usbipd.
   debugProbes:
     - name: daplink # MAX32625PICO (CMSIS-DAP): Arm SWD, e.g. MAX78002EVKIT JH8
       vid: "0d28"
       pid: "0204"
-    - name: olimex-arm-usb-ocd-h # RISC-V JTAG via ARM-JTAG-20-10, e.g. MAX78002EVKIT JH5
+    - name: olimex # Olimex ARM-USB-OCD-H: RISC-V JTAG via ARM-JTAG-20-10, e.g. MAX78002EVKIT JH5
       vid: "15ba"
       pid: "002b"
-    - name: ft231x-uart # onboard USB-UART bridge (FT231XS), e.g. MAX78002EVKIT CN2 -> UART0/1
+    - name: ft231x # onboard USB-UART bridge (FT231XS), e.g. MAX78002EVKIT CN2 -> UART0/1
       vid: "0403"
       pid: "6015"
 

@@ -24,7 +24,8 @@ Known probes:
 $(printf '  %s\n' "${probes[@]}")
 
 Options:
-  --auto        Re-attach automatically after an unplug or reset (one probe; keeps running)
+  --auto        Attach and keep re-attaching after unplugs and resets (all selected probes;
+                runs until Ctrl+C, one usbipd loop per probe)
   --detach      Detach instead of attach
   --list        Show the known probes and their state, change nothing
   --hwid ID     Only this probe: a VID:PID or a probe name (also \$ADI_USB_HWID)
@@ -76,7 +77,7 @@ if [[ -n "$only" && ${#selected[@]} -eq 0 ]]; then
 fi
 
 devices="$("$usbipd" list 2>/dev/null | tr -d '\r')"
-found=0 failed=0
+found=0 failed=0 auto_list=()
 for entry in "${selected[@]}"; do
   name="${entry%%:*}" hwid="${entry#*:}"
   line="$(grep -i " ${hwid} " <<<"$devices" | head -1 || true)"
@@ -106,8 +107,7 @@ EOF
   elif [[ "$state" == attached ]]; then
     echo "$name ($hwid, bus $busid) is already attached to WSL."
   elif ((auto)); then
-    echo "Attaching $name ($hwid) and re-attaching after resets; Ctrl+C to stop."
-    exec "$usbipd" attach --wsl --auto-attach --hardware-id "$hwid"
+    auto_list+=("$name:$hwid")
   else
     "$usbipd" attach --wsl --hardware-id "$hwid" && echo "Attached $name ($hwid, bus $busid) to WSL." || failed=1
   fi
@@ -117,8 +117,25 @@ if ((!found)); then
   echo "None of the probes are connected to Windows. Plug in the board's debug USB port." >&2
   exit 1
 fi
+
+# --auto: one usbipd auto-attach loop per probe, by hardware ID (bus IDs change with the USB
+# port), each line prefixed with the probe name. Ctrl+C stops them all.
+if ((auto && ${#auto_list[@]})); then
+  trap 'kill $(jobs -p) 2>/dev/null; wait; exit 0' INT TERM
+  for entry in "${auto_list[@]}"; do
+    name="${entry%%:*}" hwid="${entry#*:}"
+    echo "Attaching $name ($hwid) and re-attaching after resets; Ctrl+C to stop."
+    "$usbipd" attach --wsl --auto-attach --hardware-id "$hwid" 2>&1 \
+      | tr -d '\r' | sed -u "s/^/[$name] /" &
+  done
+  echo "Stable device names: /dev/adi/<probe>-uart, /dev/adi/<probe>-hid (once attached)."
+  wait
+  exit "$failed"
+fi
 if ((!list && !detach)); then
   sleep 1
-  ls /dev/ttyACM* /dev/ttyUSB* 2>/dev/null | sed 's/^/Serial port: /' || true
+  for link in /dev/adi/*; do
+    [[ -e "$link" ]] && echo "Device: $link -> $(readlink -f "$link")"
+  done
 fi
 exit "$failed"
