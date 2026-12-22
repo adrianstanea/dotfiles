@@ -1,5 +1,5 @@
 # Lints and tests every push and pull request with the same mise tasks used
-# locally (mise.toml): rendered-template shellcheck, shfmt, actionlint, bats.
+# locally, then exercises chezmoi and Ansible in a four-image container matrix.
 # Actions are pinned to commit SHAs.
 name: ci
 
@@ -25,3 +25,25 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - name: Test
         run: mise run test
+
+  container-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04
+            image: ubuntu:24.04
+          - name: Debian 12
+            image: debian:12
+          - name: Arch Linux
+            image: archlinux:latest
+          - name: devcontainers/base
+            image: mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Apply dotfiles and verify provisioning idempotence
+        run: tests/container/run.sh '${{ matrix.image }}'

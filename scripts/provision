@@ -91,6 +91,6 @@ fi
 export ANSIBLE_CONFIG="$root/ansible/ansible.cfg"
 export ANSIBLE_COLLECTIONS_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles/ansible/collections"
 ansible-galaxy collection install --upgrade -r "$root/ansible/requirements.yml" \
-  -p "$ANSIBLE_COLLECTIONS_PATH" >/dev/null
+  -p "$ANSIBLE_COLLECTIONS_PATH"
 
 ansible-playbook "$root/ansible/site.yml" -e "@$vars" "${become[@]}" "$@"

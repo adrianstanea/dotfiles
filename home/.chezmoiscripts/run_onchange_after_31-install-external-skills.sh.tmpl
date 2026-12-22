@@ -5,6 +5,11 @@
 # scope with `gh skill install` (gh >= 2.90). Re-runs when the list changes.
 set -euo pipefail
 
+if [[ ${DOTFILES_TEST_SKIP_EXTERNAL_SKILLS:-false} == true ]]; then
+  echo "Skipping optional external skills for the container integration test."
+  exit 0
+fi
+
 if ! gh skill --help >/dev/null 2>&1; then
   echo "gh skill is unavailable (gh older than 2.90?); skipping external skills." >&2
   exit 0
