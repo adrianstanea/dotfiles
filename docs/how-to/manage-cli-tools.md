@@ -66,7 +66,7 @@ node = "24"               # a major version instead of "lts"
 
 ## Tools that are not in mise
 
-Some tools have their own installers because they need special handling: zsh, Oh My Zsh, fzf, Neovim, uv, bun, gh, the Copilot CLI, cim and fastfetch. The table in [chezmoi scripts](../reference/chezmoi-scripts.md) shows where each comes from. Python CLI tools go in `uvTools` in `home/.chezmoidata/tools.yaml`:
+Some tools have their own installers because they need special handling: zsh, Oh My Zsh, fzf, Neovim, uv, Pixi, bun, gh, the Copilot CLI, cim and fastfetch. The table in [chezmoi scripts](../reference/chezmoi-scripts.md) shows where each comes from. Python CLI tools go in `uvTools` in `home/.chezmoidata/tools.yaml`:
 
 ```yaml
 uvTools:

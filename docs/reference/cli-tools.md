@@ -52,6 +52,7 @@ Declared in `home/dot_config/mise/config.toml` and installed into `~/.local/shar
 | [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `run_once_install-fzf.sh` | `~/.fzf` | `cd ~/.fzf && git pull && ./install --bin` |
 | [Neovim](https://neovim.io) | `nvim`, `vim`, `vi` | `run_once_install-nvim.sh.tmpl` | `/opt/nvim-linux-*`, linked from `/usr/local/bin` | delete `/opt/nvim-linux-*` and re-run the script |
 | [uv](https://docs.astral.sh/uv/) | `uv`, `uvx` | `run_once_install-uv.sh` | `~/.local/bin` | `uv self update` |
+| [Pixi](https://pixi.prefix.dev/) | `pixi` | `run_once_install-pixi.sh` | `~/.pixi/bin` | `pixi self-update` |
 | uv tools: skillevaluator, prek, graphify | — | `run_onchange_after_install-uv-tools.sh.tmpl` | `~/.local/bin` | `uv tool upgrade --all` |
 | [bun](https://bun.sh) | `bun` | `run_once_install-bun.sh` | `~/.bun` | `bun upgrade` |
 | [gh](https://cli.github.com) + gh-stack | `gh` | `run_onchange_install-gh.sh.tmpl` | apt repo, or `~/.local/bin` | package manager, or bump `gh.minVersion` |

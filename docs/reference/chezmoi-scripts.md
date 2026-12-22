@@ -18,6 +18,7 @@ Every installer in `home/`, in the order chezmoi runs them: `before_` scripts, t
 | `run_onchange_install-mise.sh.tmpl` | on change | `cliTools` | Latest mise into `~/.local/bin`, checked against `SHASUMS256.txt` | no |
 | `run_once_install-nvim.sh.tmpl` | once | Linux | Neovim release into `/opt`, linked from `/usr/local/bin/nvim` | yes |
 | `run_once_install-ohmyzsh.sh` | once | none | Oh My Zsh plus 4 custom plugins | no |
+| `run_once_install-pixi.sh` | once | none | Pixi into `~/.pixi` without modifying shell files | no |
 | `run_once_install-texlive.sh.tmpl` | once | `texlive` | TeX Live `texlive.year` / `texlive.scheme` | yes |
 | `run_once_before_00-fix-home-ownership.sh` | once, first | none | `sudo chown -R` on `~/.local` and `~/.config` only if another user owns files there (some container images) | only then |
 | `run_once_install-uv.sh` | once | none | uv into `~/.local/bin` | no |

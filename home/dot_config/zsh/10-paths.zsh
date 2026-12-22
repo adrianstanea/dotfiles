@@ -4,6 +4,7 @@ zsh_add_path \
   "$HOME/bin" \
   "${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims" \
   "$HOME/.local/bin" \
+  "$HOME/.pixi/bin" \
   /usr/local/bin \
   /opt/nvim-linux-x86_64/bin \
   /opt/nvim-linux-arm64/bin \
