@@ -1,49 +1,35 @@
-{{- $f := includeTemplate "features" . | fromJson -}}
-{{ if $f.cliTools -}}
 #!/usr/bin/env bash
-# Install or upgrade mise into ~/.local/bin (features.cliTools).
-# mise then installs the CLI toolset listed in ~/.config/mise/config.toml.
-# https://github.com/jdx/mise
+# Install mise {{ .mise.version }} into ~/.local/bin, verified against the sha256 pinned in
+# .chezmoidata/tools.yaml. mise then installs every user-level tool
+# (run_onchange_after_20-install-mise-tools.sh.tmpl). https://github.com/jdx/mise
 set -euo pipefail
+{{ template "lib.sh" . }}
 
-if [[ "$(uname -s)" != "Linux" ]]; then
-  echo "Skipping mise install: Linux only." >&2
-  exit 0
-fi
-
-prefix="${MISE_INSTALL_PREFIX:-$HOME/.local}"
-case "$(uname -m)" in
-  x86_64 | amd64) arch=x64 ;;
-  aarch64 | arm64) arch=arm64 ;;
-  *) echo "No mise build for $(uname -m)." >&2; exit 0 ;;
+version="{{ .mise.version }}"
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64 | Linux-amd64) arch=x64 sha256="{{ .mise.sha256.x64 }}" ;;
+  Linux-aarch64 | Linux-arm64) arch=arm64 sha256="{{ .mise.sha256.arm64 }}" ;;
+  *) die "no pinned mise build for $(uname -s) $(uname -m)" ;;
 esac
 
-tag="$(curl --fail --silent --location -o /dev/null -w '%{url_effective}' \
-  https://github.com/jdx/mise/releases/latest 2>/dev/null || true)"
-tag="${tag##*/}"
-if [[ ! "$tag" =~ ^v[0-9] ]]; then
-  echo "Could not resolve the latest mise release (offline?); skipping." >&2
-  exit 0
-fi
-
-bin="$prefix/bin/mise"
+bin="$HOME/.local/bin/mise"
 current=""
 [[ -x "$bin" ]] && current="$("$bin" --version 2>/dev/null | awk '{print $1}' || true)"
-if [[ -n "$current" && "$current" == "${tag#v}" ]]; then
-  echo "mise $current is up to date."
+if [[ -n "$current" && "$(printf '%s\n' "$version" "$current" | sort -V | head -n1)" == "$version" ]]; then
+  log "mise $current is installed (pinned $version)."
   exit 0
 fi
 
-name="mise-${tag}-linux-${arch}.tar.gz"
-url="https://github.com/jdx/mise/releases/download/${tag}"
+need curl
+need tar
+name="mise-v${version}-linux-${arch}.tar.gz"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-echo "Installing mise ${tag} (was ${current:-not installed})..."
-curl --fail --silent --show-error --location "$url/$name" --output "$tmp/$name"
-curl --fail --silent --show-error --location "$url/SHASUMS256.txt" --output "$tmp/SHASUMS256.txt"
-(cd "$tmp" && grep -F " ./$name" SHASUMS256.txt | sha256sum --check --strict -)
+log "Installing mise $version (was ${current:-not installed})..."
+retry 3 curl --fail --silent --show-error --location \
+  "https://github.com/jdx/mise/releases/download/v${version}/${name}" --output "$tmp/$name"
+echo "$sha256  $tmp/$name" | sha256sum --check --strict --quiet -
 tar -xzf "$tmp/$name" -C "$tmp"
-mkdir -p "$prefix/bin"
+mkdir -p "$(dirname "$bin")"
 install -m 755 "$tmp/mise/bin/mise" "$bin"
-echo "Installed mise $("$bin" --version 2>/dev/null | awk '{print $1}') at $bin."
-{{ end -}}
+log "Installed $("$bin" --version | awk '{print $1}') at $bin."

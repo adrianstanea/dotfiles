@@ -27,17 +27,15 @@ Installers fetch release binaries over HTTPS and **check a checksum before insta
 
 | Installer | Verification |
 | --- | --- |
-| mise | `SHASUMS256.txt` from the release |
-| Copilot CLI | `SHA256SUMS.txt` from the release |
-| fastfetch | The sha256 `digest` GitHub records for the release asset (the project publishes no checksum file); refuses to install if it's missing |
-| mise tools (aqua) | Checksums from the aqua registry, plus signatures where the project publishes them |
+| mise | sha256 per architecture pinned in `home/.chezmoidata/tools.yaml` |
+| mise tools (uv, bun, Neovim, the Copilot CLI, fastfetch, the CLI toolset, ...) | Checksums from the aqua registry or the release, plus signatures and GitHub attestations where the project publishes them |
 | gh | Signed apt repository, or the release checksum file for the tarball |
 
-Some vendor installers are run as `curl | sh` (Oh My Zsh, uv, bun, cim, chezmoi's bootstrap). That trusts the vendor's HTTPS endpoint. It's the vendors' documented method, and each runs only once per machine.
+Some vendor installers are still run as `curl | sh` (Oh My Zsh, chezmoi's bootstrap). That trusts the vendor's HTTPS endpoint. It's the vendors' documented method, and each runs only once per machine.
 
 ## Least privilege
 
-Everything that can live in `~/.local` does, so most installers never ask for sudo. The ones that do (zsh, Neovim into `/opt`, Git into `/usr/local`, distro packages) are listed in [chezmoi scripts](../reference/chezmoi-scripts.md). `wsl-cleanup` never runs sudo; it prints the privileged commands for you to review.
+Everything that can live in `~/.local` does, so most installers never ask for sudo. The ones that do (zsh, Git into `/usr/local`, distro packages) are listed in [chezmoi scripts](../reference/chezmoi-scripts.md). `wsl-cleanup` never runs sudo; it prints the privileged commands for you to review.
 
 ## Secret scanning beyond this repository
 

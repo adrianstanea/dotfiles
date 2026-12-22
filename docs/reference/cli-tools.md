@@ -4,12 +4,12 @@ Every tool in the environment: where it comes from, where it is configured, and 
 
 ## Managed by mise
 
-Declared in `home/dot_config/mise/config.toml` and installed into `~/.local/share/mise` ([how to add one](../how-to/manage-cli-tools.md)). Versions are `latest` at install time; `mise upgrade` moves them forward.
+Declared in `home/dot_config/mise/conf.d/cli-tools.toml` (`cliTools`) and installed into `~/.local/share/mise` ([how to add one](../how-to/manage-cli-tools.md)). Versions are `latest` at install time; `mise upgrade` moves them forward.
 
 | Tool | Command | What for | Config (source → target) | Learn |
 | --- | --- | --- | --- | --- |
 | [node](https://nodejs.org) | `node`, `npm`, `npx` | JavaScript runtime, LTS (replaces nvm) | `.nvmrc` / `mise.toml` per project | [mise Node docs](https://mise.jdx.dev/lang/node.html) |
-| [Dev Container CLI](https://github.com/devcontainers/cli) | `devcontainer` | Build, run and inspect Dev Containers outside VS Code | `dot_config/mise/config.toml` → `~/.config/mise/config.toml` | [CLI reference](https://github.com/devcontainers/cli/blob/main/docs/specs/devcontainer-reference.md) |
+| [Dev Container CLI](https://github.com/devcontainers/cli) | `devcontainer` | Build, run and inspect Dev Containers outside VS Code | `dot_config/mise/conf.d/cli-tools.toml` → `~/.config/mise/conf.d/cli-tools.toml` | [CLI reference](https://github.com/devcontainers/cli/blob/main/docs/specs/devcontainer-reference.md) |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | `z`, `zi` | Directory jumping by frecency | none | [README](https://github.com/ajeetdsouza/zoxide#getting-started) |
 | [atuin](https://github.com/atuinsh/atuin) | Ctrl-R, `atuin` | SQLite shell history, optional E2E sync | `dot_config/atuin/config.toml` → `~/.config/atuin/config.toml` | [docs](https://docs.atuin.sh) |
 | [starship](https://github.com/starship/starship) | prompt | Fast, informative prompt | `dot_config/starship.toml` → `~/.config/starship.toml` | [config reference](https://starship.rs/config/) |
@@ -44,24 +44,31 @@ Declared in `home/dot_config/mise/config.toml` and installed into `~/.local/shar
 
 > Use `ast-grep`, not `sg`: `/usr/bin/sg` is shadow-utils' "switch group" command.
 
+## Core tools (mise)
+
+Installed by mise on every machine from `~/.config/mise/config.toml`, or from a `conf.d` file when its flag is on. Upgrade with `mise upgrade`.
+
+| Tool | Command | Config | Notes |
+| --- | --- | --- | --- |
+| [uv](https://docs.astral.sh/uv/) | `uv`, `uvx` | `config.toml` | Python packages and `uv tool` installs (`~/.local/bin`) |
+| [bun](https://bun.sh) | `bun` | `config.toml` | `bun add -g` installs into `~/.bun/bin` |
+| [Pixi](https://pixi.prefix.dev/) | `pixi` | `config.toml` | `pixi global` installs into `~/.pixi/bin` |
+| [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `config.toml` | Shell integration from the Oh My Zsh fzf plugin |
+| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `config.toml` | Config in `~/.config/nvim` from `.chezmoiexternal.toml.tmpl`; `chezmoi apply -R always` refreshes NvChad |
+| [cim](https://github.com/analogdevicesinc/cim) | `cim` | `config.toml` | `github:analogdevicesinc/cim` backend |
+| [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `conf.d/copilot.toml` | `copilotCli` |
+| [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `conf.d/fastfetch.toml` | `fastfetch`; drives the greeting |
+
 ## Installed by their own scripts
 
 | Tool | Command | Installed by | Location | Upgrade |
 | --- | --- | --- | --- | --- |
 | [zsh](https://www.zsh.org) | `zsh` | `run_once_before_10-install-zsh.sh` | system package | package manager |
 | [Oh My Zsh](https://ohmyz.sh) + plugins | — | `run_once_after_29-install-ohmyzsh.sh` | `~/.oh-my-zsh` | `omz update` |
-| [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `run_once_after_24-install-fzf.sh` | `~/.fzf` | `cd ~/.fzf && git pull && ./install --bin` |
-| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `run_once_after_25-install-nvim.sh.tmpl` and `.chezmoiexternal.toml.tmpl` | binary in `/opt/nvim-linux-*`; config in `~/.config/nvim` | re-run the script for Neovim; `chezmoi apply -R always` for NvChad |
-| [uv](https://docs.astral.sh/uv/) | `uv`, `uvx` | `run_once_after_21-install-uv.sh` | `~/.local/bin` | `uv self update` |
-| [Pixi](https://pixi.prefix.dev/) | `pixi` | `run_once_after_23-install-pixi.sh` | `~/.pixi/bin` | `pixi self-update` |
 | uv tools: skillevaluator, prek, graphify | — | `run_onchange_after_30-install-uv-tools.sh.tmpl` | `~/.local/bin` | `uv tool upgrade --all` |
-| [bun](https://bun.sh) | `bun` | `run_once_after_22-install-bun.sh` | `~/.bun` | `bun upgrade` |
 | [gh](https://cli.github.com) + gh-stack | `gh` | `run_onchange_after_11-install-gh.sh.tmpl` | apt repo, or `~/.local/bin` | package manager, or bump `gh.minVersion` |
-| [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `run_onchange_after_28-install-copilot-cli.sh.tmpl` | `~/.local/bin` | re-run the script |
 | rm guard | `rm` | `dot_local/bin/executable_rm` (`rmGuard`) | `~/.local/bin` | chezmoi |
 | git-secret-scan, sec-scan | `sec-scan` | `dot_local/bin/` (`securityTools`) | `~/.local/bin` | chezmoi |
-| [cim](https://github.com/analogdevicesinc/cim) | `cim` | `run_once_after_27-install-cim.sh` | `~/.local/bin` | `cim utils update` |
-| [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `run_onchange_after_26-install-fastfetch.sh.tmpl` | `~/.local/bin` | `chezmoi execute-template < home/.chezmoiscripts/run_onchange_after_26-install-fastfetch.sh.tmpl \| bash` |
 | [Git](https://git-scm.com) (from source) | `git` | `run_after_12-install-git-source.sh.tmpl` | `/usr/local` | automatic on `chezmoi apply` |
 | [ripgrep](https://github.com/BurntSushi/ripgrep), [tmux](https://github.com/tmux/tmux), [docker](https://docs.docker.com) | `rg`, `tmux`, `docker` | not managed: distro packages / Docker Desktop | system | package manager |
 

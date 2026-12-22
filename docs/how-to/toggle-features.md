@@ -44,9 +44,7 @@ Turning a flag off **stops future installs**. It never uninstalls anything:
 
 | Feature | To remove it by hand |
 | --- | --- |
-| `cliTools` | `rm -rf ~/.local/share/mise ~/.local/bin/mise` |
-| `fastfetch` | `rm ~/.local/bin/fastfetch` (the greeting disappears by itself) |
-| `copilotCli` | `rm ~/.local/bin/copilot` |
+| `cliTools`, `fastfetch`, `copilotCli` | `rm ~/.config/mise/conf.d/<set>.toml` (chezmoi leaves an ignored file in place), then `mise prune`. Without fastfetch the greeting disappears by itself |
 | `gitSource` | `sudo rm /usr/local/bin/git` and the rest of the `/usr/local` install |
 | `ghostty` | `systemctl --user disable app-com.mitchellh.ghostty.service`, then `sudo pacman -R ghostty` |
 | `cfs` | Run the uninstaller in `~/analog/cfs/<version>`, or delete that directory |

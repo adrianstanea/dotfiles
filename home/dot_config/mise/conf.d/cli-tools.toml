@@ -1,0 +1,46 @@
+# The modern CLI toolset (features.cliTools), installed by mise.
+# Add a tool here and run `chezmoi apply`; upgrade everything with `mise upgrade`.
+
+[tools]
+node = "lts"            # replaces nvm; honours .nvmrc / .node-version
+"npm:@devcontainers/cli" = "latest"  # devcontainer: build, run and inspect dev containers
+
+# Shell and navigation
+zoxide = "latest"       # z / zi: frecency-based cd
+atuin = "latest"        # Ctrl-R: searchable SQLite shell history
+starship = "latest"     # prompt
+eza = "latest"          # ls
+bat = "latest"          # cat with highlighting, man pager
+fd = "latest"           # find, used by fzf
+
+# Git
+lazygit = "latest"
+delta = "latest"        # git pager
+difftastic = "latest"   # git dft: structural diffs
+jj = "latest"           # Jujutsu VCS on top of git repos
+
+# Runtimes, env and tasks
+just = "latest"
+direnv = "latest"
+
+# TUIs and system
+btop = "latest"
+lazydocker = "latest"
+yazi = "latest"         # y: file manager that cds on exit
+zellij = "latest"
+
+# Data, search and benchmarking
+jq = "latest"
+yq = "latest"
+hyperfine = "latest"
+tealdeer = "latest"     # tldr
+ast-grep = "latest"     # use `ast-grep`; `sg` clashes with shadow-utils
+
+# Security (sec-scan runs them together; gitleaks also guards every commit)
+gitleaks = "latest"     # secrets in changes and history
+trufflehog = "latest"   # secrets, verified against the provider
+osv-scanner = "latest"  # known vulnerabilities in dependencies (lockfiles)
+trivy = "latest"        # container images, IaC and Dockerfile misconfigurations
+shellcheck = "latest"   # shell script bugs
+actionlint = "latest"   # GitHub Actions workflow errors
+zizmor = "latest"       # GitHub Actions security issues

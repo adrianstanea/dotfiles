@@ -1,4 +1,4 @@
-# Modern CLI toolset installed by mise (~/.config/mise/config.toml).
+# Modern CLI toolset installed by mise (~/.config/mise/conf.d/cli-tools.toml).
 # Sourced after Oh My Zsh so these key bindings and aliases win.
 # Every block is skipped when its tool is missing.
 

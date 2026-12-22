@@ -1,27 +1,29 @@
 {{- $f := includeTemplate "features" . | fromJson -}}
-{{ if $f.cliTools -}}
 #!/usr/bin/env bash
-# Install the tools listed in ~/.config/mise/config.toml (features.cliTools).
-# Re-runs whenever that list changes: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# Install the tools in ~/.config/mise/config.toml and the enabled conf.d files.
+# Re-runs whenever one of them changes:
+#   config.toml {{ include "dot_config/mise/config.toml" | sha256sum }}
+{{- range $name, $flag := dict "cli-tools" "cliTools" "copilot" "copilotCli" "fastfetch" "fastfetch" }}
+{{- if index $f $flag }}
+#   conf.d/{{ $name }}.toml {{ include (printf "dot_config/mise/conf.d/%s.toml" $name) | sha256sum }}
+{{- end }}
+{{- end }}
 set -euo pipefail
+{{ template "lib.sh" . }}
 
-mise="${MISE_INSTALL_PREFIX:-$HOME/.local}/bin/mise"
-if [[ ! -x "$mise" ]]; then
-  echo "mise is not installed; skipping the CLI toolset." >&2
-  exit 0
-fi
+need mise "run_onchange_before_20-install-mise installs it"
 
 # Authenticated GitHub API calls avoid the 60 requests/hour anonymous limit.
 # The token stays in this script's environment only.
-if [[ -z "${GITHUB_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
+if [[ -z "${GITHUB_TOKEN:-}" ]] && has gh; then
   GITHUB_TOKEN="$(gh auth token 2>/dev/null || true)"
   [[ -n "$GITHUB_TOKEN" ]] && export GITHUB_TOKEN
 fi
 
-if ! "$mise" install --yes; then
-  echo "mise install failed (offline or rate-limited?); re-run 'mise install' later." >&2
-  exit 0
-fi
-"$mise" exec -- tldr --update >/dev/null 2>&1 || true
-echo "CLI toolset ready ($("$mise" ls --current 2>/dev/null | wc -l) tools)."
-{{ end -}}
+# Run from $HOME so a project mise.toml in the current directory doesn't add tools.
+cd "$HOME"
+retry 3 mise install --yes || die "mise install failed; chezmoi retries on the next apply"
+{{- if $f.cliTools }}
+mise exec -- tldr --update >/dev/null 2>&1 || warn "tldr cache update failed"
+{{- end }}
+log "mise tools ready ($(mise ls --current 2>/dev/null | wc -l) tools)."

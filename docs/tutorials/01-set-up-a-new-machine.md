@@ -18,14 +18,13 @@ You will see each installer report as it runs. Some examples:
 ```text
 Installing zsh...
 Installing Oh My Zsh...
-Installing mise v2026.12.2 (was not installed)...
-mise ████████████████ 29/29 · installed 29 tools in 55.1s
-Installing fastfetch 2.72.0 (was not installed)...
+Installing mise 2026.12.15 (was not installed)...
+mise ████████████████ 37/37 · installed 37 tools in 61.4s
 ```
 
 > If you would rather answer the feature questions yourself, run `chezmoi --source ~/dotfiles init` instead, then `chezmoi diff` and `chezmoi apply`.
 
-The installers that need `sudo` (zsh, Neovim into `/opt`, Git from source, gh from its apt repository) will ask for your password.
+The installers that need `sudo` (zsh, Git from source, gh from its apt repository) will ask for your password.
 
 ## 2. Start a login shell
 
@@ -47,7 +46,7 @@ A new terminal now shows a system-info banner (fastfetch), and below it the star
 mise ls
 ```
 
-Every tool from `~/.config/mise/config.toml` appears with a version. Spot-check a few:
+Every tool from `~/.config/mise/config.toml` and `conf.d/` appears with a version. Spot-check a few:
 
 ```bash
 node -v          # Node LTS, managed by mise
@@ -107,9 +106,9 @@ Detect hardcoded secrets.................................................Passed
 ## What you have now
 
 - zsh with Oh My Zsh, autosuggestions, syntax highlighting, fzf and fzf-tab
-- 29 CLI tools managed by mise, from Node (replacing nvm) to the security scanners
+- CLI tools managed by mise, from Node (replacing nvm) to the security scanners
 - Git with delta diffs, difftastic and per-directory GitHub identities
-- Neovim, uv, bun, gh, the Copilot CLI and cim
+- Neovim, uv, bun, Pixi, the Copilot CLI and cim (also from mise), and gh
 - A secret scan on every commit in every repository, and an `rm` guard that won't let `rm -rf` wipe `~/git-repos` or unpushed work ([details](../how-to/guard-against-accidental-deletion.md))
 
 **Next:** [A tour of the shell](02-tour-of-the-shell.md) shows how to use all of this day to day.

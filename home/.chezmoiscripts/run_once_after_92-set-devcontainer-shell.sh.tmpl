@@ -6,30 +6,10 @@ set -euo pipefail
 
 # In dev containers VS Code decides the terminal shell when its server starts,
 # so `chsh` alone is not picked up until the window reloads. Make new terminals
-# use zsh immediately:
-#   1. an interactive-bash hook in ~/.bashrc that execs zsh (containers only);
-#   2. a VS Code remote machine setting selecting the zsh terminal profile.
+# use zsh immediately with a VS Code remote machine setting. (~/.bashrc also
+# execs zsh in containers; see modify_dot_bashrc.)
 
 need zsh "it is installed before this script runs"
-
-bashrc="$HOME/.bashrc"
-marker="# >>> dotfiles: switch to zsh in containers >>>"
-if [[ -f "$bashrc" ]] && grep -qF "$marker" "$bashrc"; then
-  echo "$bashrc already switches to zsh."
-else
-  echo "Adding zsh hook to $bashrc..."
-  cat >>"$bashrc" <<'EOF'
-
-# >>> dotfiles: switch to zsh in containers >>>
-# Only for interactive shells; set DOTFILES_NO_ZSH_EXEC=1 to stay in bash.
-if [[ $- == *i* && -z "${ZSH_VERSION:-}" && -z "${DOTFILES_NO_ZSH_EXEC:-}" && -z "${BASH_EXECUTION_STRING:-}" ]] \
-  && command -v zsh >/dev/null 2>&1; then
-  export SHELL="$(command -v zsh)"
-  exec zsh
-fi
-# <<< dotfiles: switch to zsh in containers <<<
-EOF
-fi
 
 settings="$HOME/.vscode-server/data/Machine/settings.json"
 if [[ -e "$settings" ]]; then

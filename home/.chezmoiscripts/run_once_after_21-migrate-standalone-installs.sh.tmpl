@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# One-time cleanup after moving uv, bun, pixi, fzf, Neovim, cim, fastfetch and the
+# Copilot CLI to mise. Their old standalone copies come earlier on PATH than the
+# mise shims, so they would shadow the managed versions. Each copy is removed only
+# when mise provides a working replacement. Package caches and global installs
+# (~/.bun/install, ~/.pixi/envs, uv tools) are kept.
+set -euo pipefail
+{{ template "lib.sh" . }}
+
+need mise
+cd "$HOME"
+
+# remove_if_replaced <tool> <path>...: delete these files or links once mise has <tool>.
+remove_if_replaced() {
+  local tool=$1 path found=()
+  shift
+  for path in "$@"; do
+    [[ -f "$path" || -L "$path" ]] && found+=("$path")
+  done
+  ((${#found[@]})) || return 0
+  if ! mise which "$tool" >/dev/null 2>&1; then
+    warn "mise has no $tool; keeping ${found[*]}"
+    return 0
+  fi
+  log "Removing ${found[*]} (now from mise)"
+  rm -f -- "${found[@]}"
+}
+
+remove_if_replaced uv "$HOME/.local/bin/uv" "$HOME/.local/bin/uvx"
+remove_if_replaced bun "$HOME/.bun/bin/bun" "$HOME/.bun/bin/bunx"
+remove_if_replaced pixi "$HOME/.pixi/bin/pixi"
+remove_if_replaced cim "$HOME/.local/bin/cim"
+remove_if_replaced fastfetch "$HOME/.local/bin/fastfetch"
+remove_if_replaced copilot "$HOME/.local/bin/copilot"
+
+# fzf was a git clone with its own installer; ~/.fzf.{bash,zsh} were its shell hooks.
+if [[ -d "$HOME/.fzf/.git" ]] && mise which fzf >/dev/null 2>&1; then
+  log "Removing $HOME/.fzf (now from mise)"
+  rm -rf -- "$HOME/.fzf" "$HOME/.fzf.bash" "$HOME/.fzf.zsh"
+fi
+
+# Neovim was unpacked into /opt and linked from /usr/local/bin.
+if mise which nvim >/dev/null 2>&1; then
+  link=/usr/local/bin/nvim
+  if [[ -L "$link" && "$(readlink "$link")" == /opt/nvim-linux-*/bin/nvim ]]; then
+    if as_root true 2>/dev/null; then
+      log "Removing $link and /opt/nvim-linux-* (now from mise)"
+      as_root rm -f -- "$link"
+      as_root rm -rf -- /opt/nvim-linux-x86_64 /opt/nvim-linux-arm64
+    else
+      warn "no root access; remove $link and /opt/nvim-linux-* by hand"
+    fi
+  fi
+fi

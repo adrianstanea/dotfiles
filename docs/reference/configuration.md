@@ -17,13 +17,13 @@ The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefa
 | Flag | workstation | container | minimal | Effect | Platforms |
 | --- | --- | --- | --- | --- | --- |
 | `gitSource` | on | off | off | Build the latest stable Git into `/usr/local` on every apply | Linux (apt, dnf, pacman, zypper) |
-| `cliTools` | on | on | off | Install mise and the CLI toolset (replaces nvm) | Linux x86_64 / arm64 |
-| `fastfetch` | on | off | off | Install fastfetch; the greeting shows when it's installed | Linux x86_64 / arm64 |
+| `cliTools` | on | on | off | The CLI toolset in `~/.config/mise/conf.d/cli-tools.toml`, from Node (replaces nvm) to the security scanners. mise and the core tools are always installed | Linux x86_64 / arm64 |
+| `fastfetch` | on | off | off | Install fastfetch with mise; the greeting shows when it's installed | Linux x86_64 / arm64 |
 | `rmGuard` | on | on | on | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
 | `commitPolicy` | on | on | on | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
 | `securityTools` | on | on | off | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
 | `aiTooling` | on | on | off | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
-| `copilotCli` | on | on | off | Install the standalone GitHub Copilot CLI | Linux x86_64 / arm64 |
+| `copilotCli` | on | on | off | Install the standalone GitHub Copilot CLI with mise | Linux x86_64 / arm64 |
 | `cfs` | asked | asked | asked | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
 | `claudeResearch` | asked | asked | asked | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |
 | `texlive` | asked | asked | asked | TeX Live via the network installer (several GB) | Linux |
@@ -102,4 +102,4 @@ GitHub accounts and the rules that pick them ([explanation](../explanation/githu
 
 ### Not in `.chezmoidata`
 
-The CLI toolset list is `home/dot_config/mise/config.toml`, a real mise config, so `mise` commands read it directly.
+The mise tool lists are `home/dot_config/mise/config.toml` (core) and `home/dot_config/mise/conf.d/*.toml` (optional sets), real mise configs, so `mise` commands read them directly.

@@ -1,0 +1,4 @@
+# GitHub Copilot CLI (features.copilotCli), installed by mise.
+
+[tools]
+copilot = "latest"

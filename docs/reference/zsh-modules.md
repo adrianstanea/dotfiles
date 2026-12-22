@@ -30,7 +30,7 @@
 
 ## `10-paths.zsh`
 
-Prepends, when they exist: `~/bin`, `~/.local/share/mise/shims`, `~/.local/bin`, `/usr/local/bin`, `/opt/nvim-linux-{x86_64,arm64}/bin` and the TeX Live 2025 bin directory. The resulting order is TeX Live, Neovim, `/usr/local/bin`, `~/.local/bin`, the mise shims, `~/bin`, then the system path. It also adds the TeX Live man and info directories.
+Prepends, when they exist: `~/bin`, `~/.local/share/mise/shims`, `~/.local/bin`, `/usr/local/bin` and the TeX Live 2025 bin directory. The resulting order is TeX Live, `/usr/local/bin`, `~/.local/bin`, the mise shims, `~/bin`, then the system path. It also adds the TeX Live man and info directories.
 
 ## `20-oh-my-zsh.zsh`
 
@@ -39,13 +39,13 @@ Prepends, when they exist: `~/bin`, `~/.local/share/mise/shims`, `~/.local/bin`,
 
 ## `30-completion.zsh`
 
-Adds `~/.zfunc` to `fpath` (put custom `_command` files there), runs `compinit`, and loads the bun, `uv` and `uvx` completions.
+Adds `~/.zfunc` to `fpath` (put custom `_command` files there), runs `compinit`, and loads the `uv` and `uvx` completions.
 
 ## `40-tools.zsh`
 
 | Name | Purpose |
 | --- | --- |
-| `BUN_INSTALL` | `~/.bun`; its `bin` is added to `PATH` |
+| `BUN_INSTALL` | `~/.bun`; its `bin` (where `bun add -g` installs) is added to `PATH` |
 | `vim`, `vi`, `EDITOR`, `VISUAL` | Neovim, when installed |
 | `zsh_setup_ca` | If `/usr/local/share/ca-certificates/nscacert_combined.crt` exists (corporate proxy), points `REQUESTS_CA_BUNDLE`, `PIP_CERT`, `SSL_CERT_FILE`, `CURL_CA_BUNDLE`, `GIT_SSL_CAINFO`, `NODE_EXTRA_CA_CERTS`, `AWS_CA_BUNDLE`, `CARGO_HTTP_CAINFO` and others at it |
 | `git-clone-sub URL DIR... [--branch B]` | Partial, sparse clone of one or more subdirectories, with history rewritten by `git-filter-repo` and the original kept as the `upstream` promisor remote. Needs `git-filter-repo` |

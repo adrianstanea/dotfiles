@@ -1,0 +1,4 @@
+# fastfetch for the terminal greeting (features.fastfetch), installed by mise.
+
+[tools]
+fastfetch = "latest"

@@ -1,5 +1,15 @@
 # Machine-level tools for the AI-agent setup. Bumping a value re-runs the
 # matching run_onchange_ installer on the next `chezmoi apply`.
+
+# mise itself, installed by run_onchange_before_20-install-mise.sh.tmpl. Bump the
+# version and both sha256 values together (from the release's SHASUMS256.txt).
+# An installed mise that is newer (from `mise self-update`) is left alone.
+mise:
+  version: "2026.12.15"
+  sha256:
+    x64: 9dc994017cf6af3c8f73cd9ab06539bc76282561259d6b34af4577e36a08eaec
+    arm64: 325f3dc74db7a37945af0468d0a37b08af5fa30f29c81b765c53e1d4e812488b
+
 gh:
   # `gh skill install` needs 2.90 or newer; older gh is upgraded.
   minVersion: "2.90.0"

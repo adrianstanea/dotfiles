@@ -1,50 +1,16 @@
-# Global CLI toolset, installed by mise (features.cliTools).
-# Add a tool here and run `chezmoi apply`; upgrade everything with `mise upgrade`.
-# Python stays with uv. Find tool names with `mise registry <name>`.
+# Core tools, installed by mise on every machine. Optional sets live in
+# conf.d/*.toml, each deployed only when its feature flag is on:
+#   cli-tools.toml (cliTools), copilot.toml (copilotCli), fastfetch.toml (fastfetch)
+# Add a tool and run `chezmoi apply`; upgrade everything with `mise upgrade`.
+# Python packages stay with uv. Find tool names with `mise registry <name>`.
 
 [tools]
-node = "lts"            # replaces nvm; honours .nvmrc / .node-version
-"npm:@devcontainers/cli" = "latest"  # devcontainer: build, run and inspect dev containers
-
-# Shell and navigation
-zoxide = "latest"       # z / zi: frecency-based cd
-atuin = "latest"        # Ctrl-R: searchable SQLite shell history
-starship = "latest"     # prompt
-eza = "latest"          # ls
-bat = "latest"          # cat with highlighting, man pager
-fd = "latest"           # find, used by fzf
-
-# Git
-lazygit = "latest"
-delta = "latest"        # git pager
-difftastic = "latest"   # git dft: structural diffs
-jj = "latest"           # Jujutsu VCS on top of git repos
-
-# Runtimes, env and tasks
-just = "latest"
-direnv = "latest"
-
-# TUIs and system
-btop = "latest"
-lazydocker = "latest"
-yazi = "latest"         # y: file manager that cds on exit
-zellij = "latest"
-
-# Data, search and benchmarking
-jq = "latest"
-yq = "latest"
-hyperfine = "latest"
-tealdeer = "latest"     # tldr
-ast-grep = "latest"     # use `ast-grep`; `sg` clashes with shadow-utils
-
-# Security (sec-scan runs them together; gitleaks also guards every commit)
-gitleaks = "latest"     # secrets in changes and history
-trufflehog = "latest"   # secrets, verified against the provider
-osv-scanner = "latest"  # known vulnerabilities in dependencies (lockfiles)
-trivy = "latest"        # container images, IaC and Dockerfile misconfigurations
-shellcheck = "latest"   # shell script bugs
-actionlint = "latest"   # GitHub Actions workflow errors
-zizmor = "latest"       # GitHub Actions security issues
+uv = "latest"           # Python packages and tools (uv tool install)
+bun = "latest"          # global packages: `bun add -g` into ~/.bun/bin
+pixi = "latest"         # conda environments; `pixi global` into ~/.pixi/bin
+fzf = "latest"          # fuzzy finder (Oh My Zsh fzf plugin, Ctrl-T, Alt-C)
+neovim = "latest"       # nvim, with NvChad from .chezmoiexternal
+"github:analogdevicesinc/cim" = "latest"  # Code in Motion
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]

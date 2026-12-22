@@ -24,7 +24,7 @@ Install a [Nerd Font](https://www.nerdfonts.com) and select it in your terminal 
 
 ### Go back to the Oh My Zsh theme
 
-Remove `starship` from `home/dot_config/mise/config.toml` and run `mise prune`. `20-oh-my-zsh.zsh` falls back to robbyrussell when starship is missing. For a different Oh My Zsh theme, set `ZSH_THEME=...` in `~/.config/zsh/local.zsh`.
+Remove `starship` from `home/dot_config/mise/conf.d/cli-tools.toml` and run `mise prune`. `20-oh-my-zsh.zsh` falls back to robbyrussell when starship is missing. For a different Oh My Zsh theme, set `ZSH_THEME=...` in `~/.config/zsh/local.zsh`.
 
 ## Change the greeting (fastfetch)
 
@@ -45,6 +45,6 @@ Change the logo:
 | Scope | Do this |
 | --- | --- |
 | This machine | `touch ~/.hushlogin`, or `export DOTFILES_NO_GREETING=1` in `~/.config/zsh/90-local.zsh` |
-| Everywhere | `features.fastfetch = false` (see [Turn features on or off](toggle-features.md)) and remove `~/.local/bin/fastfetch` |
+| Everywhere | `features.fastfetch = false` (see [Turn features on or off](toggle-features.md)) and delete `~/.config/mise/conf.d/fastfetch.toml` |
 
 The greeting only appears in top-level interactive terminals. It is already skipped in nested shells, tmux, screen, zellij, VS Code, Emacs, Claude Code and anything that is not a TTY.

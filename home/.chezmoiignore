@@ -25,3 +25,14 @@
 {{- if not ($f.cfs) }}
 .local/bin/adi-usb-attach
 {{- end }}
+
+# Optional mise tool sets (see dot_config/mise/config.toml).
+{{- if not ($f.cliTools) }}
+.config/mise/conf.d/cli-tools.toml
+{{- end }}
+{{- if not ($f.copilotCli) }}
+.config/mise/conf.d/copilot.toml
+{{- end }}
+{{- if not ($f.fastfetch) }}
+.config/mise/conf.d/fastfetch.toml
+{{- end }}

@@ -7,8 +7,6 @@ fi
 autoload -Uz compinit
 compinit
 
-zsh_source_if_file "$HOME/.oh-my-zsh/completions/_bun"
-
 if (( $+commands[uv] )); then
   eval "$(uv generate-shell-completion zsh)"
 fi

@@ -17,12 +17,9 @@ All installers default to `~/.local`, with binaries in `~/.local/bin`.
 
 | Variable | Used by |
 | --- | --- |
-| `MISE_INSTALL_PREFIX` | mise installer, mise-tools installer |
 | `MISE_DATA_DIR` | mise data and shims (default `~/.local/share/mise`) |
-| `FASTFETCH_INSTALL_PREFIX` | fastfetch installer |
-| `COPILOT_INSTALL_PREFIX` | Copilot CLI installer |
 | `GH_INSTALL_PREFIX` | gh tarball fallback |
-| `BUN_INSTALL` | bun (default `~/.bun`) |
+| `BUN_INSTALL` | bun global packages (default `~/.bun`) |
 
 ## GitHub
 

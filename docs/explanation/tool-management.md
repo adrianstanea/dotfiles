@@ -6,9 +6,9 @@ Twenty-odd single-binary tools each have their own release naming, archive layou
 
 ## What mise brings
 
-[mise](https://mise.jdx.dev) is one binary that installs tools from several backends. Most tools here come from the **aqua** registry, which knows each project's release assets and verifies their checksums (and signatures, where the project publishes them). The whole toolset is then **one declarative file**, `~/.config/mise/config.toml`:
+[mise](https://mise.jdx.dev) is one binary that installs tools from several backends. Most tools here come from the **aqua** registry, which knows each project's release assets and verifies their checksums (and signatures, where the project publishes them). The whole toolset is then **declarative**: core tools in `~/.config/mise/config.toml`, optional sets in `~/.config/mise/conf.d/` (chezmoi deploys each set only when its feature flag is on):
 
-- **Adding a tool** is one line. The chezmoi installer notices that the file's checksum changed and runs `mise install`.
+- **Adding a tool** is one line. The chezmoi installer notices that a config file's checksum changed and runs `mise install`.
 - **No sudo, no system changes.** Everything lives in `~/.local/share/mise`, so dev containers and WSL behave the same.
 - **Per-project versions** come for free (`mise.toml`, `.nvmrc`), which is why mise also replaced nvm. One version manager instead of two, and no lazy-load wrappers.
 - **Uninstalling** is deleting a line and running `mise prune`.
@@ -18,11 +18,10 @@ Twenty-odd single-binary tools each have their own release naming, archive layou
 | Tool | Reason |
 | --- | --- |
 | zsh, Oh My Zsh | Needed before the shell config can work; system-level |
-| fzf | The Oh My Zsh fzf plugin expects `~/.fzf` |
-| Neovim | Must work in any shell, including root and bash in containers, so it's linked into `/usr/local/bin` |
-| uv | Manages Python and Python tools itself, and is needed by the prek installer early on |
-| bun, gh, Copilot CLI, cim, fastfetch | Older dedicated installers (gh also uses its official apt repository, the Copilot CLI and cim have vendor installers); they work and are cheap to keep |
+| gh | Uses its official apt repository where possible, so it updates with the system |
 | Git | Built from source into `/usr/local` for the newest version system-wide |
+
+uv, bun, Pixi, fzf, Neovim, cim, fastfetch and the Copilot CLI used to have their own installers (vendor `curl | sh` scripts, a git clone, a tarball in `/opt`). They moved to mise so that every user-level binary is checksum-verified and upgraded the same way. Bash and other non-zsh shells find them through the mise shims, which `~/.bashrc` puts on `PATH` (`modify_dot_bashrc`).
 
 New single-binary tools should go into mise unless one of these reasons applies.
 

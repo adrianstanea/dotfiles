@@ -1,5 +1,6 @@
 # Optional developer tools and corporate certificate configuration.
 
+# bun itself comes from mise; `bun add -g` installs into $BUN_INSTALL/bin.
 export BUN_INSTALL=${BUN_INSTALL:-$HOME/.bun}
 zsh_add_path "$BUN_INSTALL/bin"
 

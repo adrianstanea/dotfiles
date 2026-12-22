@@ -1,6 +1,6 @@
 # Add, upgrade or remove a CLI tool
 
-The CLI toolset is declared in one file, `home/dot_config/mise/config.toml`, and installed by mise. See [Why mise manages the CLI tools](../explanation/tool-management.md) for the background.
+The CLI toolset is declared in `home/dot_config/mise/conf.d/cli-tools.toml` and installed by mise. Core tools that every machine gets (uv, bun, Pixi, fzf, Neovim, cim) are in `home/dot_config/mise/config.toml`. See [Why mise manages the CLI tools](../explanation/tool-management.md) for the background.
 
 ## Add a tool
 
@@ -16,7 +16,7 @@ The CLI toolset is declared in one file, `home/dot_config/mise/config.toml`, and
 
    Prefer tools whose first backend is `aqua:`, because aqua verifies checksums.
 
-2. Add it to `home/dot_config/mise/config.toml` in the source repository:
+2. Add it to `home/dot_config/mise/conf.d/cli-tools.toml` in the source repository (or to `config.toml` if every machine needs it, minimal ones included):
 
    ```toml
    ripgrep = "latest"
@@ -28,7 +28,7 @@ The CLI toolset is declared in one file, `home/dot_config/mise/config.toml`, and
    chezmoi apply
    ```
 
-   The tool list is part of the installer's checksum, so `run_onchange_after_20-install-mise-tools.sh.tmpl` runs again and installs only the new tool.
+   Every mise config file is part of the installer's checksum, so `run_onchange_after_20-install-mise-tools.sh.tmpl` runs again and installs only the new tool.
 
 4. If the tool needs a shell hook or aliases, add a guarded block to `home/dot_config/zsh/45-cli-tools.zsh`:
 
@@ -61,12 +61,12 @@ node = "24"               # a major version instead of "lts"
 
 ## Remove a tool
 
-1. Delete its line from `home/dot_config/mise/config.toml` and any block in `45-cli-tools.zsh`.
+1. Delete its line from the mise config (`home/dot_config/mise/config.toml` or a file in `conf.d/`) and any block in `45-cli-tools.zsh`.
 2. `chezmoi apply`, then `mise prune` to delete versions that are no longer referenced.
 
 ## Tools that are not in mise
 
-Some tools have their own installers because they need special handling: zsh, Oh My Zsh, fzf, Neovim, uv, Pixi, bun, gh, the Copilot CLI, cim and fastfetch. The table in [chezmoi scripts](../reference/chezmoi-scripts.md) shows where each comes from. Python CLI tools go in `uvTools` in `home/.chezmoidata/tools.yaml`:
+A few tools have their own installers because they need root or come before mise: zsh, Oh My Zsh, gh and Git from source. The table in [chezmoi scripts](../reference/chezmoi-scripts.md) shows where each comes from. Python CLI tools go in `uvTools` in `home/.chezmoidata/tools.yaml`:
 
 ```yaml
 uvTools:

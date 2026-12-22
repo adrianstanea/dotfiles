@@ -1,0 +1,33 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Keeps the dotfiles blocks in ~/.bashrc current and leaves the rest of the file alone.
+  Every "# >>> dotfiles: ... >>>" block is removed, then the current ones are appended.
+*/ -}}
+{{- $facts := includeTemplate "facts" . | fromJson -}}
+{{- $body := regexReplaceAll "(?s)\n*# >>> dotfiles: [^\n]* >>>\n.*?# <<< dotfiles: [^\n]* <<<\n?" (dig "stdin" "" .chezmoi) "" -}}
+{{- $body = regexReplaceAll "\n+$" $body "" -}}
+{{- if $body }}{{ $body }}
+
+{{ end -}}
+# >>> dotfiles: tool paths >>>
+# Managed by chezmoi (modify_dot_bashrc): user tools and mise shims for bash.
+for _dotfiles_dir in "$HOME/.local/share/mise/shims" "$HOME/.local/bin"; do
+  case ":$PATH:" in
+    *":$_dotfiles_dir:"*) ;;
+    *) PATH="$_dotfiles_dir:$PATH" ;;
+  esac
+done
+unset _dotfiles_dir
+export PATH
+# <<< dotfiles: tool paths <<<
+{{- if $facts.isContainer }}
+
+# >>> dotfiles: switch to zsh in containers >>>
+# Only for interactive shells; set DOTFILES_NO_ZSH_EXEC=1 to stay in bash.
+if [[ $- == *i* && -z "${ZSH_VERSION:-}" && -z "${DOTFILES_NO_ZSH_EXEC:-}" && -z "${BASH_EXECUTION_STRING:-}" ]] \
+  && command -v zsh >/dev/null 2>&1; then
+  export SHELL="$(command -v zsh)"
+  exec zsh
+fi
+# <<< dotfiles: switch to zsh in containers <<<
+{{- end }}
