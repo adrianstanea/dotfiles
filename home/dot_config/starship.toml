@@ -3,7 +3,7 @@
 "$schema" = "https://starship.rs/config-schema.json"
 add_newline = false
 
-format = "$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$container$cmd_duration$line_break$character"
+format = "$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$rust$cmake$direnv$container$cmd_duration$line_break$jobs$status$character"
 
 [directory]
 truncation_length = 4
@@ -23,6 +23,31 @@ format = "[$symbol($version )(\\($virtualenv\\) )]($style)"
 [nodejs]
 symbol = "node "
 format = "[$symbol($version )]($style)"
+
+[rust]
+symbol = "rs "
+format = "[$symbol($version )]($style)"
+
+[cmake]
+symbol = "cmake "
+format = "[$symbol($version )]($style)"
+
+# direnv and status are off by default.
+[direnv]
+disabled = false
+format = "[$symbol$loaded/$allowed]($style) "
+symbol = "direnv "
+
+# Shown before the prompt character: background or suspended jobs, then the exit code.
+[jobs]
+symbol = "jobs "
+number_threshold = 1
+format = "[$symbol$number]($style) "
+
+[status]
+disabled = false
+symbol = "x"
+format = "[$symbol$status]($style) "
 
 [container]
 format = "[\\[$name\\]]($style) "
