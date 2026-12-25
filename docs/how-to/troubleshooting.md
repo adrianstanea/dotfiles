@@ -59,6 +59,22 @@ gh-whoami
 
 This shows which rule matched. Check the trees in `home/.chezmoidata/github.yaml` (the longest match wins), and log in to missing accounts with `gh-accounts-login`. See [GitHub accounts](../explanation/github-accounts.md).
 
+## `git push` fails with "could not read Username"
+
+The credential helper found no token. It reads gh's `~/.config/gh/hosts.yml` and skips the OS keyring, so an account that `gh auth status` shows as `(keyring)` is logged in for gh but not for git. Scripts and agent shells have no terminal to prompt on, so they fail with this message.
+
+For one command:
+
+```bash
+GH_ACCOUNT_KEYRING=1 git push
+```
+
+To fix it for good, either export `GH_ACCOUNT_KEYRING=1` in `~/.zshrc.secrets`, which needs an unlocked keyring, or log in again with the token stored in the file. This keeps the token in plain text:
+
+```bash
+env -u GH_TOKEN -u GITHUB_TOKEN gh auth login --hostname github.com --git-protocol https --web --insecure-storage
+```
+
 ## The login shell is still bash
 
 `chsh` takes effect at the next login. In WSL, run `wsl --shutdown` from PowerShell and reopen. In dev containers, see [Use in dev containers](use-in-dev-containers.md).
