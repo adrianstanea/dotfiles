@@ -39,7 +39,6 @@
   ansible.builtin.package:
     name: >-
       {{ packages_base
-         + (['stow'] if features.aiTooling else [])
          + (['ghostty'] if features.ghostty else [])
          + (['bind'] if features.dnsTools else [])
          + (packages_desktop if features.desktopApps else [])

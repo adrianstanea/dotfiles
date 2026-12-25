@@ -25,7 +25,7 @@ The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefa
 | `rmGuard` | on | on | on | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
 | `commitPolicy` | on | on | on | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
 | `securityTools` | on | on | off | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
-| `aiTooling` | on | on | off | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills`; GNU Stow | gh 2.90+ for skills |
+| `aiTooling` | on | on | off | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills` | gh 2.90+ for skills |
 | `copilotCli` | on | on | off | Install the standalone GitHub Copilot CLI with mise | Linux x86_64 / arm64 |
 | `cfs` | asked | asked | asked | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
 | `claudeResearch` | asked | asked | asked | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |

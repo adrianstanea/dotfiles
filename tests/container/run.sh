@@ -39,6 +39,12 @@ if [[ -n ${TEST_CA_DIR:-} ]]; then
   )
 fi
 
+# Authenticated GitHub API calls avoid the anonymous rate limit. Passing only the
+# name keeps the value off the command line.
+if [[ -n ${GITHUB_TOKEN:-} ]]; then
+  docker_args+=(--env GITHUB_TOKEN)
+fi
+
 docker run "${docker_args[@]}" \
   --mount "type=bind,source=$repo_root,target=/dotfiles,readonly" \
   --entrypoint bash "$image" -euc '
@@ -115,7 +121,7 @@ if ! grep -Eq "changed=0([[:space:]]|$)" "$provision_log"; then
 fi
 rm -f "$provision_log"
 
-for command in chezmoi mise gh zsh stow; do
+for command in chezmoi mise gh zsh; do
   command -v "$command" >/dev/null || {
     echo "expected command not installed: $command" >&2
     exit 1

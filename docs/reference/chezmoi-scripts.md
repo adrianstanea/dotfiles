@@ -27,7 +27,7 @@ Everything that needs root runs as one Ansible playbook, `ansible/site.yml`, sta
 
 | Role | Gate | Does | Runs as |
 | --- | --- | --- | --- |
-| `packages` | none | zsh and unzip; compilers, clangd, clang-format and lldb (`devTools`); gcc (`rustTools`); Okular, mpv, Gwenview, Obsidian and cmus (`desktopApps`); stow (`aiTooling`); ghostty (`ghostty`) and bind (`dnsTools`) on Arch, failing elsewhere | root |
+| `packages` | none | zsh and unzip; compilers, clangd, clang-format and lldb (`devTools`); gcc (`rustTools`); Okular, mpv, Gwenview, Obsidian and cmus (`desktopApps`); ghostty (`ghostty`) and bind (`dnsTools`) on Arch, failing elsewhere | root |
 | `shell` | none | Adds zsh to `/etc/shells` and makes it the login shell | root |
 | `gh` | none | gh from GitHub's apt repository (key pinned by sha256) or the distribution; upgraded below `gh.minVersion`; installs `gh.extensions` once `gh auth login` is done | root, extensions as you |
 | `git_source` | `gitSource` | Builds Git `gitSource.version` (sha256-checked tarball) into `gitSource.prefix`; installs Rust with the pinned rustup-init into `~/.cargo` when cargo is missing | build as you, `make install` as root |
