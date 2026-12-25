@@ -48,7 +48,7 @@ Remove `starship` from `home/dot_config/mise/conf.d/cli-tools.toml` and run `mis
 
 ## Change the greeting (fastfetch)
 
-Edit `home/dot_config/fastfetch/config.jsonc`. Add or remove entries in `modules`; `fastfetch --list-modules` lists them all. Test without applying:
+Edit `home/dot_config/fastfetch/config.jsonc`. The greeting groups facts into system, hardware and session sections, with bars for memory, swap and disk. Add or remove entries in `modules`; `fastfetch --list-modules` lists them all. Test without applying:
 
 ```bash
 fastfetch --config ~/git-repos/adrianstanea/dotfiles/home/dot_config/fastfetch/config.jsonc
