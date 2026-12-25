@@ -51,4 +51,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Apply dotfiles and verify provisioning idempotence
+        env:
+          # Read-only (see permissions above); lifts the GitHub API rate limit for mise.
+          GITHUB_TOKEN: ${{ github.token }}
         run: tests/container/run.sh '${{ matrix.image }}'
