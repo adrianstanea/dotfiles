@@ -20,6 +20,8 @@ ohMyZsh:
     - {name: zsh-autosuggestions, repo: zsh-users/zsh-autosuggestions, ref: 85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5}
     - {name: fzf-tab, repo: Aloxaf/fzf-tab, ref: 24105b15714bfec37989ed5c5b6e60f572253019}
     - {name: fzf-zsh-plugin, repo: unixorn/fzf-zsh-plugin, ref: fc63436fab4ce1c5ae254e8c42a489089ffcd7d7}
+    - {name: forgit, repo: wfxr/forgit, ref: 89f87ae137b49df5f5888d1657809f778d131f65}
+    - {name: you-should-use, repo: MichaelAquilina/zsh-you-should-use, ref: 5f3d129864ee4505043d88c3486224f1d75b692e}
 
 # ansible-core runs the system provisioning in ansible/ (scripts/provision installs
 # it with `uv tool install`). Its collections are pinned in ansible/requirements.yml.

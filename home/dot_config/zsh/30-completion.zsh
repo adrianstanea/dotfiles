@@ -1,11 +1,9 @@
-# Register custom completions before initializing completion.
+# Tool completions. Oh My Zsh already ran compinit; run it here only without it.
 
-if [[ -d $HOME/.zfunc ]]; then
-  fpath=($HOME/.zfunc $fpath)
+if (( ! $+functions[compdef] )); then
+  autoload -Uz compinit
+  compinit
 fi
-
-autoload -Uz compinit
-compinit
 
 if (( $+commands[uv] )); then
   eval "$(uv generate-shell-completion zsh)"

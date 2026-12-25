@@ -12,17 +12,32 @@ else
   ZSH_THEME=${ZSH_THEME:-robbyrussell}
 fi
 
+# The git plugin keeps the short aliases; forgit is used as `git forgit <command>`.
+export FORGIT_NO_ALIASES=1
+
+# Order matters: fzf-tab loads before the plugins that wrap widgets, and
+# zsh-syntax-highlighting loads last.
 plugins=(
   git
-  zsh-syntax-highlighting
-  zsh-autosuggestions
+  sudo
+  fancy-ctrl-z
   fzf
   fzf-tab
   fzf-zsh-plugin
+  forgit
+  you-should-use
+  zsh-autosuggestions
+  zsh-syntax-highlighting
 )
+
+# Custom completions must be on fpath before Oh My Zsh runs compinit.
+[[ -d $HOME/.zfunc ]] && fpath=($HOME/.zfunc $fpath)
 
 if [[ -r $ZSH/oh-my-zsh.sh ]]; then
   source "$ZSH/oh-my-zsh.sh"
 else
   print "zsh: Oh My Zsh was not found at $ZSH" >&2
 fi
+
+# `git forgit` needs the plugin's bin directory on PATH.
+[[ -n ${FORGIT_INSTALL_DIR:-} ]] && zsh_add_path "$FORGIT_INSTALL_DIR/bin"
