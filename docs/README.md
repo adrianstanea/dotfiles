@@ -25,13 +25,14 @@ Lessons you follow from start to finish. Each takes 15–30 minutes.
 Short recipes for when you already know what you want.
 
 **Dotfiles and machines**
-- [Turn features on or off](how-to/toggle-features.md)
+- [Choose a profile and compose features](how-to/toggle-features.md)
 - [Keep machine-local settings and secrets](how-to/machine-local-settings.md)
 - [Use these dotfiles in a VS Code dev container](how-to/use-in-dev-containers.md)
 - [Install a newer Git from source](how-to/install-git-from-source.md)
 - [Prepare an existing machine for Ansible provisioning](how-to/migrate-to-ansible.md)
 
 **Tools**
+- [Develop in Neovim: C++, Python, Rust, YAML, Docker, Bash](how-to/develop-in-neovim.md)
 - [Add, upgrade or remove a CLI tool](how-to/manage-cli-tools.md)
 - [Pin tool versions per project](how-to/per-project-tool-versions.md)
 - [Customize the prompt and the greeting](how-to/customize-prompt-and-greeting.md)
@@ -61,6 +62,7 @@ Short recipes for when you already know what you want.
 Exact facts, organized like the repository.
 
 - [Keybindings and aliases cheat sheet](reference/keybindings-and-aliases.md)
+- [Neovim cheat sheet and language support](reference/neovim.md)
 - [CLI tools](reference/cli-tools.md): every installed tool, its config file and where to learn more
 - [Repository layout](reference/repository-layout.md): source files and the target files they produce
 - [Feature flags and data files](reference/configuration.md): `chezmoi.toml` features and `.chezmoidata/`

@@ -9,7 +9,8 @@ uv = "latest"           # Python packages and tools (uv tool install)
 bun = "latest"          # global packages: `bun add -g` into ~/.bun/bin
 pixi = "latest"         # conda environments; `pixi global` into ~/.pixi/bin
 fzf = "latest"          # fuzzy finder (Oh My Zsh fzf plugin, Ctrl-T, Alt-C)
-neovim = "latest"       # nvim, with NvChad from .chezmoiexternal
+neovim = "latest"       # nvim, configured in ~/.config/nvim
+tree-sitter = "latest"  # builds Neovim's Tree-sitter parsers
 "github:analogdevicesinc/cim" = "latest"  # Code in Motion
 
 [settings]

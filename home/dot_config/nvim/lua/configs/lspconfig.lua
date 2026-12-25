@@ -1,0 +1,79 @@
+local nvlsp = require "nvchad.configs.lspconfig"
+nvlsp.defaults()
+
+-- NvChad turns semantic tokens off; clangd, rust-analyzer and basedpyright
+-- use them to highlight what Tree-sitter cannot know (macros, types, members).
+vim.lsp.config("*", { on_init = function() end })
+
+vim.lsp.config("clangd", {
+  cmd = {
+    "clangd",
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=iwyu",
+    "--completion-style=detailed",
+    "--function-arg-placeholders=1",
+  },
+})
+
+vim.lsp.config("basedpyright", {
+  settings = {
+    basedpyright = {
+      disableOrganizeImports = true, -- ruff does this
+      analysis = { typeCheckingMode = "standard" },
+    },
+  },
+  -- Use the active virtualenv, or the project's .venv (uv's default).
+  before_init = function(_, config)
+    local venv = vim.env.VIRTUAL_ENV or (config.root_dir and config.root_dir .. "/.venv")
+    if venv and vim.uv.fs_stat(venv .. "/bin/python") then
+      config.settings =
+        vim.tbl_deep_extend("force", config.settings, { python = { pythonPath = venv .. "/bin/python" } })
+    end
+  end,
+})
+
+-- basedpyright provides hover; ruff only lints, formats and fixes.
+vim.lsp.config("ruff", {
+  on_attach = function(client)
+    client.server_capabilities.hoverProvider = false
+  end,
+})
+
+local has_schemastore, schemastore = pcall(require, "schemastore")
+if has_schemastore then
+  vim.lsp.config("jsonls", {
+    settings = { json = { schemas = schemastore.json.schemas(), validate = { enable = true } } },
+  })
+  vim.lsp.config("yamlls", {
+    settings = {
+      yaml = {
+        schemaStore = { enable = false, url = "" },
+        schemas = schemastore.yaml.schemas(),
+      },
+    },
+  })
+end
+
+-- server name = executable. Only enable what this machine has, so a minimal
+-- install opens files without errors. rust-analyzer is run by rustaceanvim.
+local servers = {
+  bashls = "bash-language-server",
+  basedpyright = "basedpyright-langserver",
+  clangd = "clangd",
+  cssls = "vscode-css-language-server",
+  docker_language_server = "docker-language-server",
+  html = "vscode-html-language-server",
+  jsonls = "vscode-json-language-server",
+  marksman = "marksman",
+  neocmake = "neocmakelsp",
+  ruff = "ruff",
+  tombi = "tombi",
+  yamlls = "yaml-language-server",
+}
+
+for server, executable in pairs(servers) do
+  if vim.fn.executable(executable) == 1 then
+    vim.lsp.enable(server)
+  end
+end
