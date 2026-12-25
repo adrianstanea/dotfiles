@@ -1,0 +1,29 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{- $facts := includeTemplate "facts" . | fromJson -}}
+{{- if and $f.desktopApps (not $facts.isContainer) -}}
+#!/usr/bin/env bash
+# Open PDFs, images and videos with the apps installed by features.desktopApps.
+set -euo pipefail
+{{ template "lib.sh" . }}
+
+if ! has xdg-mime; then
+  warn "xdg-mime is missing; default applications not set"
+  exit 0
+fi
+
+# set_default <desktop-file> <mime-type>...
+set_default() {
+  local app=$1
+  shift
+  if [[ ! -f /usr/share/applications/$app ]]; then
+    warn "$app is not installed; skipping"
+    return 0
+  fi
+  xdg-mime default "$app" "$@"
+}
+
+set_default org.kde.okular.desktop application/pdf
+set_default org.kde.gwenview.desktop image/png image/jpeg image/gif image/webp image/bmp image/tiff
+set_default mpv.desktop video/mp4 video/x-matroska video/webm video/quicktime video/x-msvideo
+log "Default applications set."
+{{ end -}}

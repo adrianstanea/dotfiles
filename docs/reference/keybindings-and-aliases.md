@@ -95,6 +95,10 @@ Oh My Zsh's [git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/
 
 **zellij**: Ctrl-p pane mode (`n` new, `x` close, arrows to move), Ctrl-t tab mode, Ctrl-n resize, Ctrl-s scroll/search, Ctrl-o session (`d` detach), Ctrl-q quit. The status bar always shows the current mode's keys.
 
-**btop**: `m` menu, `f` filter processes, `k` kill, `q` quit.
+**btop**: `m` menu, `f` filter processes, `k` kill, `q` quit. Settings changed in the menu are not saved: the config is tracked. To keep a change, edit `home/dot_config/btop/btop.conf` and apply.
+
+**cmus**: `5` browse files, `a` add to the library, `2` library, Enter play, `c` pause, `b` / `z` next / previous, `q` quit.
+
+**mpv**: Space pause, arrows seek, `9` / `0` volume, `f` fullscreen, `q` quit.
 
 **delta** (in the pager): `n` / `N` next / previous file, `/` search, `q` quit.

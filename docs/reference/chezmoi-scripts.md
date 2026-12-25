@@ -19,6 +19,7 @@ Every script in `home/.chezmoiscripts/`, in the order chezmoi runs them: `before
 | `run_onchange_after_30-install-uv-tools.sh.tmpl` | on change of `uvTools` | none | `uv tool install` / `upgrade` for each entry | no |
 | `run_once_after_91-install-repo-hooks.sh.tmpl` | once | none | `prek install --prepare-hooks` in this checkout | no |
 | `run_once_after_92-set-devcontainer-shell.sh.tmpl` | once | `facts.isContainer` | VS Code terminal profile set to zsh (the `exec zsh` hook in `~/.bashrc` comes from `modify_dot_bashrc`) | no |
+| `run_onchange_after_60-set-default-apps.sh.tmpl` | on change | `desktopApps`, not in containers | Default PDF, image and video applications through `xdg-mime` | no |
 
 ## System provisioning (Ansible)
 
@@ -26,7 +27,7 @@ Everything that needs root runs as one Ansible playbook, `ansible/site.yml`, sta
 
 | Role | Gate | Does | Runs as |
 | --- | --- | --- | --- |
-| `packages` | none | zsh and unzip; compilers, clangd, clang-format and lldb (`devTools`); gcc (`rustTools`); stow (`aiTooling`); ghostty (`ghostty`) and bind (`dnsTools`) on Arch, failing elsewhere | root |
+| `packages` | none | zsh and unzip; compilers, clangd, clang-format and lldb (`devTools`); gcc (`rustTools`); Okular, mpv, Gwenview, Obsidian and cmus (`desktopApps`); stow (`aiTooling`); ghostty (`ghostty`) and bind (`dnsTools`) on Arch, failing elsewhere | root |
 | `shell` | none | Adds zsh to `/etc/shells` and makes it the login shell | root |
 | `gh` | none | gh from GitHub's apt repository (key pinned by sha256) or the distribution; upgraded below `gh.minVersion`; installs `gh.extensions` once `gh auth login` is done | root, extensions as you |
 | `git_source` | `gitSource` | Builds Git `gitSource.version` (sha256-checked tarball) into `gitSource.prefix`; installs Rust with the pinned rustup-init into `~/.cargo` when cargo is missing | build as you, `make install` as root |

@@ -45,12 +45,12 @@ What I use, what I am trying, and which one I like best. Modelled on the user re
 | File manager | Dolphin | | | |
 | Screenshots | Spectacle | | | |
 | Audio | PipeWire | | | |
-| System monitor | btop | bottom | | |
+| System monitor | btop | bottom | btop | Config tracked in `dot_config/btop/` |
 | Browser | Firefox | | | |
 | Passwords | Bitwarden | | | |
 | Mail | | Thunderbird, aerc, neomutt | | |
-| Notes | | Obsidian, Joplin | | |
-| PDF viewer | | zathura, Okular | | zathura and Okular support SyncTeX with VimTeX |
-| Image viewer | | imv, Gwenview | | |
-| Media player | | mpv, VLC | | |
-| Music | | cmus, ncmpcpp | | |
+| Notes | Obsidian | Joplin | Obsidian | `desktopApps` |
+| PDF viewer | Okular | zathura | Okular | `desktopApps`; VimTeX opens it |
+| Image viewer | Gwenview | imv | Gwenview | `desktopApps` |
+| Media player | mpv | VLC | mpv | `desktopApps` |
+| Music | cmus | ncmpcpp | cmus | `desktopApps` |

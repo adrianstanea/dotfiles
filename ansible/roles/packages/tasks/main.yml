@@ -26,6 +26,15 @@
     quiet: true
   when: features.dnsTools
 
+- name: Check that the desktop applications are available on this distribution
+  ansible.builtin.assert:
+    that: ansible_facts['os_family'] == 'Archlinux'
+    fail_msg: >-
+      features.desktopApps installs Arch packages; install the applications yourself on
+      {{ ansible_facts['distribution'] }}, or turn the feature off in chezmoi.toml.
+    quiet: true
+  when: features.desktopApps
+
 - name: Install base packages
   ansible.builtin.package:
     name: >-
@@ -33,6 +42,7 @@
          + (['stow'] if features.aiTooling else [])
          + (['ghostty'] if features.ghostty else [])
          + (['bind'] if features.dnsTools else [])
+         + (packages_desktop if features.desktopApps else [])
          + (packages_dev[ansible_facts['os_family']] if features.devTools else [])
          + (packages_rust[ansible_facts['os_family']] if features.rustTools else []) }}
     state: present

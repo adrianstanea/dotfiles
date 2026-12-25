@@ -27,7 +27,7 @@ An entry under `[data.features]` always wins over the profile. A flag that is no
 | `container` | Dev container or Codespace | `cliTools`, `copilotCli`, `aiTooling`, `securityTools`, `rmGuard`, `commitPolicy` |
 | `minimal` | Servers and throwaway machines | `rmGuard`, `commitPolicy` |
 
-`rustTools`, `cmakeTools`, `cfs`, `claudeResearch`, `texlive`, `ghostty` and `dnsTools` are off in every profile: you opt in. What each flag installs is listed in [Feature flags](../reference/configuration.md#feature-flags).
+`rustTools`, `cmakeTools`, `cfs`, `claudeResearch`, `texlive`, `ghostty`, `dnsTools` and `desktopApps` are off in every profile: you opt in. What each flag installs is listed in [Feature flags](../reference/configuration.md#feature-flags).
 
 `chezmoi init` asks for the profile once, suggesting `container` inside a container and `workstation` elsewhere.
 
@@ -128,6 +128,7 @@ Turning a flag off **stops future installs**. It never uninstalls anything:
 | `devTools` | `rm ~/.config/mise/conf.d/dev-tools.toml`, then `mise prune`; remove the C/C++ packages with your package manager |
 | `rustTools`, `cmakeTools` | `rm ~/.config/mise/conf.d/rust.toml` or `cmake.toml`, then `mise prune` |
 | `cliTools`, `fastfetch`, `copilotCli` | `rm ~/.config/mise/conf.d/<set>.toml` (chezmoi leaves an ignored file in place), then `mise prune`. Without fastfetch the greeting disappears by itself |
+| `desktopApps` | `sudo pacman -R okular mpv gwenview obsidian cmus` |
 | `gitSource` | `sudo rm /usr/local/bin/git` and the rest of the `/usr/local` install |
 | `ghostty` | `systemctl --user disable app-com.mitchellh.ghostty.service`, then `sudo pacman -R ghostty` |
 | `cfs` | Run the uninstaller in `~/analog/cfs/<version>`, or delete that directory |

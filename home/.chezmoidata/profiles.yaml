@@ -58,6 +58,10 @@ featureDefaults:
     minimal: false
     workstation: false
     container: false
+  desktopApps: # Okular, mpv, Gwenview, Obsidian and cmus, set as default viewers (Arch)
+    minimal: false
+    workstation: false
+    container: false
   rmGuard: # ~/.local/bin/rm guard against deleting protected paths and unsaved work
     minimal: true
     workstation: true

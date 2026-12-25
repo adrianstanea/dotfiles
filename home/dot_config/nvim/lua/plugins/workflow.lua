@@ -6,6 +6,11 @@ return {
     lazy = false, -- inverse search needs it loaded
     init = function()
       vim.g.vimtex_quickfix_open_on_warning = 0
+      -- Okular jumps to the current line, and back with Shift-click.
+      if vim.fn.executable "okular" == 1 then
+        vim.g.vimtex_view_general_viewer = "okular"
+        vim.g.vimtex_view_general_options = "--unique file:@pdf\\#src:@line@tex"
+      end
     end,
   },
 

@@ -22,7 +22,7 @@ Declared in `home/dot_config/mise/conf.d/cli-tools.toml` (`cliTools`) and instal
 | [jj](https://github.com/jj-vcs/jj) | `jj` | Jujutsu VCS on Git repos | `dot_config/jj/config.toml.tmpl` → `~/.config/jj/config.toml` | [tutorial](https://jj-vcs.github.io/jj/latest/tutorial/) |
 | [just](https://github.com/casey/just) | `just` | Project command runner | `justfile` per project | [manual](https://just.systems/man/en/) |
 | [direnv](https://direnv.net) | `direnv` | Per-directory env (`.envrc`) | hook in `45-cli-tools.zsh` | [docs](https://direnv.net/man/direnv-stdlib.1.html) |
-| [btop](https://github.com/aristocratos/btop) | `btop` | Resource monitor | `~/.config/btop` (written by btop) | [README](https://github.com/aristocratos/btop#usage) |
+| [btop](https://github.com/aristocratos/btop) | `btop` | Resource monitor | `dot_config/btop/btop.conf` → `~/.config/btop/btop.conf` | [README](https://github.com/aristocratos/btop#usage) |
 | [lazydocker](https://github.com/jesseduffield/lazydocker) | `lazydocker` | Docker/compose TUI | none | [README](https://github.com/jesseduffield/lazydocker#usage) |
 | [yazi](https://github.com/sxyazi/yazi) | `y`, `yazi` | Terminal file manager | `~/.config/yazi` (optional) | [docs](https://yazi-rs.github.io/docs/quick-start) |
 | [zellij](https://github.com/zellij-org/zellij) | `zellij` | Terminal multiplexer | `~/.config/zellij` (optional) | [docs](https://zellij.dev/documentation/) |

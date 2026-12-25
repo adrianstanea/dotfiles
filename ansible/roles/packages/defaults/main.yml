@@ -5,6 +5,8 @@ packages_base: [zsh, unzip]
 packages_dev:
   Archlinux: [gcc, make, clang, lldb]
   Debian: [gcc, g++, make, clang, clangd, clang-format, clang-tidy, lldb]
+# features.desktopApps (Arch package names).
+packages_desktop: [okular, mpv, gwenview, obsidian, cmus]
 # features.rustTools: rustc links with the system C compiler.
 packages_rust:
   Archlinux: [gcc]

@@ -30,6 +30,7 @@ The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefa
 | `cfs` | asked | asked | asked | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
 | `claudeResearch` | asked | asked | asked | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |
 | `texlive` | asked | asked | asked | TeX Live in `~/.local/texlive/<year>` via the network installer (several GB, no sudo) | Linux x86_64 |
+| `desktopApps` | off | off | off | `pacman -S okular mpv gwenview obsidian cmus`; Okular, Gwenview and mpv become the default PDF, image and video apps | Arch Linux |
 | `dnsTools` | off | off | off | `pacman -S bind` for `dig`, `host` and `nslookup` | Arch Linux |
 | `ghostty` | asked | asked | asked | `pacman -S ghostty`, and enable Ghostty's user unit for `graphical-session.target` (not in containers) | Arch Linux with systemd |
 

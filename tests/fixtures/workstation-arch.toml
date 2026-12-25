@@ -19,3 +19,4 @@ claudeResearch = true
 texlive = true
 ghostty = true
 dnsTools = true
+desktopApps = true
