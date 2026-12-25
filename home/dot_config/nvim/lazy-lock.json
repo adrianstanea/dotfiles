@@ -4,6 +4,7 @@
   "SchemaStore.nvim": { "branch": "main", "commit": "eb6efc4aadfc276e3f0bcef5fec1f8ddacc91b4d" },
   "base46": { "branch": "v3.0", "commit": "d870ec89a7b2f28c4accce515f97b7bcc5b9d200" },
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
+  "claudecode.nvim": { "branch": "main", "commit": "d9ab81b9e21e15f26c6f31bb6b9dae37757a0efe" },
   "cmake-tools.nvim": { "branch": "master", "commit": "56338e1e2c58b4a94db969251cab4963d3fc241a" },
   "conform.nvim": { "branch": "master", "commit": "d016443b1275c990cb7b278777e1129ee403191f" },
   "direnv.vim": { "branch": "master", "commit": "ab2a7e08dd630060cd81d7946739ac7442a4f269" },

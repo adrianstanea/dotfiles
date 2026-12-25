@@ -92,6 +92,20 @@ vtsls uses the project's TypeScript when `node_modules` has one. Formatting Astr
 
 A project's `.envrc` is loaded into Neovim, so language servers see its variables. Run `direnv allow` once in the shell; `:DirenvExport` reloads.
 
+## Jupyter notebooks
+
+Open an `.ipynb` file and it appears as a Python script, with each cell starting at `# %%` (`# %% [markdown]` for text). Keep the header comment at the top. Saving writes the notebook back:
+
+- Outputs, cell IDs and metadata are kept. An edited cell keeps its **old** output until you run it again.
+- If the file changed on disk (for example Jupyter saved it), `:w` refuses. `:e!` reloads, `:w!` overwrites.
+- If the conversion fails, the notebook is left as it was and the buffer stays modified.
+
+Notebooks are not formatted on save and cells are not run from Neovim; use Jupyter or VS Code for that. A notebook for another language opens as JSON.
+
+## Claude Code
+
+`<leader>ic` opens Claude in a side panel, using the `claude` CLI and its login. Claude can see open files and diagnostics once connected and shows its edits as diffs: `<leader>ia` accepts, `<leader>id` rejects. Nothing is started until you use one of the keys, and the cursor selection is not shared automatically; send it with `<leader>is`. In a project whose contents must not leave the machine, do not start it.
+
 ## Format on save
 
 On by default. `<leader>tf` turns it off for the session, for example while editing someone else's project. `:ConformInfo` shows which formatter runs.

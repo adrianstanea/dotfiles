@@ -55,6 +55,29 @@ vim.lsp.config("ruff", {
   end,
 })
 
+-- The Astro server needs a TypeScript library. Prefer the project's; without
+-- node_modules, use the copy installed alongside the server.
+vim.lsp.config("astro", {
+  before_init = function(_, config)
+    local tsdk = require("lspconfig.util").get_typescript_server_path(config.root_dir)
+    if tsdk == "" then
+      -- <install>/node_modules/.bin/astro-ls, or a mise shim when the shell is not activated.
+      local data = vim.env.MISE_DATA_DIR or (vim.env.HOME .. "/.local/share/mise")
+      for _, install in ipairs {
+        vim.fs.dirname(vim.fs.dirname(vim.fs.dirname(vim.fn.exepath "astro-ls"))),
+        data .. "/installs/npm-astrojs-language-server/latest",
+      } do
+        local pattern = install .. "/node_modules/.mise/typescript@*/node_modules/typescript/lib"
+        tsdk = vim.fn.glob(pattern, true, true)[1] or ""
+        if tsdk ~= "" then
+          break
+        end
+      end
+    end
+    config.init_options.typescript.tsdk = tsdk
+  end,
+})
+
 local has_schemastore, schemastore = pcall(require, "schemastore")
 if has_schemastore then
   vim.lsp.config("jsonls", {

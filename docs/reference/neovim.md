@@ -141,6 +141,16 @@ The LaTeX leader is `\`.
 | `\lt` | Table of contents |
 | `\lc` | Remove auxiliary files |
 
+### Claude Code
+
+| Keys | Action |
+| --- | --- |
+| `<leader>ic` / `<leader>if` | Toggle / focus the Claude panel |
+| `<leader>ir` | Resume an earlier session |
+| `<leader>ib` | Add this file to the conversation |
+| `<leader>is` (visual) | Send the selection |
+| `<leader>ia` / `<leader>id` | Accept / reject a proposed change |
+
 ### Terminals and appearance
 
 | Keys | Action |
@@ -173,6 +183,7 @@ A server, formatter or linter is used only when its program is installed, so a m
 | TypeScript, JavaScript | vtsls | prettier | | mise |
 | Astro | astro-ls | from the server | | mise |
 | LaTeX | texlab, with VimTeX | | latexmk | `texlive` feature; texlab from mise |
+| Jupyter notebooks (`.ipynb`) | basedpyright, ruff | | jupytext | mise |
 | justfile | just-lsp | `just` | | mise (`just`: `cliTools`) |
 | HTML, CSS | vscode servers | from the server | | mise |
 
@@ -205,6 +216,7 @@ Highlighting only, without a language server: devicetree, Kconfig, linker script
 | harpoon (`harpoon2`) | Pinned files | [README](https://github.com/ThePrimeagen/harpoon/tree/harpoon2) |
 | neotest, neotest-python | Test runner | [README](https://github.com/nvim-neotest/neotest) |
 | direnv.vim | Loads `.envrc` into Neovim | [README](https://github.com/direnv/direnv.vim) |
+| claudecode.nvim | Claude Code inside Neovim | [README](https://github.com/coder/claudecode.nvim) |
 
 ## Maintenance commands
 
@@ -225,6 +237,6 @@ Highlighting only, without a language server: devicetree, Kconfig, linker script
 | `lua/chadrc.lua` | Theme and NvChad UI options |
 | `lua/options.lua` | Editor options and Compose file detection |
 | `lua/mappings.lua` | Personal keymaps |
-| `lua/plugins/` | Plugin specs (`init.lua` general, `languages.lua` Rust and CMake, `workflow.lua` LaTeX, tests, pinned files and direnv, `debug.lua`) |
-| `lua/configs/` | Language servers, formatters, linters, debuggers |
+| `lua/plugins/` | Plugin specs (`init.lua` general, `languages.lua` Rust and CMake, `workflow.lua` LaTeX, tests, pinned files and direnv, `ai.lua` Claude Code, `debug.lua`) |
+| `lua/configs/` | Language servers, formatters, linters, debuggers, notebooks |
 | `lazy-lock.json` | Pinned plugin versions |

@@ -8,6 +8,7 @@
 "pipx:basedpyright" = "latest"
 ruff = "latest"
 "pipx:debugpy" = "latest"
+"pipx:jupytext" = "latest"       # edit .ipynb as Python cells
 
 # YAML, JSON, HTML, CSS, Markdown
 "npm:yaml-language-server" = "latest"
