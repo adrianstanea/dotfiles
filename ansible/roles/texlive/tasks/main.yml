@@ -1,39 +1,121 @@
 ---
-# TeX Live texlive.year with texlive.scheme into /usr/local/texlive/<year>. scheme-full
-# downloads several GB; the install shows no progress here and can take hours.
+# TeX Live texlive.year with texlive.scheme into ~/.local/texlive/<year>, as the user.
+# scheme-full downloads several GB; the install shows no progress here and can take hours.
 - name: Set the TeX Live paths
   ansible.builtin.set_fact:
-    texlive_dir: /usr/local/texlive/{{ texlive.year }}
-    texlive_platform: "{{ ansible_facts['architecture'] }}-linux"
+    texlive_root: "{{ ansible_facts['user_dir'] }}/.local/texlive"
+    texlive_dir: "{{ ansible_facts['user_dir'] }}/.local/texlive/{{ texlive.year }}"
 
-- name: Check for TeX Live {{ texlive.year }}
+- name: Check for a finished TeX Live {{ texlive.year }}
   ansible.builtin.stat:
-    path: "{{ texlive_dir }}/bin/{{ texlive_platform }}/tlmgr"
-  register: texlive_installed
+    path: "{{ texlive_dir }}/.install-complete"
+  register: texlive_complete
 
 - name: Install TeX Live {{ texlive.year }}
-  when: not texlive_installed.stat.exists
+  when: not texlive_complete.stat.exists
   block:
+    - name: Read the free space in the home directory
+      ansible.builtin.command: df -Pk {{ ansible_facts['user_dir'] }}
+      register: texlive_df
+      changed_when: false
+
+    - name: Check the platform and the free space
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['architecture'] == 'x86_64'
+          - texlive_df.stdout_lines[1].split()[3] | int >= texlive_min_free_gb | int * 1024 * 1024
+        fail_msg: >-
+          TeX Live needs x86_64 and {{ texlive_min_free_gb }} GB free on the partition
+          containing {{ ansible_facts['user_dir'] }}.
+
+    - name: Check for an unfinished install
+      ansible.builtin.stat:
+        path: "{{ texlive_dir }}"
+      register: texlive_partial
+
+    - name: Stop on an unfinished install
+      ansible.builtin.assert:
+        that: not texlive_partial.stat.exists
+        fail_msg: >-
+          {{ texlive_dir }} exists, but its install did not finish. Check it and move or
+          remove it, then try again.
+
     - name: Create a download directory
       ansible.builtin.tempfile:
         state: directory
         prefix: texlive.
       register: texlive_tmp
 
-    - name: Download the installer
+    # One mirror for every file, so files from different mirrors are never mixed.
+    - name: Pick a CTAN mirror
+      ansible.builtin.uri:
+        url: "{{ texlive_mirror }}/install-tl-unx.tar.gz.sha512"
+        method: HEAD
+        follow_redirects: all
+      register: texlive_resolved
+
+    - name: Download the installer, its signed checksum and the signing key
       ansible.builtin.get_url:
-        url: "{{ texlive_mirror }}/install-tl-unx.tar.gz"
-        dest: "{{ texlive_tmp.path }}/install-tl.tar.gz"
-        checksum: "sha512:{{ texlive_mirror }}/install-tl-unx.tar.gz.sha512"
+        url: "{{ item.url }}"
+        dest: "{{ texlive_tmp.path }}/{{ item.name }}"
         mode: "0644"
         timeout: 120
+      loop:
+        - name: install-tl-unx.tar.gz
+          url: "{{ texlive_resolved.url | dirname }}/install-tl-unx.tar.gz"
+        - name: install-tl-unx.tar.gz.sha512
+          url: "{{ texlive_resolved.url }}"
+        - name: install-tl-unx.tar.gz.sha512.asc
+          url: "{{ texlive_resolved.url }}.asc"
+        - name: texlive.asc
+          url: https://tug.org/texlive/files/texlive.asc
+
+    - name: Create a private GnuPG home
+      ansible.builtin.file:
+        path: "{{ texlive_tmp.path }}/gnupg"
+        state: directory
+        mode: "0700"
+
+    - name: Import the TeX Live signing key
+      ansible.builtin.command: gpg --homedir gnupg --batch --quiet --import texlive.asc
+      args:
+        chdir: "{{ texlive_tmp.path }}"
+      changed_when: true
+
+    - name: Verify the signature of the checksum file
+      ansible.builtin.command: >-
+        gpg --homedir gnupg --batch --status-fd 1
+        --verify install-tl-unx.tar.gz.sha512.asc install-tl-unx.tar.gz.sha512
+      args:
+        chdir: "{{ texlive_tmp.path }}"
+      register: texlive_signature
+      changed_when: false
+
+    # The signature must come from this key, wherever the key file came from.
+    - name: Check who signed it
+      ansible.builtin.assert:
+        that: texlive_signature.stdout is search('VALIDSIG .* ' ~ texlive_signing_key)
+        fail_msg: The TeX Live installer was not signed by the expected key.
+
+    - name: Check the installer against the signed checksum
+      ansible.builtin.command: sha512sum --check --status install-tl-unx.tar.gz.sha512
+      args:
+        chdir: "{{ texlive_tmp.path }}"
+      changed_when: false
 
     - name: Unpack the installer
       ansible.builtin.unarchive:
-        src: "{{ texlive_tmp.path }}/install-tl.tar.gz"
+        src: "{{ texlive_tmp.path }}/install-tl-unx.tar.gz"
         dest: "{{ texlive_tmp.path }}"
         remote_src: true
         extra_opts: [--strip-components=1]
+
+    # tlnet always serves the current release, so a new year needs a deliberate update.
+    - name: Check the release year
+      ansible.builtin.command: grep -q "version {{ texlive.year }}$" release-texlive.txt
+      args:
+        chdir: "{{ texlive_tmp.path }}"
+      changed_when: false
 
     - name: Write the installation profile
       ansible.builtin.template:
@@ -42,15 +124,27 @@
         mode: "0644"
 
     - name: Run install-tl (slow; several GB)
-      ansible.builtin.command: ./install-tl -profile texlive.profile
+      ansible.builtin.command: >-
+        perl install-tl -profile texlive.profile
+        -repository {{ texlive_resolved.url | dirname }}
       args:
         chdir: "{{ texlive_tmp.path }}"
-        creates: "{{ texlive_dir }}/bin/{{ texlive_platform }}/tlmgr"
-      become: true
+        creates: "{{ texlive_dir }}/bin/x86_64-linux/tlmgr"
+
+    - name: Check that pdflatex runs
+      ansible.builtin.command: "{{ texlive_dir }}/bin/x86_64-linux/pdflatex --version"
+      register: texlive_pdflatex
+      changed_when: false
+      failed_when: "'TeX Live ' ~ texlive.year not in texlive_pdflatex.stdout"
+
+    - name: Mark the install as finished
+      ansible.builtin.file:
+        path: "{{ texlive_dir }}/.install-complete"
+        state: touch
+        mode: "0644"
   always:
     - name: Remove the download directory
       ansible.builtin.file:
         path: "{{ texlive_tmp.path }}"
         state: absent
-      become: true
       when: texlive_tmp.path is defined

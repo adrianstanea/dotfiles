@@ -18,7 +18,7 @@ githubDefault = {{ promptStringOnce . "githubDefault" "Default GitHub account ov
 [data.features]
 cfs = {{ promptBoolOnce . "features.cfs" "Install Analog Devices CodeFusion Studio?" false }}
 claudeResearch = {{ promptBoolOnce . "features.claudeResearch" "Register the arXiv MCP server and the CFS and Hugging Face plugins with Claude Code?" false }}
-texlive = {{ promptBoolOnce . "features.texlive" "Install TeX Live (scheme-full, several GB, takes a long time)?" false }}
+texlive = {{ promptBoolOnce . "features.texlive" "Install TeX Live in ~/.local/texlive (scheme-full, several GB, takes a long time)?" false }}
 ghostty = {{ or (dig "ghosttyService" false $old) (promptBoolOnce . "features.ghostty" "Install Ghostty and enable it for the graphical session (Arch Linux)?" false) }}
 {{- range $name, $value := $old }}
 {{-   if not (has $name $skip) }}

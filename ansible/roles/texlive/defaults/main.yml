@@ -1,2 +1,5 @@
 ---
 texlive_mirror: https://mirror.ctan.org/systems/texlive/tlnet
+texlive_min_free_gb: 15
+# TeX Live Distribution primary key: https://www.tug.org/texlive/verify.html
+texlive_signing_key: C78B82D8C79512F79CC0D7C80D5E5D9106BAB6BC  # gitleaks:allow (public key fingerprint)

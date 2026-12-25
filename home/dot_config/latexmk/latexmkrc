@@ -1,0 +1,8 @@
+# Defaults for all local LaTeX projects. A project can override them with its own
+# latexmkrc or .latexmkrc, for example with $pdf_mode = 4 for LuaLaTeX.
+$pdf_mode = 1;        # pdfLaTeX
+$out_dir = 'build';
+
+# Show errors by file and line, and let editors link the PDF to the source.
+# Shell-escape stays off.
+set_tex_cmds('-interaction=nonstopmode -file-line-error -synctex=1 -no-shell-escape %O %S');
