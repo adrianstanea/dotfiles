@@ -82,7 +82,7 @@ YAML under `roles/`, `ansible/` or `playbooks/` is treated as Ansible: module an
 
 ## LaTeX
 
-Needs the `texlive` feature. Open the main `.tex` file and press `\ll`; the output goes to `build/`, as `~/.config/latexmk/latexmkrc` says. `\lv` opens the PDF with the system viewer. For forward and inverse search install a SyncTeX viewer such as zathura and set `vim.g.vimtex_view_method`.
+Needs the `texlive` feature. Open the main `.tex` file and press `\ll`; the output goes to `build/`, as `~/.config/latexmk/latexmkrc` says. `\lv` opens the PDF in Okular at the current line when Okular is installed (`desktopApps`), otherwise in the system viewer. To jump back from the PDF, set Okular's editor under *Settings > Editor*.
 
 ## Web
 
