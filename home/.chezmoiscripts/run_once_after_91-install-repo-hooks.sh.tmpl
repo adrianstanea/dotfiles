@@ -13,6 +13,12 @@ fi
 need prek "it is a uv tool in .chezmoidata/tools.yaml"
 
 cd "$repo"
+# A linked worktree shares the main checkout's hooks, and prek refuses to add them again.
+if [[ $(git rev-parse --git-dir) != "$(git rev-parse --git-common-dir)" ]]; then
+  echo "$repo is a linked worktree; its main checkout owns the git hooks."
+  exit 0
+fi
+
 prek install
 # Downloading the hook environments now is an optimisation: prek fetches them on first use.
 # Behind a TLS-intercepting proxy the download can fail, which must not fail the apply.
