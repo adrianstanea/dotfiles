@@ -1,6 +1,14 @@
 return {
   formatters_by_ft = {
     bash = { "shfmt" },
+    css = { "prettier" },
+    html = { "prettier" },
+    javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    just = { "just" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
+    ["yaml.ansible"] = { "prettier" },
     c = { "clang-format" },
     cmake = { "gersemi" },
     cpp = { "clang-format" },

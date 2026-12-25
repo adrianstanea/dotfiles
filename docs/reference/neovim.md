@@ -20,6 +20,14 @@ The leader key is **Space**. Press it and wait: which-key lists what can follow.
 | `<leader>x` / `<leader>b` | Close buffer / new buffer |
 | `Ctrl-h/j/k/l` | Move between windows |
 
+### Pinned files (harpoon)
+
+| Keys | Action |
+| --- | --- |
+| `<leader>a` | Pin this file |
+| `<leader>j` | Show and edit the pinned list |
+| `<leader>1` to `<leader>4` | Jump to a pinned file |
+
 ### Editing
 
 | Keys | Action |
@@ -66,6 +74,7 @@ The leader key is **Space**. Press it and wait: which-key lists what can follow.
 | `<leader>gp` / `<leader>gs` / `<leader>gr` | Preview / stage (or unstage) / reset the hunk |
 | `<leader>gb` / `<leader>gd` | Blame the line / diff the file |
 | `<leader>gt` / `<leader>cm` | Changed files / commit history |
+| `<leader>gg` | lazygit in a floating terminal (when installed) |
 
 ### CMake (C, C++ and CMake files)
 
@@ -87,6 +96,26 @@ The leader key is **Space**. Press it and wait: which-key lists what can follow.
 | `<leader>do` / `<leader>di` / `<leader>dO` | Step over / into / out |
 | `<leader>dt` | Stop |
 | `<leader>du` | Toggle the debugger panels |
+
+### Tests (Python and Rust)
+
+| Keys | Action |
+| --- | --- |
+| `<leader>tt` / `<leader>tT` | Run the nearest test / the file |
+| `<leader>td` | Debug the nearest test |
+| `<leader>ts` / `<leader>to` | Test tree / output |
+
+### LaTeX (`.tex` files)
+
+The LaTeX leader is `\`.
+
+| Keys | Action |
+| --- | --- |
+| `\ll` | Start or stop continuous compilation |
+| `\lv` | Open the PDF at this line |
+| `\le` | Errors and warnings |
+| `\lt` | Table of contents |
+| `\lc` | Remove auxiliary files |
 
 ### Terminals and appearance
 
@@ -116,9 +145,16 @@ A server, formatter or linter is used only when its program is installed, so a m
 | TOML | tombi | tombi | | mise |
 | Markdown | marksman | prettier | | mise |
 | Lua | lua_ls | stylua | | mise |
+| Ansible (`roles/`, `ansible/`, `playbooks/`) | ansible-language-server | prettier | ansible-lint | mise |
+| TypeScript, JavaScript | vtsls | prettier | | mise |
+| Astro | astro-ls | from the server | | mise |
+| LaTeX | texlab, with VimTeX | | latexmk | `texlive` feature; texlab from mise |
+| justfile | just-lsp | `just` | | mise (`just`: `cliTools`) |
 | HTML, CSS | vscode servers | from the server | | mise |
 
 System packages for C and C++ (compiler, clangd, clang-format, clang-tidy, lldb) are installed by Ansible from `packages_dev` in `ansible/roles/packages/defaults/main.yml`.
+
+Highlighting only, without a language server: devicetree, Kconfig, linker scripts, Jinja (`.j2`), chezmoi templates (`.tmpl` in a chezmoi source tree), requirements files, BibTeX, Mermaid, INI and XML.
 
 ## Plugins
 
@@ -139,6 +175,10 @@ System packages for C and C++ (compiler, clangd, clang-format, clang-tidy, lldb)
 | cmake-tools.nvim | CMake projects | [README](https://github.com/Civitasv/cmake-tools.nvim) |
 | nvim-dap, dap-ui, dap-python | Debugging | [nvim-dap](https://github.com/mfussenegger/nvim-dap) |
 | SchemaStore.nvim | JSON and YAML schemas | [README](https://github.com/b0o/SchemaStore.nvim) |
+| VimTeX | LaTeX editing and compiling | [README](https://github.com/lervag/vimtex) |
+| harpoon (`harpoon2`) | Pinned files | [README](https://github.com/ThePrimeagen/harpoon/tree/harpoon2) |
+| neotest, neotest-python | Test runner | [README](https://github.com/nvim-neotest/neotest) |
+| direnv.vim | Loads `.envrc` into Neovim | [README](https://github.com/direnv/direnv.vim) |
 
 ## Maintenance commands
 
@@ -159,6 +199,6 @@ System packages for C and C++ (compiler, clangd, clang-format, clang-tidy, lldb)
 | `lua/chadrc.lua` | Theme and NvChad UI options |
 | `lua/options.lua` | Editor options and Compose file detection |
 | `lua/mappings.lua` | Personal keymaps |
-| `lua/plugins/` | Plugin specs (`init.lua` general, `languages.lua` Rust and CMake, `debug.lua`) |
+| `lua/plugins/` | Plugin specs (`init.lua` general, `languages.lua` Rust and CMake, `workflow.lua` LaTeX, tests, pinned files and direnv, `debug.lua`) |
 | `lua/configs/` | Language servers, formatters, linters, debuggers |
 | `lazy-lock.json` | Pinned plugin versions |

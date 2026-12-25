@@ -75,7 +75,7 @@ Installed by mise on every machine from `~/.config/mise/config.toml`, or from a 
 | [bun](https://bun.sh) | `bun` | `config.toml` | `bun add -g` installs into `~/.bun/bin` |
 | [Pixi](https://pixi.prefix.dev/) | `pixi` | `config.toml` | `pixi global` installs into `~/.pixi/bin` |
 | [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `config.toml` | Shell integration from the Oh My Zsh fzf plugin |
-| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `config.toml` | Config in `~/.config/nvim` from `dot_config/nvim/`; [cheat sheet and language support](neovim.md) |
+| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `config.toml` | Config in `~/.config/nvim` from `dot_config/nvim/`; [cheat sheet and language support](neovim.md) (C++, Python, Rust, web, Ansible, LaTeX, embedded) |
 | [cim](https://github.com/analogdevicesinc/cim) | `cim` | `config.toml` | `github:analogdevicesinc/cim` backend |
 | [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `conf.d/copilot.toml` | `copilotCli` |
 | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `conf.d/fastfetch.toml` | `fastfetch`; drives the greeting |

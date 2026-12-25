@@ -5,6 +5,20 @@ nvlsp.defaults()
 -- use them to highlight what Tree-sitter cannot know (macros, types, members).
 vim.lsp.config("*", { on_init = function() end })
 
+-- Let clangd ask cross-compilers for their system headers (Zephyr SDK, CFS,
+-- Maxim SDK, distro toolchains). This runs the matched compiler, so only vendor
+-- install directories are listed, never project trees.
+local home = vim.env.HOME
+local query_drivers = table.concat({
+  home .. "/analog/**/bin/*-gcc",
+  home .. "/analog/**/bin/*-g++",
+  home .. "/MaximSDK/Tools/**/bin/*-gcc",
+  home .. "/MaximSDK/Tools/**/bin/*-g++",
+  "/opt/zephyr-sdk*/**/bin/*-gcc",
+  "/opt/zephyr-sdk*/**/bin/*-g++",
+  "/usr/bin/*-none-*-g*",
+}, ",")
+
 vim.lsp.config("clangd", {
   cmd = {
     "clangd",
@@ -13,6 +27,7 @@ vim.lsp.config("clangd", {
     "--header-insertion=iwyu",
     "--completion-style=detailed",
     "--function-arg-placeholders=1",
+    "--query-driver=" .. query_drivers,
   },
 })
 
@@ -59,16 +74,21 @@ end
 -- install opens files without errors. rust-analyzer is run by rustaceanvim.
 local servers = {
   bashls = "bash-language-server",
+  ansiblels = "ansible-language-server",
+  astro = "astro-ls",
   basedpyright = "basedpyright-langserver",
   clangd = "clangd",
   cssls = "vscode-css-language-server",
   docker_language_server = "docker-language-server",
   html = "vscode-html-language-server",
   jsonls = "vscode-json-language-server",
+  just = "just-lsp",
   marksman = "marksman",
   neocmake = "neocmakelsp",
   ruff = "ruff",
+  texlab = "texlab",
   tombi = "tombi",
+  vtsls = "vtsls",
   yamlls = "yaml-language-server",
 }
 

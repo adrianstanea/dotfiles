@@ -11,6 +11,8 @@ SDK environments are heavy and change `PATH`, so they are **not** loaded at star
 
 Each command prints a clear error and changes nothing when its SDK is missing.
 
+For code completion in these SDKs, see [Embedded C in Neovim](develop-in-neovim.md#embedded-c-zephyr-codefusion-studio-maxim-sdk).
+
 ## Use a different SDK location or version
 
 Set the variable before activating, for one shell or permanently in `~/.config/zsh/local.zsh`:

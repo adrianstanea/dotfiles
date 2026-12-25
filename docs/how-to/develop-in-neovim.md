@@ -59,6 +59,39 @@ Files named `Dockerfile`, `compose.yaml`, `docker-compose.yml` or `compose.<name
 
 bashls gives completion, go to definition and shellcheck warnings. shfmt formats on save and follows `.editorconfig`. zsh files are highlighted but not linted or formatted.
 
+## Embedded C (Zephyr, CodeFusion Studio, Maxim SDK)
+
+1. Activate the SDK in the shell first (`zephyr-env`, `cfs-env` or `maxim-env`, see [activate SDK environments](activate-sdk-environments.md)), then start Neovim from that shell.
+2. Build once so `compile_commands.json` exists. Zephyr writes `build/compile_commands.json`, which clangd finds by itself. For Make-based projects, record it with [bear](https://github.com/rizsotto/Bear) or write a `compile_flags.txt`.
+3. clangd asks the cross-compiler for its headers. It is only allowed to run compilers under `~/analog`, `~/MaximSDK`, `/opt/zephyr-sdk*` and `/usr/bin/*-none-*`; add other locations to `query_drivers` in `lua/configs/lspconfig.lua`. Never add a project directory, because clangd executes what matches.
+
+If clangd reports unknown compiler flags, remove them in the project's `.clangd`:
+
+```yaml
+CompileFlags:
+  Remove: [-fno-reorder-functions, -mfp16-format=ieee]
+```
+
+## Tests
+
+`<leader>tt` runs the test under the cursor, `<leader>tT` the whole file, `<leader>ts` shows the tree. Python tests run with pytest from the project's `.venv`; Rust tests run through rust-analyzer. For CMake projects use `:CMakeRunTest`.
+
+## Ansible
+
+YAML under `roles/`, `ansible/` or `playbooks/` is treated as Ansible: module and option completion, and ansible-lint diagnostics. For another layout, run `:set ft=yaml.ansible`.
+
+## LaTeX
+
+Needs the `texlive` feature. Open the main `.tex` file and press `\ll`; the output goes to `build/`, as `~/.config/latexmk/latexmkrc` says. `\lv` opens the PDF with the system viewer. For forward and inverse search install a SyncTeX viewer such as zathura and set `vim.g.vimtex_view_method`.
+
+## Web
+
+vtsls uses the project's TypeScript when `node_modules` has one. Formatting Astro files with prettier needs `prettier-plugin-astro` in the project, so they are formatted by the language server instead.
+
+## direnv
+
+A project's `.envrc` is loaded into Neovim, so language servers see its variables. Run `direnv allow` once in the shell; `:DirenvExport` reloads.
+
 ## Format on save
 
 On by default. `<leader>tf` turns it off for the session, for example while editing someone else's project. `:ConformInfo` shows which formatter runs.

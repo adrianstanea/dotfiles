@@ -24,6 +24,20 @@ hadolint = "latest"
 "npm:bash-language-server" = "latest"
 shfmt = "latest"
 
+# LaTeX (the plugin and server are used when latexmk is installed; features.texlive)
+"github:latex-lsp/texlab" = "latest"
+
+# Ansible
+"npm:@ansible/ansible-language-server" = "latest"
+"pipx:ansible-lint" = "latest"
+
+# TypeScript, JavaScript, Astro
+"npm:@vtsls/language-server" = "latest"
+"npm:@astrojs/language-server" = "latest"
+
+# just
+"github:terror/just-lsp" = "latest"
+
 # Lua (the Neovim config itself)
 lua-language-server = "latest"
 stylua = "latest"
