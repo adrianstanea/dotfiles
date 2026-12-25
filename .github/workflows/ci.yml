@@ -18,11 +18,16 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # The pipx tools' virtualenvs point at uv's Python, so it has to be cached with them.
+      UV_PYTHON_INSTALL_DIR: /home/runner/.local/share/mise/uv-python
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache_key_prefix: mise-v2 # v1 caches lack uv's Python
       - name: Test
         run: mise run test
 
