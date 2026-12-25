@@ -59,6 +59,7 @@ nav = [
   ] },
   { "Reference" = [
     "reference/keybindings-and-aliases.md",
+    "reference/tool-choices.md",
     "reference/neovim.md",
     "reference/cli-tools.md",
     "reference/repository-layout.md",

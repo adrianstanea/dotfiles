@@ -62,6 +62,7 @@ Short recipes for when you already know what you want.
 Exact facts, organized like the repository.
 
 - [Keybindings and aliases cheat sheet](reference/keybindings-and-aliases.md)
+- [Tool choices](reference/tool-choices.md): what I use, what I am trying and what I like best
 - [Neovim cheat sheet and language support](reference/neovim.md)
 - [CLI tools](reference/cli-tools.md): every installed tool, its config file and where to learn more
 - [Repository layout](reference/repository-layout.md): source files and the target files they produce
