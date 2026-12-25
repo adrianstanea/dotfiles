@@ -11,7 +11,11 @@ isWsl = false
 isContainer = false
 
 [data.features]
+devTools = true
+rustTools = true
+cmakeTools = true
 cfs = true
 claudeResearch = true
 texlive = true
 ghostty = true
+dnsTools = true

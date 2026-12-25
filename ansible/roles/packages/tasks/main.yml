@@ -16,11 +16,24 @@
     quiet: true
   when: features.ghostty
 
+# dig, host and nslookup ship in the bind package on Arch.
+- name: Check that the DNS tools package is available on this distribution
+  ansible.builtin.assert:
+    that: ansible_facts['os_family'] == 'Archlinux'
+    fail_msg: >-
+      features.dnsTools installs the Arch package; install the DNS tools yourself on
+      {{ ansible_facts['distribution'] }}, or turn the feature off in chezmoi.toml.
+    quiet: true
+  when: features.dnsTools
+
 - name: Install base packages
   ansible.builtin.package:
     name: >-
       {{ packages_base
          + (['stow'] if features.aiTooling else [])
-         + (['ghostty'] if features.ghostty else []) }}
+         + (['ghostty'] if features.ghostty else [])
+         + (['bind'] if features.dnsTools else [])
+         + (packages_dev[ansible_facts['os_family']] if features.devTools else [])
+         + (packages_rust[ansible_facts['os_family']] if features.rustTools else []) }}
     state: present
   become: true

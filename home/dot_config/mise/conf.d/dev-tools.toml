@@ -1,0 +1,29 @@
+# Language servers, formatters, linters and debug adapters for Neovim
+# (features.devTools; the npm tools need Node from cliTools). Rust and CMake
+# tools are in rust.toml and cmake.toml. clangd, clang-format and lldb are system
+# packages (Ansible).
+
+[tools]
+# Python
+"pipx:basedpyright" = "latest"
+ruff = "latest"
+"pipx:debugpy" = "latest"
+
+# YAML, JSON, HTML, CSS, Markdown
+"npm:yaml-language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:prettier" = "latest"
+marksman = "latest"
+tombi = "latest"
+
+# Docker
+"github:docker/docker-language-server" = "latest"
+hadolint = "latest"
+
+# Shell
+"npm:bash-language-server" = "latest"
+shfmt = "latest"
+
+# Lua (the Neovim config itself)
+lua-language-server = "latest"
+stylua = "latest"

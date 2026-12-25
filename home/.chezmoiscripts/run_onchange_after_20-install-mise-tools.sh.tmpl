@@ -3,7 +3,7 @@
 # Install the tools in ~/.config/mise/config.toml and the enabled conf.d files.
 # Re-runs whenever one of them changes:
 #   config.toml {{ include "dot_config/mise/config.toml" | sha256sum }}
-{{- range $name, $flag := dict "cli-tools" "cliTools" "copilot" "copilotCli" "fastfetch" "fastfetch" }}
+{{- range $name, $flag := dict "cli-tools" "cliTools" "copilot" "copilotCli" "fastfetch" "fastfetch" "dev-tools" "devTools" "rust" "rustTools" "cmake" "cmakeTools" }}
 {{- if index $f $flag }}
 #   conf.d/{{ $name }}.toml {{ include (printf "dot_config/mise/conf.d/%s.toml" $name) | sha256sum }}
 {{- end }}

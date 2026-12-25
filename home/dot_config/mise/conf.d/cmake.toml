@@ -1,0 +1,8 @@
+# CMake, Ninja, the language server and the formatter (features.cmakeTools),
+# installed by mise so they are current on every distribution.
+
+[tools]
+cmake = "latest"
+ninja = "latest"
+"github:neocmakelsp/neocmakelsp" = "latest"
+"pipx:gersemi" = "latest"

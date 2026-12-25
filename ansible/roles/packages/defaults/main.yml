@@ -1,3 +1,11 @@
 ---
 # Installed everywhere: zsh for the managed shell config, unzip for tool archives.
 packages_base: [zsh, unzip]
+# features.devTools: compilers, clangd, clang-format and lldb-dap, by os_family.
+packages_dev:
+  Archlinux: [gcc, make, clang, lldb]
+  Debian: [gcc, g++, make, clang, clangd, clang-format, clang-tidy, lldb]
+# features.rustTools: rustc links with the system C compiler.
+packages_rust:
+  Archlinux: [gcc]
+  Debian: [gcc]

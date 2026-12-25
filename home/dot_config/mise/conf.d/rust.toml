@@ -1,0 +1,4 @@
+# Rust toolchain (features.rustTools), installed by mise.
+
+[tools]
+rust = { version = "latest", components = "rust-analyzer,clippy,rustfmt,rust-src" }

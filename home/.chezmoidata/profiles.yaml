@@ -30,6 +30,10 @@ featureDefaults:
     minimal: false
     workstation: false
     container: false
+  dnsTools: # dig, host and nslookup (Arch package bind)
+    minimal: false
+    workstation: false
+    container: false
   copilotCli: # GitHub Copilot CLI
     minimal: false
     workstation: true
@@ -42,6 +46,18 @@ featureDefaults:
     minimal: false
     workstation: true
     container: true
+  devTools: # Neovim language servers, formatters and debuggers, C/C++ packages (needs cliTools)
+    minimal: false
+    workstation: true
+    container: false
+  rustTools: # Rust toolchain with rust-analyzer and clippy (mise), gcc for linking
+    minimal: false
+    workstation: false
+    container: false
+  cmakeTools: # CMake, Ninja, neocmakelsp and gersemi (mise)
+    minimal: false
+    workstation: false
+    container: false
   rmGuard: # ~/.local/bin/rm guard against deleting protected paths and unsaved work
     minimal: true
     workstation: true

@@ -30,6 +30,15 @@
 {{- if not ($f.cliTools) }}
 .config/mise/conf.d/cli-tools.toml
 {{- end }}
+{{- if not ($f.devTools) }}
+.config/mise/conf.d/dev-tools.toml
+{{- end }}
+{{- if not ($f.rustTools) }}
+.config/mise/conf.d/rust.toml
+{{- end }}
+{{- if not ($f.cmakeTools) }}
+.config/mise/conf.d/cmake.toml
+{{- end }}
 {{- if not ($f.copilotCli) }}
 .config/mise/conf.d/copilot.toml
 {{- end }}
