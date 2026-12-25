@@ -93,6 +93,18 @@ Installed by mise on every machine from `~/.config/mise/config.toml`, or from a 
 | [Git](https://git-scm.com) (from source) | `git` | `git_source` Ansible role (`gitSource`) | `/usr/local` | bump `gitSource.version` and `sha256` |
 | [ripgrep](https://github.com/BurntSushi/ripgrep), [tmux](https://github.com/tmux/tmux), [docker](https://docs.docker.com) | `rg`, `tmux`, `docker` | not managed: distro packages / Docker Desktop | system | package manager |
 
+## Desktop apps
+
+Installed as system packages by the `packages` Ansible role on Arch Linux when `desktopApps` is on ([features](configuration.md)). Upgrade with the package manager. None of their settings are tracked.
+
+| Tool | Command | What for | Config | Learn |
+| --- | --- | --- | --- | --- |
+| [Okular](https://okular.kde.org/) | `okular` | PDF and document viewer, default for PDFs; [VimTeX](neovim.md) uses it | in-app settings | [handbook](https://docs.kde.org/stable_kf6/en/okular/okular/) |
+| [mpv](https://mpv.io) | `mpv` | Video and audio player, default for videos | `~/.config/mpv/` | [manual](https://mpv.io/manual/stable/) |
+| [Gwenview](https://apps.kde.org/gwenview/) | `gwenview` | Image viewer, default for images | in-app settings | [handbook](https://docs.kde.org/stable_kf6/en/gwenview/gwenview/) |
+| [Obsidian](https://obsidian.md) | `obsidian` | Markdown notes in local vaults | `.obsidian/` in each vault | [help](https://obsidian.md/help/) |
+| [cmus](https://cmus.github.io/) | `cmus` | Terminal music player | `~/.config/cmus/` | [manual](https://github.com/cmus/cmus/blob/master/Doc/cmus.txt) |
+
 ## Zsh plugins
 
 | Plugin | What it does |

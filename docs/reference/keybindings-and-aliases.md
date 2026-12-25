@@ -101,4 +101,10 @@ Oh My Zsh's [git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/
 
 **mpv**: Space pause, arrows seek, `9` / `0` volume, `f` fullscreen, `q` quit.
 
+**Okular**: Space or PgDn forward, Ctrl-G go to page, Ctrl-Home / Ctrl-End start / end, Alt-Shift-Left / Right back / forward, Ctrl-F find (F3 / Shift-F3 next / previous), Ctrl-+ / Ctrl-- zoom, F6 annotations, Ctrl-Shift-P presentation (Esc leaves). With LaTeX, Shift-click in the Browse tool (Ctrl-1) jumps to the source once an editor is set under Settings → Configure Okular → Editor.
+
+**Gwenview**: Space / Backspace next / previous image, `F` toggle zoom to fit, Ctrl-Shift-F full screen, Esc back to Browse mode, Ctrl-R / Ctrl-Shift-R rotate right / left, Shift-C crop, Shift-R resize, Ctrl-S save, Del trash, F2 rename, F4 sidebar.
+
+**Obsidian**: Ctrl-P command palette (lists each command's hotkey), Ctrl-O quick switcher (Shift-Enter creates the note), Ctrl-Shift-F search all notes, Ctrl-E toggle editing / reading view, `[[` link to a note. Change keys under Settings → Hotkeys.
+
 **delta** (in the pager): `n` / `N` next / previous file, `/` search, `q` quit.
