@@ -1,6 +1,6 @@
 # Add, upgrade or remove a CLI tool
 
-The CLI toolset is declared in `home/dot_config/mise/conf.d/cli-tools.toml` and installed by mise. Core tools that every machine gets (uv, bun, Pixi, fzf, Neovim, cim) are in `home/dot_config/mise/config.toml`. See [Why mise manages the CLI tools](../explanation/tool-management.md) for the background.
+The CLI toolset is declared in `home/dot_config/mise/conf.d/cli-tools.toml` and installed by mise. Core tools that every machine gets (uv, bun, Pixi, fzf, Neovim, tree-sitter, cim) are in `home/dot_config/mise/config.toml`. Editor language tools are in `conf.d/dev-tools.toml` (`devTools`); the Rust and CMake toolchains are opt-in, in `conf.d/rust.toml` (`rustTools`) and `conf.d/cmake.toml` (`cmakeTools`). See [Why mise manages the CLI tools](../explanation/tool-management.md) for the background.
 
 ## Add a tool
 

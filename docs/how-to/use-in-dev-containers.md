@@ -37,4 +37,4 @@ DOTFILES_NO_ZSH_EXEC=1 bash
 
 ## Speed up container builds
 
-Disable what you don't need in the container before the first apply, for example with `features.gitSource = false` (building Git from source is slow). See [Turn features on or off](toggle-features.md).
+Disable what you don't need in the container before the first apply, for example with `features.gitSource = false` (building Git from source is slow). See [Choose a profile and compose features](toggle-features.md).

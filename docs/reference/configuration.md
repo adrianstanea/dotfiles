@@ -2,7 +2,7 @@
 
 ## Profiles
 
-`chezmoi init` asks for a **profile** once and stores it as `profile` under `[data]` in `~/.config/chezmoi/chezmoi.toml`. The profile picks the default of every feature flag; `install` uses `container` inside a container and `workstation` elsewhere.
+`chezmoi init` asks for a **profile** once and stores it as `profile` under `[data]` in `~/.config/chezmoi/chezmoi.toml`. The profile picks the default of every feature flag (see [Choose a profile and compose features](../how-to/toggle-features.md) for recipes); `install` uses `container` inside a container and `workstation` elsewhere.
 
 | Profile | For |
 | --- | --- |
@@ -12,12 +12,15 @@
 
 ## Feature flags
 
-The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefaults`). An entry under `[data.features]` in `chezmoi.toml` overrides the profile; delete it to go back to the default. `chezmoi init` asks only about the heavy opt-in flags (`cfs`, `claudeResearch`, `texlive`, `ghostty`) and keeps every override already in the config. Templates read the merged flags through the `features` template (`home/.chezmoitemplates/features`), so a misspelled flag fails the render instead of silently reading as false. See [Turn features on or off](../how-to/toggle-features.md).
+The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefaults`). An entry under `[data.features]` in `chezmoi.toml` overrides the profile; delete it to go back to the default. `chezmoi init` asks only about the heavy opt-in flags (`cfs`, `claudeResearch`, `texlive`, `ghostty`) and keeps every override already in the config. Templates read the merged flags through the `features` template (`home/.chezmoitemplates/features`), so a misspelled flag fails the render instead of silently reading as false. See [Choose a profile and compose features](../how-to/toggle-features.md).
 
 | Flag | workstation | container | minimal | Effect | Platforms |
 | --- | --- | --- | --- | --- | --- |
 | `gitSource` | on | off | off | Build the Git release pinned in `gitSource` into `/usr/local` (Ansible `git_source` role) | Linux (apt, dnf, pacman, zypper) |
 | `cliTools` | on | on | off | The CLI toolset in `~/.config/mise/conf.d/cli-tools.toml`, from Node (replaces nvm) to the security scanners. mise and the core tools are always installed | Linux x86_64 / arm64 |
+| `devTools` | on | off | off | [Neovim language tools](neovim.md#language-support) with mise (`conf.d/dev-tools.toml`), C/C++ packages with Ansible. Needs `cliTools` for Node | Linux x86_64 / arm64 |
+| `rustTools` | off | off | off | Rust with rust-analyzer, clippy and rustfmt via mise (`conf.d/rust.toml`); gcc with Ansible | Linux x86_64 / arm64 |
+| `cmakeTools` | off | off | off | Latest CMake, Ninja, neocmakelsp and gersemi with mise (`conf.d/cmake.toml`) | Linux x86_64 / arm64 |
 | `fastfetch` | on | off | off | Install fastfetch with mise; the greeting shows when it's installed | Linux x86_64 / arm64 |
 | `rmGuard` | on | on | on | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
 | `commitPolicy` | on | on | on | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
@@ -26,7 +29,8 @@ The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefa
 | `copilotCli` | on | on | off | Install the standalone GitHub Copilot CLI with mise | Linux x86_64 / arm64 |
 | `cfs` | asked | asked | asked | Download (checksum verified) and silent install of CodeFusion Studio, its VS Code extension, the `cfs-debug` MCP server for Claude Code, a udev rule for the debug probes and `adi-usb-attach` ([how-to](../how-to/debug-adi-boards-from-wsl.md)) | Linux, WSL2 |
 | `claudeResearch` | asked | asked | asked | At user scope in Claude Code: the pinned `arxiv` MCP server, the `adi-codefusion-studio` marketplace with `cfs-skills`, and `huggingface-skills` ([how-to](../how-to/set-up-claude-research-tools.md)) | Claude Code and uv installed |
-| `texlive` | asked | asked | asked | TeX Live via the network installer (several GB) | Linux |
+| `texlive` | asked | asked | asked | TeX Live in `~/.local/texlive/<year>` via the network installer (several GB, no sudo) | Linux x86_64 |
+| `dnsTools` | off | off | off | `pacman -S bind` for `dig`, `host` and `nslookup` | Arch Linux |
 | `ghostty` | asked | asked | asked | `pacman -S ghostty`, and enable Ghostty's user unit for `graphical-session.target` (not in containers) | Arch Linux with systemd |
 
 Asked flags default to off. The old `zsh`, `unzip` and `ghosttyService` flags are gone: zsh is always installed, unzip is a base package on Arch, and `ghostty` covers the service. A re-run of `chezmoi init` turns an old `ghosttyService = true` into `ghostty = true`.

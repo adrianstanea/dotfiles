@@ -31,8 +31,7 @@ Measured on the reference WSL2 machine with `hyperfine -N 'zsh -i -c exit'`, the
 
 | Stage | Approx. |
 | --- | --- |
-| Oh My Zsh and its plugins (`20`) | 480 ms |
-| `compinit` and uv completions (`30`) | 300 ms |
+| Oh My Zsh, its plugins, `compinit` and uv completions (`20`, `30`) | up to 780 ms |
 | All CLI tool hooks (`45`) | 70 ms (mise 33, atuin 17, starship 10, others < 5) |
 | fastfetch (only in real terminals) | 15 ms |
 

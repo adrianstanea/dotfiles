@@ -13,7 +13,7 @@ Versions and the plugin list are under `claudeResearch` in `home/.chezmoidata/to
 ## Enable it
 
 1. Make sure `claude` and `uv` are installed.
-2. Set the flag (see [Turn features on or off](toggle-features.md)):
+2. Set the flag (see [Choose a profile and compose features](toggle-features.md)):
 
    ```toml
    [data.features]

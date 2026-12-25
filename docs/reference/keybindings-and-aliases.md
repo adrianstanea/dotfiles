@@ -1,5 +1,7 @@
 # Keybindings and aliases cheat sheet
 
+Editor keys are in the [Neovim cheat sheet](neovim.md#cheat-sheet).
+
 ## Shell keys
 
 | Key | Action | From |
@@ -10,6 +12,9 @@
 | Alt-C | `cd` into a directory picked with fzf | fzf + fd |
 | Tab | Completion menu in fzf | fzf-tab |
 | → or End | Accept the grey autosuggestion | zsh-autosuggestions |
+| Esc Esc | Add or remove `sudo` on the current or previous command | OMZ `sudo` |
+| Ctrl-Z | On an empty prompt, resume the suspended job (for example nvim) | OMZ `fancy-ctrl-z` |
+| Space then Tab after `z foo` | Pick among zoxide's matches | zoxide |
 | Ctrl-W / Alt-B / Alt-F | Delete word back / word back / word forward | zsh (emacs mode) |
 
 ## Aliases and functions
@@ -31,6 +36,45 @@
 | `sec-scan [--quick] [dir]` | Run every security scanner over a project | `~/.local/bin` |
 | `wsl-cleanup` | Reclaim disk space (dry run by default) | `~/.local/bin` |
 | `adi-usb-attach` | Attach the ADI debug probes (`cfs.debugProbes`) to WSL with usbipd (`features.cfs`) | `~/.local/bin` |
+
+## zoxide
+
+zoxide ranks the directories you have visited; it only jumps to ones already in its database.
+
+| Command | Does |
+| --- | --- |
+| `z foo` | Jump to the best match for `foo` |
+| `z foo bar` | Match both words, in order; the last one must be in the final path component |
+| `z foo /` | Jump into a subdirectory whose name starts with `foo` |
+| `z ..`, `z path/`, `z -` | Behaves like `cd` |
+| `zi foo` | Pick a match with fzf |
+| `zoxide query -ls` | List the database with scores |
+| `zoxide add <dir>` / `zoxide remove <dir>` | Add or forget a directory |
+| `zoxide import atuin --merge` | Seed the database from atuin history |
+
+See [configuring zoxide](cli-tools.md#configuring-zoxide) for the options.
+
+## forgit
+
+fzf pickers over Git. Run them as `git forgit <command>`; the short forgit aliases are off, so `ga`, `gd` and `gco` are the plain Git aliases.
+
+| Command | Picks |
+| --- | --- |
+| `git forgit add` | Files to stage |
+| `git forgit diff` | Changed files to view |
+| `git forgit log` | Commits to browse |
+| `git forgit reset_head` | Files to unstage |
+| `git forgit checkout_file` | Files whose changes to **discard** |
+| `git forgit switch_branch` | A branch to switch to |
+| `git forgit stash_show` / `stash_push` | A stash to view / files to stash |
+| `git forgit rebase` / `fixup` | A commit to rebase from / to fix up |
+| `git forgit clean` | Untracked files to **delete** |
+
+In the picker: Tab selects, `?` toggles the preview, Enter confirms, Esc cancels. The [forgit README](https://github.com/wfxr/forgit#-features) lists every command.
+
+## Other shell helpers
+
+- **you-should-use** prints a reminder when an alias exists for the command you typed. `export YSU_MODE=ALL` shows every match; `export YSU_MESSAGE_POSITION=after` moves the reminder below the output.
 
 Oh My Zsh's [git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git) adds about 150 aliases. The most useful are `gst` (status), `gco` (checkout), `gcb` (checkout -b), `ga`/`gaa` (add), `gcmsg` (commit -m), `gp`/`gl` (push/pull), `glog` and `grbi` (rebase -i). Run `alias | grep git` for all of them.
 

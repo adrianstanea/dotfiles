@@ -33,7 +33,7 @@ Measure first:
 hyperfine -N --warmup 3 'zsh -i -c exit'
 ```
 
-On the reference WSL2 machine a shell takes about 1.1 s. Oh My Zsh with its plugins accounts for about 480 ms, `compinit` and the uv completions for about 300 ms, and all CLI tool hooks together for about 70 ms. To find your own hot spot, add `zmodload zsh/zprof` at the top of `~/.zshrc` and `zprof` at the bottom, then open a shell.
+On the reference WSL2 machine a shell takes about 1.1 s. Oh My Zsh with its plugins, `compinit` and the uv completions account for most of it, and all CLI tool hooks together for about 70 ms. To find your own hot spot, add `zmodload zsh/zprof` at the top of `~/.zshrc` and `zprof` at the bottom, then open a shell.
 
 ## `can't change option: zle` messages
 

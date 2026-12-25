@@ -72,7 +72,7 @@ Aliases are listed in the [cheat sheet](../reference/keybindings-and-aliases.md)
 | --- | --- |
 | A tool or package list | Edit `home/.chezmoidata/*.yaml` or a mise config in `home/dot_config/mise/`; `chezmoi apply` re-runs the matching installer |
 | A templated file (`*.tmpl`) | Preview the rendered output with `chezmoi cat ~/target`, then diff and apply |
-| A feature on or off | `chezmoi edit-config`, then apply. See [Turn features on or off](../how-to/toggle-features.md) |
+| A feature on or off | `chezmoi edit-config`, then apply. See [Choose a profile and compose features](../how-to/toggle-features.md) |
 | Something only for this machine | Use the untracked local files instead. See [machine-local settings](../how-to/machine-local-settings.md) |
 
 You now know the whole workflow. The [how-to guides](../README.md#how-to-guides) build on it.

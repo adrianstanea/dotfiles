@@ -19,4 +19,4 @@ The role runs as part of the system provisioning ([chezmoi scripts](../reference
 
 ## Turn it off
 
-Set `features.gitSource = false` (see [Turn features on or off](toggle-features.md)). The installed Git stays in place.
+Set `features.gitSource = false` (see [Choose a profile and compose features](toggle-features.md)). The installed Git stays in place.

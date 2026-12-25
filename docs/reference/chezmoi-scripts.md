@@ -14,7 +14,7 @@ Every script in `home/.chezmoiscripts/`, in the order chezmoi runs them: `before
 | `run_onchange_after_40-configure-ai-approval-policy.sh.tmpl` | on change of the embedded Python helper | none | Merges the [pull request approval policy](../explanation/security-model.md#github-publication-requires-approval) into each VS Code settings file it finds (Machine and User) | no |
 | `run_onchange_after_32-install-claude-research.sh.tmpl` | on change of `claudeResearch` | `claudeResearch` | `arxiv` MCP server, ADI CodeFusion Studio marketplace and the `cfs-skills` and `huggingface-skills` plugins in Claude Code (user scope) | no |
 | `run_onchange_after_31-install-external-skills.sh.tmpl` | on change of `externalSkills` | `aiTooling` | `gh skill install … --scope user` for each entry (gh 2.90+) | no |
-| `run_onchange_after_20-install-mise-tools.sh.tmpl` | on change of `mise/config.toml` or an enabled `conf.d` file | none | `mise install --yes` with your gh token (uv, bun, pixi, fzf, Neovim, cim, plus the enabled sets), then `tldr --update`; fails the apply if the install fails | no |
+| `run_onchange_after_20-install-mise-tools.sh.tmpl` | on change of `mise/config.toml` or an enabled `conf.d` file | none | `mise install --yes` with your gh token (uv, bun, pixi, fzf, Neovim, tree-sitter, cim, plus the enabled sets), then `tldr --update`; fails the apply if the install fails | no |
 | `run_once_after_21-migrate-standalone-installs.sh.tmpl` | once | none | Removes the pre-mise copies of uv, bun, pixi, fzf (`~/.fzf`), Neovim (`/opt/nvim-linux-*`), cim, fastfetch and the Copilot CLI, each only once mise provides it | for `/opt` |
 | `run_onchange_after_30-install-uv-tools.sh.tmpl` | on change of `uvTools` | none | `uv tool install` / `upgrade` for each entry | no |
 | `run_once_after_91-install-repo-hooks.sh.tmpl` | once | none | `prek install --prepare-hooks` in this checkout | no |
@@ -26,13 +26,13 @@ Everything that needs root runs as one Ansible playbook, `ansible/site.yml`, sta
 
 | Role | Gate | Does | Runs as |
 | --- | --- | --- | --- |
-| `packages` | none | zsh and unzip; stow (`aiTooling`); ghostty on Arch (`ghostty`, fails elsewhere) | root |
+| `packages` | none | zsh and unzip; compilers, clangd, clang-format and lldb (`devTools`); gcc (`rustTools`); stow (`aiTooling`); ghostty (`ghostty`) and bind (`dnsTools`) on Arch, failing elsewhere | root |
 | `shell` | none | Adds zsh to `/etc/shells` and makes it the login shell | root |
 | `gh` | none | gh from GitHub's apt repository (key pinned by sha256) or the distribution; upgraded below `gh.minVersion`; installs `gh.extensions` once `gh auth login` is done | root, extensions as you |
 | `git_source` | `gitSource` | Builds Git `gitSource.version` (sha256-checked tarball) into `gitSource.prefix`; installs Rust with the pinned rustup-init into `~/.cargo` when cargo is missing | build as you, `make install` as root |
 | `udev` | `cfs`, not in a container | Debug-probe rule `/etc/udev/rules.d/60-adi-debug-probes.rules` from `cfs.debugProbes`; adds you to `plugdev` and `dialout` | root |
 | `cfs` | `cfs` | Downloads CodeFusion Studio (checked against `cfs.sha256`) and installs it silently into `~/analog/cfs/<version>` | you; apt prerequisites as root |
-| `texlive` | `texlive` | TeX Live `texlive.year` / `texlive.scheme` (installer checked against the mirror's sha512) | root |
+| `texlive` | `texlive` | TeX Live `texlive.year` / `texlive.scheme` into `~/.local/texlive/<year>` (installer signature and sha512 checked) | you |
 | `services` | `ghostty`, not in a container | Enables Ghostty's systemd user unit | you |
 
 Each role checks the current state first, so a second run reports `changed=0`. Run it by hand with `mise run provision`; extra arguments go to `ansible-playbook`:

@@ -7,7 +7,7 @@
 | `00-options.zsh` | yes | Helpers and options |
 | `10-paths.zsh` | yes | `PATH`, `MANPATH`, `INFOPATH` |
 | `20-oh-my-zsh.zsh` | yes | Theme and plugins, then Oh My Zsh |
-| `30-completion.zsh` | yes | `compinit`, bun and uv completions |
+| `30-completion.zsh` | yes | uv completions |
 | `40-tools.zsh` | yes | Neovim, bun, corporate CA bundle, `git-clone-sub` |
 | `45-cli-tools.zsh` | yes | mise, direnv, zoxide, atuin, eza, bat, fd/fzf, yazi, starship |
 | `50-environments.zsh` | yes | SDK activation commands |
@@ -30,16 +30,18 @@
 
 ## `10-paths.zsh`
 
-Prepends, when they exist: `~/bin`, `~/.local/share/mise/shims`, `~/.local/bin`, `/usr/local/bin` and the TeX Live 2025 bin directory. The resulting order is TeX Live, `/usr/local/bin`, `~/.local/bin`, the mise shims, `~/bin`, then the system path. It also adds the TeX Live man and info directories.
+Prepends, when they exist: `~/bin`, `~/.local/share/mise/shims`, `~/.local/bin`, `/usr/local/bin` and the TeX Live bin directory (`~/.local/texlive/2026`, or an older system-wide 2025). The resulting order is TeX Live, `/usr/local/bin`, `~/.local/bin`, the mise shims, `~/bin`, then the system path. It also adds the TeX Live man and info directories, and exports `_ZO_EXCLUDE_DIRS` so zoxide skips `$HOME`, `/tmp` and worktrees.
 
 ## `20-oh-my-zsh.zsh`
 
 - `ZSH=~/.oh-my-zsh`, deployed by chezmoi at a pinned commit; automatic updates are off and `ZSH_CACHE_DIR` is `~/.cache/oh-my-zsh`. `ZSH_THEME` is `""` when starship is installed, otherwise `robbyrussell` (override with `ZSH_THEME`).
-- `plugins=(git zsh-syntax-highlighting zsh-autosuggestions fzf fzf-tab fzf-zsh-plugin)`.
+- `plugins=(git sudo fancy-ctrl-z fzf fzf-tab fzf-zsh-plugin forgit you-should-use zsh-autosuggestions zsh-syntax-highlighting)`. `fzf-tab` loads before the plugins that wrap widgets, and `zsh-syntax-highlighting` loads last.
+- `FORGIT_NO_ALIASES=1` leaves the short aliases to the `git` plugin; run forgit as `git forgit <command>`.
+- Adds `~/.zfunc` to `fpath` (put custom `_command` files there) before Oh My Zsh runs `compinit`.
 
 ## `30-completion.zsh`
 
-Adds `~/.zfunc` to `fpath` (put custom `_command` files there), runs `compinit`, and loads the `uv` and `uvx` completions.
+Loads the `uv` and `uvx` completions. Runs `compinit` only when Oh My Zsh did not.
 
 ## `40-tools.zsh`
 

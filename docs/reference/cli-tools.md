@@ -44,6 +44,27 @@ Declared in `home/dot_config/mise/conf.d/cli-tools.toml` (`cliTools`) and instal
 
 > Use `ast-grep`, not `sg`: `/usr/bin/sg` is shadow-utils' "switch group" command.
 
+### Configuring zoxide
+
+`45-cli-tools.zsh` runs `eval "$(zoxide init zsh)"` after `compinit`, which completions require. No options are passed. `10-paths.zsh` sets `_ZO_EXCLUDE_DIRS` to `$HOME`, `/tmp/*` and `*/.worktrees/*`.
+
+| `zoxide init` flag | Effect |
+| --- | --- |
+| `--cmd <name>` | Rename `z` and `zi`; `--cmd cd` replaces `cd` |
+| `--hook <none\|prompt\|pwd>` | When a directory's score increases (default `pwd`: on every directory change) |
+| `--no-cmd` | Define neither `z` nor `zi` |
+
+Export variables before the `init` line, for example in `~/.config/zsh/10-paths.zsh`.
+
+| Variable | Effect |
+| --- | --- |
+| `_ZO_EXCLUDE_DIRS` | Colon-separated globs never recorded. Defaults to `$HOME`; keep it in the list when overriding |
+| `_ZO_ECHO=1` | Print the matched directory before jumping |
+| `_ZO_FZF_OPTS` | fzf options for `zi` |
+| `_ZO_MAXAGE` | Total score at which old entries are aged out (default `10000`) |
+| `_ZO_RESOLVE_SYMLINKS=1` | Record the resolved path of a symlinked directory |
+| `_ZO_DATA_DIR` | Database location (default `~/.local/share/zoxide`) |
+
 ## Core tools (mise)
 
 Installed by mise on every machine from `~/.config/mise/config.toml`, or from a `conf.d` file when its flag is on. Upgrade with `mise upgrade`.
@@ -54,7 +75,7 @@ Installed by mise on every machine from `~/.config/mise/config.toml`, or from a 
 | [bun](https://bun.sh) | `bun` | `config.toml` | `bun add -g` installs into `~/.bun/bin` |
 | [Pixi](https://pixi.prefix.dev/) | `pixi` | `config.toml` | `pixi global` installs into `~/.pixi/bin` |
 | [fzf](https://github.com/junegunn/fzf) | `fzf`, Ctrl-T, Alt-C | `config.toml` | Shell integration from the Oh My Zsh fzf plugin |
-| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `config.toml` | Config in `~/.config/nvim` from `.chezmoiexternal.toml.tmpl`; `chezmoi apply -R always` refreshes NvChad |
+| [Neovim](https://neovim.io) + [NvChad](https://nvchad.com) | `nvim`, `vim`, `vi` | `config.toml` | Config in `~/.config/nvim` from `dot_config/nvim/`; [cheat sheet and language support](neovim.md) |
 | [cim](https://github.com/analogdevicesinc/cim) | `cim` | `config.toml` | `github:analogdevicesinc/cim` backend |
 | [Copilot CLI](https://github.com/github/copilot-cli) | `copilot` | `conf.d/copilot.toml` | `copilotCli` |
 | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | `fastfetch` | `conf.d/fastfetch.toml` | `fastfetch`; drives the greeting |
@@ -77,8 +98,12 @@ Installed by mise on every machine from `~/.config/mise/config.toml`, or from a 
 | Plugin | What it does |
 | --- | --- |
 | [git](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git) | Git aliases (`gst`, `gco`, …) |
+| [sudo](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/sudo) | Esc Esc prefixes `sudo` |
+| [fancy-ctrl-z](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/fancy-ctrl-z) | Ctrl-Z resumes the suspended job |
 | [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) | Colours commands as you type (red means not found) |
 | [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | Grey suggestions from history |
 | [fzf](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/fzf) | fzf key bindings and completion |
 | [fzf-tab](https://github.com/Aloxaf/fzf-tab) | Tab completion through fzf |
 | [fzf-zsh-plugin](https://github.com/unixorn/fzf-zsh-plugin) | Extra fzf helper scripts on `PATH` |
+| [forgit](https://github.com/wfxr/forgit) | `git forgit <command>`: fzf pickers for add, log, diff, checkout, stash |
+| [zsh-you-should-use](https://github.com/MichaelAquilina/zsh-you-should-use) | Reminds you of an existing alias |

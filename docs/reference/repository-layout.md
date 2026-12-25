@@ -41,10 +41,11 @@
 | `dot_claude/rules/github-publication-safety.md` | `~/.claude/rules/github-publication-safety.md` | [Pull requests need approval](../explanation/security-model.md#github-publication-requires-approval) (Claude Code) |
 | `dot_codex/AGENTS.md` | `~/.codex/AGENTS.md` | The same rule for Codex |
 | `dot_copilot/copilot-instructions.md` | `~/.copilot/copilot-instructions.md` | The same rule for the Copilot CLI |
-| `.chezmoiexternal.toml.tmpl` | `~/.oh-my-zsh` and its custom plugins, `~/.config/nvim`, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check` | Oh My Zsh at the commits pinned in `ohMyZsh`, the NvChad starter configuration, and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`) |
+| `.chezmoiexternal.toml.tmpl` | `~/.oh-my-zsh` and its custom plugins, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check` | Oh My Zsh at the commits pinned in `ohMyZsh`, and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`) |
 | `dot_local/bin/executable_wsl-cleanup` | `~/.local/bin/wsl-cleanup` | [Disk cleanup](wsl-cleanup.md) |
-| `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | Core tools from mise (uv, bun, Pixi, fzf, Neovim, cim) |
-| `dot_config/mise/conf.d/*.toml` | `~/.config/mise/conf.d/` | Optional tool sets: `cli-tools` (`cliTools`), `copilot` (`copilotCli`), `fastfetch` (`fastfetch`) |
+| `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | Core tools from mise (uv, bun, Pixi, fzf, Neovim, tree-sitter, cim) |
+| `dot_config/mise/conf.d/*.toml` | `~/.config/mise/conf.d/` | Optional tool sets: `cli-tools` (`cliTools`), `copilot` (`copilotCli`), `fastfetch` (`fastfetch`), `dev-tools` (`devTools`), `rust` (`rustTools`), `cmake` (`cmakeTools`) |
+| `dot_config/nvim/` | `~/.config/nvim/` | [Neovim](neovim.md) |
 | `dot_config/starship.toml` | `~/.config/starship.toml` | Prompt |
 | `dot_config/atuin/config.toml` | `~/.config/atuin/config.toml` | History search |
 | `dot_config/jj/config.toml.tmpl` | `~/.config/jj/config.toml` | jj identity per directory |

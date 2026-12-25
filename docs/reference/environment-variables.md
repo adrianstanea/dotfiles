@@ -38,6 +38,8 @@ All installers default to `~/.local`, with binaries in `~/.local/bin`.
 | `ZSH_CACHE_DIR` | `~/.cache/oh-my-zsh` | Oh My Zsh cache, outside the managed `$ZSH` |
 | `ZSH_THEME` | `""` with starship, otherwise `robbyrussell` | Oh My Zsh theme |
 | `ZSH_CONFIG_DIR` | `~/.config/zsh` | Module directory |
+| `_ZO_EXCLUDE_DIRS` | `$HOME:/tmp/*:*/.worktrees/*` | Directories zoxide never records |
+| `FORGIT_NO_ALIASES` | `1` | forgit defines no short aliases |
 | `EDITOR`, `VISUAL` | `nvim` | Editor for Git, jj and others |
 | `BAT_THEME` | `ansi` | bat theme (`bat --list-themes`) |
 | `MANPAGER`, `MANROFFOPT` | bat | Coloured man pages |

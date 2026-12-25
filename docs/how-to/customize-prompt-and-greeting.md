@@ -2,7 +2,27 @@
 
 ## Change the prompt (starship)
 
-Edit `home/dot_config/starship.toml`, then `chezmoi apply` and open a new terminal. The current config shows the directory, Git branch and status, Python and Node versions, the container name, and the duration of commands that take over 2 s. It uses plain-text symbols because no Nerd Font is assumed.
+Edit `home/dot_config/starship.toml`, then `chezmoi apply` and open a new terminal. The current config uses plain-text symbols because no Nerd Font is assumed. Its `format` line lists modules explicitly, so a module appears only when its `$name` is in that line.
+
+| Shows | When |
+| --- | --- |
+| User and host | SSH and similar sessions |
+| Directory, Git branch, state and status | Always / in a repository |
+| `py`, `node`, `rs`, `cmake` versions | In a project of that kind |
+| `direnv <loaded>/<allowed>` | In a directory with an `.envrc` |
+| `[name]` | In a container |
+| `took 5s` | After a command longer than 2 s |
+| `jobs 1` | A job is suspended or in the background (`fg`, or Ctrl-Z on an empty prompt) |
+| `x1` | The last command failed, with its exit code |
+
+Git status symbols: `+` staged, `!` modified, `?` untracked, `✘` deleted, `»` renamed, `=` conflicted, `$` stashed, `⇡` ahead, `⇣` behind, `⇕` diverged.
+
+`starship explain` describes the current prompt and `starship timings` shows which modules are slow. To try another style without changing the config:
+
+```bash
+starship preset pure-preset > /tmp/p.toml
+STARSHIP_CONFIG=/tmp/p.toml zsh   # exit to go back
+```
 
 Common changes:
 
@@ -45,6 +65,6 @@ Change the logo:
 | Scope | Do this |
 | --- | --- |
 | This machine | `touch ~/.hushlogin`, or `export DOTFILES_NO_GREETING=1` in `~/.config/zsh/90-local.zsh` |
-| Everywhere | `features.fastfetch = false` (see [Turn features on or off](toggle-features.md)) and delete `~/.config/mise/conf.d/fastfetch.toml` |
+| Everywhere | `features.fastfetch = false` (see [Choose a profile and compose features](toggle-features.md)) and delete `~/.config/mise/conf.d/fastfetch.toml` |
 
 The greeting only appears in top-level interactive terminals. It is already skipped in nested shells, tmux, screen, zellij, VS Code, Emacs, Claude Code and anything that is not a TTY.
