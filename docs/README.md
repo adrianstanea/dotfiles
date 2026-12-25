@@ -81,6 +81,7 @@ Background reading: the reasoning behind the design.
 - [How the dotfiles fit together](explanation/architecture.md)
 - [How the shell starts up](explanation/shell-startup.md)
 - [Why mise manages the CLI tools](explanation/tool-management.md)
+- [Why Neovim is set up this way](explanation/neovim-setup.md)
 - [GitHub accounts per directory](explanation/github-accounts.md)
 - [Security model: secrets, downloads and deletion](explanation/security-model.md)
 

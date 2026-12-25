@@ -75,6 +75,7 @@ nav = [
     "explanation/architecture.md",
     "explanation/shell-startup.md",
     "explanation/tool-management.md",
+    "explanation/neovim-setup.md",
     "explanation/github-accounts.md",
     "explanation/security-model.md",
   ] },

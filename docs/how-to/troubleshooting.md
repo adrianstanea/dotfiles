@@ -78,3 +78,22 @@ env -u GH_TOKEN -u GITHUB_TOKEN gh auth login --hostname github.com --git-protoc
 ## The login shell is still bash
 
 `chsh` takes effect at the next login. In WSL, run `wsl --shutdown` from PowerShell and reopen. In dev containers, see [Use in dev containers](use-in-dev-containers.md).
+
+## Neovim shows an error
+
+Copy the messages right after the error appears, then paste them where you need them:
+
+```vim
+:redir @+ | silent messages | redir END
+```
+
+| Symptom | Fix |
+| --- | --- |
+| No highlighting in one language | `:TSInstallAll`; needs the `tree-sitter` CLI and a C compiler |
+| No completion or diagnostics | `:checkhealth vim.lsp`; the server is enabled only if its program is on `PATH` (`devTools`, `rustTools`, `cmakeTools`) |
+| `Couldn't find Astro in workspace` | Install the project's dependencies |
+| clangd reports unknown flags or missing headers | See [Embedded C in Neovim](develop-in-neovim.md#embedded-c-zephyr-codefusion-studio-maxim-sdk) |
+| File is not formatted on save | `:ConformInfo`; C and C++ need a `.clang-format` |
+| A plugin broke after an update | `git checkout` the previous `lazy-lock.json` in the dotfiles, `chezmoi apply`, `:Lazy restore` |
+
+Logs are in `~/.local/state/nvim/` (`lsp.log`, `nvim.log`).

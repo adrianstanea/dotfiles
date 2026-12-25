@@ -113,6 +113,13 @@ These are worth adopting when a need appears:
 | SSH commit signing (`gpg.format = ssh`) | Verified commits on GitHub; needs a signing key per machine |
 | [cosign](https://github.com/sigstore/cosign) | Verify signed container images and release artifacts |
 
+## What the editor runs and shares
+
+- **clangd runs cross-compilers** to learn their system headers. The allow-list in `lua/configs/lspconfig.lua` covers only vendor SDK and system toolchain directories. Never add a project directory: a repository could then ship a "compiler" that runs when you open a file.
+- **Claude Code in Neovim** (`claudecode.nvim`) starts a server on `127.0.0.1`, protected by a token in `~/.claude/ide/`, only after you press one of its keys. Selection tracking is off. A connected Claude can still read open files and diagnostics, so do not start it where contents must not leave the machine.
+- **direnv** loads a project's `.envrc` into Neovim only after `direnv allow`.
+- **Plugins are third-party code** that runs as you. `lazy-lock.json` pins them; review an update before recording it.
+
 ## Further reading
 
 - [gitleaks](https://github.com/gitleaks/gitleaks) · [TruffleHog](https://github.com/trufflesecurity/trufflehog) · [GitHub push protection](https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations)
