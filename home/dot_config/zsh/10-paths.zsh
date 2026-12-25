@@ -17,3 +17,6 @@ for texlive_dir in /usr/local/texlive/2025 "$HOME/.local/texlive/2026"; do
   fi
 done
 unset texlive_dir
+
+# Throwaway directories stay out of zoxide. Setting this replaces the default, so keep $HOME.
+export _ZO_EXCLUDE_DIRS="$HOME:/tmp/*:*/.worktrees/*"
