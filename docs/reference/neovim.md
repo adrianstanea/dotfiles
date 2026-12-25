@@ -76,6 +76,30 @@ The leader key is **Space**. Press it and wait: which-key lists what can follow.
 | `<leader>gt` / `<leader>cm` | Changed files / commit history |
 | `<leader>gg` | lazygit in a floating terminal (when installed) |
 
+### Files (yazi)
+
+| Keys | Action |
+| --- | --- |
+| `<leader>-` | yazi at the current file |
+| `<leader>cw` | yazi in Neovim's working directory |
+| `Ctrl-Up` | Resume the last yazi session |
+| `:GrugFar` | Search and replace across files |
+
+Inside the yazi window:
+
+| Keys | Action |
+| --- | --- |
+| `Enter` | Open the file |
+| `Ctrl-v` / `Ctrl-x` / `Ctrl-t` | Open in a vertical split / horizontal split / tab |
+| `Ctrl-q` | Send the selection to the quickfix list |
+| `Ctrl-s` / `Ctrl-g` | Grep / search and replace in this directory or the selection |
+| `Ctrl-y` | Copy the relative path |
+| `Ctrl-\` | Make this Neovim's working directory |
+| `Tab` | Jump between the open buffers |
+| `F1` | Help |
+
+These keys are handled by Neovim and never reach yazi. `nvim-tree` stays the project sidebar and still opens directories.
+
 ### CMake (C, C++ and CMake files)
 
 | Keys | Action |
@@ -174,6 +198,8 @@ Highlighting only, without a language server: devicetree, Kconfig, linker script
 | rustaceanvim | Rust | [README](https://github.com/mrcjkb/rustaceanvim) |
 | cmake-tools.nvim | CMake projects | [README](https://github.com/Civitasv/cmake-tools.nvim) |
 | nvim-dap, dap-ui, dap-python | Debugging | [nvim-dap](https://github.com/mfussenegger/nvim-dap) |
+| [yazi.nvim](https://github.com/mikavilpas/yazi.nvim) | yazi in a floating window | [keymaps](https://github.com/mikavilpas/yazi.nvim#%EF%B8%8F-keybindings) |
+| grug-far.nvim | Search and replace across files | [README](https://github.com/MagicDuck/grug-far.nvim) |
 | SchemaStore.nvim | JSON and YAML schemas | [README](https://github.com/b0o/SchemaStore.nvim) |
 | VimTeX | LaTeX editing and compiling | [README](https://github.com/lervag/vimtex) |
 | harpoon (`harpoon2`) | Pinned files | [README](https://github.com/ThePrimeagen/harpoon/tree/harpoon2) |

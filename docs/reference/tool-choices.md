@@ -30,7 +30,7 @@ What I use, what I am trying, and which one I like best. Modelled on the user re
 | Category | Using | Exploring | Favourite | Notes |
 | --- | --- | --- | --- | --- |
 | Editor | Neovim, Code - OSS, Antigravity | Helix, Zed | | |
-| In-editor file manager | nvim-tree (NvChad) | yazi.nvim, oil.nvim | | |
+| In-editor file manager | nvim-tree (NvChad), yazi.nvim | oil.nvim | | |
 | Git UI | lazygit, forgit | gitui, neogit | | |
 | Diff | delta, difftastic | | | |
 | Version control | git, jj | | | |

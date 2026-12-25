@@ -91,7 +91,7 @@ Oh My Zsh's [git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/
 
 **lazygit**: Space stage, `c` commit, `P` push, `p` pull, `b` branches, `r` rebase menu on a commit, `z` undo, `?` help, `q` quit.
 
-**yazi**: `h j k l` or arrows to move, Enter to open, Space to select, `y` / `x` / `p` to yank / cut / paste, `d` trash, `a` create, `r` rename, `/` find, `z` jump with zoxide, `~` help, `q` quit.
+**yazi**: `h j k l` or arrows to move, Enter to open, Space to select, `y` / `x` / `p` to yank / cut / paste, `d` trash, `a` create, `r` rename, `/` find, `z` jump with zoxide, `~` help, `q` quit. Inside Neovim it opens with `<leader>-` ([Neovim keys](neovim.md#files-yazi)).
 
 **zellij**: Ctrl-p pane mode (`n` new, `x` close, arrows to move), Ctrl-t tab mode, Ctrl-n resize, Ctrl-s scroll/search, Ctrl-o session (`d` detach), Ctrl-q quit. The status bar always shows the current mode's keys.
 
