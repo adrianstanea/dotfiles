@@ -10,10 +10,18 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
+  # prek builtins: offline, no download. CI runs the same three (ci.yml).
+  - repo: builtin
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+        # A chezmoi template despite the extension.
+        exclude: ^home/\.chezmoitemplates/ansible-vars\.json$
   - repo: local
     hooks:
       - id: lint
-        name: render templates, shellcheck, shfmt, actionlint, ansible-lint
+        name: render templates, shellcheck, shfmt, actionlint, zizmor, ansible-lint
         entry: mise run lint
         language: system
         pass_filenames: false

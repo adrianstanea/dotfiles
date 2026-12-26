@@ -8,6 +8,7 @@ shellcheck = "0.12.0"
 shfmt = "3.15.0"
 bats = "1.14.0"
 actionlint = "1.7.12"
+zizmor = "1.33.1"
 prek = "0.6.2"
 uv = "0.14.0"
 # Lints ansible/; Python 3.13 because ansible-core 2.22 needs it.
@@ -19,7 +20,7 @@ description = "Render every template for each test profile into .cache/tests"
 run = "tests/render.py"
 
 [tasks.lint]
-description = "shellcheck (sources and rendered templates), shfmt, actionlint, ansible-lint"
+description = "shellcheck (sources and rendered templates), shfmt, actionlint, zizmor, ansible-lint"
 depends = ["render"]
 run = "tests/lint.sh"
 

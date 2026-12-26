@@ -27,7 +27,7 @@ Each file in `tests/fixtures/` is a chezmoi config whose `[data]` section stands
 
 ## Commit-time hooks
 
-prek runs gitleaks, `mise run lint`, pytest and the bats suites before each commit (`.pre-commit-config.yaml`). chezmoi installs the hooks on every machine; install them by hand with `prek install`.
+prek runs gitleaks, YAML, TOML and JSON syntax checks, `mise run lint` (which includes zizmor), pytest and the bats suites before each commit (`.pre-commit-config.yaml`). chezmoi installs the hooks on every machine; install them by hand with `prek install`.
 
 ## Add a test
 

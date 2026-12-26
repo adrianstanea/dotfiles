@@ -30,6 +30,8 @@ jobs:
           cache_key_prefix: mise-v2 # v1 caches lack uv's Python
       - name: Test
         run: mise run test
+      - name: Check file syntax
+        run: prek run --all-files check-yaml check-toml check-json
 
   container-integration:
     runs-on: ubuntu-latest
