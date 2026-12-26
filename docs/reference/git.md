@@ -19,6 +19,7 @@
 | `[includeIf "hasconfig:remote.*.url:..."]` | | Per **owner** identity (HTTPS and SSH remotes) |
 | `[includeIf "gitdir:..."]` | | Per **directory** identity; comes after the owner rules, so it wins |
 | `[hook "secret-scan"]` | `event`, `command` | `pre-commit` → `~/.local/bin/git-secret-scan` (gitleaks on staged changes), in every repository; only with `features.securityTools` |
+| `[hook "file-guard"]` | `event`, `command` | `pre-commit` → `~/.local/bin/git-file-guard` (prek builtins listed in `~/.config/prek/global-hooks.toml`), in every repository; only with `features.fileGuard` |
 | `[hook "commit-policy-signoff"]` | `event`, `command` | `prepare-commit-msg` → `git-commit-policy sign`: adds `Signed-off-by` from the directory's identity; only with `features.commitPolicy` |
 | `[hook "commit-policy"]` | `event`, `command` | `commit-msg` → `git-commit-policy check`: rejects messages that break the [commit policy](../how-to/write-commit-messages.md) |
 | `[filter "lfs"]`, `[lfs]` | | Git LFS, plus the `xet` custom transfer agent |

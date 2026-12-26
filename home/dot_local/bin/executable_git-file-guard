@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Global pre-commit hook: basic file checks on staged changes in every repository.
+# Registered by `hook.file-guard` in ~/.gitconfig (config-based hooks, Git 2.54+);
+# runs alongside each repo's own hooks. The checks are prek builtins listed in
+# ~/.config/prek/global-hooks.toml.
+#
+# Skip once:            SKIP_FILE_GUARD=1 git commit ...   (or git commit --no-verify)
+# Skip one check:       SKIP=check-added-large-files git commit ...
+# Off for a repository: git config hook.file-guard.enabled false
+set -uo pipefail
+
+[[ -n ${SKIP_FILE_GUARD:-} ]] && exit 0
+
+config=${XDG_CONFIG_HOME:-$HOME/.config}/prek/global-hooks.toml
+[[ -f $config ]] || exit 0
+
+prek=$(command -v prek 2>/dev/null || true)
+if [[ -z $prek ]]; then
+  for candidate in "$HOME/.local/bin/prek" "${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims/prek"; do
+    [[ -x $candidate ]] && prek=$candidate && break
+  done
+fi
+if [[ -z $prek ]]; then
+  echo "git-file-guard: prek not found; files not checked (install it with: uv tool install prek)" >&2
+  exit 0
+fi
+
+if ! "$prek" run --quiet --config "$config" --hook-stage pre-commit; then
+  cat >&2 <<'EOF'
+
+git-file-guard: commit blocked by a machine-wide file check.
+  - Skip one check:  SKIP=<hook id> git commit ...
+  - Skip them all:   SKIP_FILE_GUARD=1 git commit ...
+  - Off for this repository: git config hook.file-guard.enabled false
+EOF
+  exit 1
+fi

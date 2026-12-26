@@ -1,0 +1,13 @@
+# Checks that git-file-guard runs before every commit in every repository.
+# Managed by chezmoi. Keep this to offline, read-only prek builtins: it runs in
+# other people's repositories, so nothing here may rewrite files.
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-merge-conflict" },
+  { id = "check-added-large-files", args = ["--maxkb=1024"] },
+  { id = "check-case-conflict" },
+  { id = "destroyed-symlinks" },
+  { id = "detect-private-key" },
+]

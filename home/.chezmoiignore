@@ -18,6 +18,10 @@
 {{- if not ($f.commitPolicy) }}
 .local/bin/git-commit-policy
 {{- end }}
+{{- if not ($f.fileGuard) }}
+.local/bin/git-file-guard
+.config/prek/global-hooks.toml
+{{- end }}
 {{- if not ($f.securityTools) }}
 .local/bin/git-secret-scan
 .local/bin/sec-scan

@@ -23,8 +23,8 @@ An entry under `[data.features]` always wins over the profile. A flag that is no
 
 | Profile | Use it for | On by default |
 | --- | --- | --- |
-| `workstation` | Personal machine or WSL distribution | `gitSource`, `cliTools`, `devTools`, `fastfetch`, `copilotCli`, `aiTooling`, `securityTools`, `rmGuard`, `commitPolicy` |
-| `container` | Dev container or Codespace | `cliTools`, `copilotCli`, `aiTooling`, `securityTools`, `rmGuard`, `commitPolicy` |
+| `workstation` | Personal machine or WSL distribution | `gitSource`, `cliTools`, `devTools`, `fastfetch`, `copilotCli`, `aiTooling`, `securityTools`, `rmGuard`, `commitPolicy`, `fileGuard` |
+| `container` | Dev container or Codespace | `cliTools`, `copilotCli`, `aiTooling`, `securityTools`, `rmGuard`, `commitPolicy`, `fileGuard` |
 | `minimal` | Servers and throwaway machines | `rmGuard`, `commitPolicy` |
 
 `rustTools`, `cmakeTools`, `cfs`, `claudeResearch`, `texlive`, `ghostty`, `dnsTools` and `desktopApps` are off in every profile: you opt in. What each flag installs is listed in [Feature flags](../reference/configuration.md#feature-flags).

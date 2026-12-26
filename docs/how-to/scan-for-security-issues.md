@@ -24,6 +24,28 @@ git-secret-scan: commit blocked, the staged changes look like they contain a sec
 
 Check that the hook is active in a repository with `git hook list pre-commit --show-scope`. The hook needs **Git 2.54 or newer** (config-based hooks). Older Git, for example a distro Git in a container, silently ignores it.
 
+## Every commit gets basic file checks
+
+`features.fileGuard` adds a second global hook, `[hook "file-guard"]`, that runs `~/.local/bin/git-file-guard`. It runs the [prek](https://prek.j178.dev) builtins listed in `~/.config/prek/global-hooks.toml` over the staged files:
+
+| Check | Blocks |
+| --- | --- |
+| `check-merge-conflict` | Conflict markers left in a file during a merge or rebase |
+| `check-added-large-files` | New files over 1024 KB (Git LFS files are exempt) |
+| `check-case-conflict` | Names that collide on case-insensitive filesystems |
+| `destroyed-symlinks` | A symlink accidentally replaced by a regular file |
+| `detect-private-key` | Private key blocks |
+
+| Situation | Do this |
+| --- | --- |
+| Skip one check once | `SKIP=check-added-large-files git commit ...` |
+| Skip all of them once | `SKIP_FILE_GUARD=1 git commit ...` |
+| Turn them off for a repository | `git config hook.file-guard.enabled false` |
+
+The checks never rewrite files and need no network. prek stashes unstaged changes while they run and restores them afterwards.
+
+`~/.config/prek/prek.toml` separately sets the defaults for `prek update` in every project: releases younger than 7 days are skipped, and revisions are pinned to commit hashes.
+
 ## Scan a whole project
 
 ```bash

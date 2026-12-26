@@ -24,6 +24,7 @@ The defaults per profile live in `home/.chezmoidata/profiles.yaml` (`featureDefa
 | `fastfetch` | on | off | off | Install fastfetch with mise; the greeting shows when it's installed | Linux x86_64 / arm64 |
 | `rmGuard` | on | on | on | Install the `rm` wrapper that refuses to delete protected paths and unsaved Git work | any |
 | `commitPolicy` | on | on | on | Global commit-msg policy: no `Co-authored-by` or AI attribution; `type(scope): Summary`, 72 columns and an automatic `Signed-off-by` | Git 2.54+ |
+| `fileGuard` | on | on | off | Global pre-commit [file checks](../how-to/scan-for-security-issues.md#every-commit-gets-basic-file-checks) with prek builtins | Git 2.54+, prek |
 | `securityTools` | on | on | off | Global gitleaks commit hook and `sec-scan` (the scanners themselves are in the mise toolset) | Git 2.54+ for the hook |
 | `aiTooling` | on | on | off | AI-agent layer: `~/.claude/CLAUDE.md` and plugin marketplace from ai-bootstrap (`aiBootstrap` in `tools.yaml`), merged into `~/.claude/settings.json` with ask rules for pushes and PR actions; `externalSkills` | gh 2.90+ for skills |
 | `copilotCli` | on | on | off | Install the standalone GitHub Copilot CLI with mise | Linux x86_64 / arm64 |

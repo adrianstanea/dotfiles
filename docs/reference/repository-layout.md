@@ -35,6 +35,7 @@
 | `dot_local/bin/executable_rm` | `~/.local/bin/rm` | [rm guard](../how-to/guard-against-accidental-deletion.md) (`rmGuard`) |
 | `dot_local/bin/executable_git-commit-policy` | `~/.local/bin/git-commit-policy` | [Commit policy](../how-to/write-commit-messages.md) (`commitPolicy`) |
 | `dot_local/bin/executable_git-secret-scan` | `~/.local/bin/git-secret-scan` | Global commit hook (`securityTools`) |
+| `dot_local/bin/executable_git-file-guard` | `~/.local/bin/git-file-guard` | Global [file checks](../how-to/scan-for-security-issues.md#every-commit-gets-basic-file-checks) (`fileGuard`) |
 | `dot_local/bin/executable_sec-scan` | `~/.local/bin/sec-scan` | [Project security scan](../how-to/scan-for-security-issues.md) (`securityTools`) |
 | `modify_dot_bashrc` | `~/.bashrc` | Keeps marked blocks (mise shims and `~/.local/bin` on `PATH`; `exec zsh` in containers) and leaves the rest of the file alone |
 | `dot_claude/modify_settings.json.tmpl` | `~/.claude/settings.json` | Merges the ai-bootstrap marketplace, plugins and ask rules into Claude's own settings (`aiTooling`) |

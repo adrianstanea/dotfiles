@@ -1,0 +1,6 @@
+# User-level prek settings (not hooks). Managed by chezmoi.
+
+# Defaults for `prek update`; a repository's own config or CLI flags override them.
+[update]
+cooldown_days = 7 # skip releases younger than a week
+freeze = true     # pin commit hashes instead of mutable tags

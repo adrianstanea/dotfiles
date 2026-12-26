@@ -74,6 +74,10 @@ featureDefaults:
     minimal: false
     workstation: true
     container: true
+  fileGuard: # global prek file checks before every commit
+    minimal: false
+    workstation: true
+    container: true
   securityTools: # global gitleaks pre-commit hook and sec-scan (needs cliTools)
     minimal: false
     workstation: true

@@ -84,6 +84,15 @@
 	event = pre-commit
 	command = "\"$HOME/.local/bin/git-secret-scan\""
 {{- end }}
+{{- if $f.fileGuard }}
+
+# Basic file checks on every commit in every repository (prek builtins via
+# ~/.local/bin/git-file-guard). Deliberately not `prek install --scope global`:
+# a repository's own prek install would replace that one.
+[hook "file-guard"]
+	event = pre-commit
+	command = "\"$HOME/.local/bin/git-file-guard\""
+{{- end }}
 {{- if $f.commitPolicy }}
 
 # Commit message policy in every repository (~/.local/bin/git-commit-policy):
