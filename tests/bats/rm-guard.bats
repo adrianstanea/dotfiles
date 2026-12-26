@@ -2,6 +2,9 @@
 # rm guard: refuses recursive removal of protected paths and unrecoverable Git work.
 
 setup() {
+  # Git hooks in a linked worktree export GIT_DIR; never touch that repository.
+  # shellcheck disable=SC2046
+  unset $(git rev-parse --local-env-vars)
   guard="$BATS_TEST_DIRNAME/../../home/dot_local/bin/executable_rm"
   export HOME="$BATS_TEST_TMPDIR/home"
   mkdir -p "$HOME/git-repos/acct" "$HOME/scratch"

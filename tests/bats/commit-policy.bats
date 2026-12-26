@@ -2,6 +2,9 @@
 # git-commit-policy: message checks and sign-off.
 
 setup() {
+  # Git hooks in a linked worktree export GIT_DIR; never touch that repository.
+  # shellcheck disable=SC2046
+  unset $(git rev-parse --local-env-vars)
   policy="$BATS_TEST_DIRNAME/../../home/dot_local/bin/executable_git-commit-policy"
   repo="$BATS_TEST_TMPDIR/repo"
   git init -q "$repo"
