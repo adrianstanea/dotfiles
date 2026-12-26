@@ -20,6 +20,7 @@ nav = [
     "tutorials/02-tour-of-the-shell.md",
     "tutorials/03-everyday-git.md",
     "tutorials/04-change-your-dotfiles.md",
+    "tutorials/05-work-in-zellij-yazi-nvim.md",
   ] },
   { "How-to guides" = [
     { "Dotfiles and machines" = [

@@ -76,6 +76,10 @@ The leader key is **Space**. Press it and wait: which-key lists what can follow.
 | `<leader>gt` / `<leader>cm` | Changed files / commit history |
 | `<leader>gg` | lazygit in a floating terminal (when installed) |
 
+### Splits and zellij panes
+
+`Ctrl-h/j/k/l` moves between splits. Inside zellij, the same keys carry on to the next pane from the outermost split (`lua/configs/zellij.lua`). See [Tutorial 5](../tutorials/05-work-in-zellij-yazi-nvim.md) for the cases where zellij does not recognise Neovim.
+
 ### Files (yazi)
 
 | Keys | Action |
@@ -238,5 +242,5 @@ Highlighting only, without a language server: devicetree, Kconfig, linker script
 | `lua/options.lua` | Editor options and Compose file detection |
 | `lua/mappings.lua` | Personal keymaps |
 | `lua/plugins/` | Plugin specs (`init.lua` general, `languages.lua` Rust and CMake, `workflow.lua` LaTeX, tests, pinned files and direnv, `ai.lua` Claude Code, `debug.lua`) |
-| `lua/configs/` | Language servers, formatters, linters, debuggers, notebooks |
+| `lua/configs/` | Language servers, formatters, linters, debuggers, notebooks, zellij navigation |
 | `lazy-lock.json` | Pinned plugin versions |

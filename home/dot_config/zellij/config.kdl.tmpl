@@ -1,0 +1,37 @@
+// Zellij settings that differ from the defaults. `zellij setup --dump-config`
+// lists every option.
+//
+// Keys: zellij starts locked, so Ctrl keys reach Neovim, the shell and yazi.
+// Ctrl-Space unlocks; then p (panes), t (tabs), r (resize), m (move),
+// s (scroll) or o (session). Alt-n, Alt-f and friends work without unlocking.
+
+keybinds preset="unlock-first" unlock="Ctrl Space" {
+    // Ctrl-h/j/k/l move between panes, and between Neovim splits: the plugin
+    // passes the key on when the focused pane runs nvim or vim.
+    shared_among "locked" "normal" {
+        bind "Ctrl h" {
+            MessagePlugin "vim-navigator" { name "move_focus_or_tab"; payload "left"; }
+        }
+        bind "Ctrl j" {
+            MessagePlugin "vim-navigator" { name "move_focus"; payload "down"; }
+        }
+        bind "Ctrl k" {
+            MessagePlugin "vim-navigator" { name "move_focus"; payload "up"; }
+        }
+        bind "Ctrl l" {
+            MessagePlugin "vim-navigator" { name "move_focus_or_tab"; payload "right"; }
+        }
+        // Leave Alt-i to Neovim's floating terminal.
+        unbind "Alt i"
+    }
+}
+
+plugins {
+    // Downloaded by chezmoi at the version pinned in .chezmoidata/tools.yaml.
+    vim-navigator location="file:{{ .chezmoi.homeDir }}/.config/zellij/plugins/vim-zellij-navigator.wasm"
+}
+
+// Load it when the session starts, so zellij asks for its permissions up front.
+load_plugins {
+    "vim-navigator"
+}

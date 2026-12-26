@@ -15,6 +15,14 @@
     stripComponents = 1
 {{- end }}
 
+{{- if $f.cliTools }}
+# Lets Ctrl-h/j/k/l cross zellij panes and Neovim splits.
+[".config/zellij/plugins/vim-zellij-navigator.wasm"]
+    type = "file"
+    url = "https://github.com/hiasr/vim-zellij-navigator/releases/download/{{ .zellijNavigator.version }}/vim-zellij-navigator.wasm"
+    checksum.sha256 = "{{ .zellijNavigator.sha256 }}"
+{{- end }}
+
 {{- if $f.aiTooling }}
 {{- $raw := printf "https://raw.githubusercontent.com/%s/%s" .aiBootstrap.repo .aiBootstrap.ref }}
 # Personal agent workflow rules, shared across every project (ai-bootstrap/claude/CLAUDE.md).

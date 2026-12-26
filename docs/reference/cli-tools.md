@@ -25,7 +25,7 @@ Declared in `home/dot_config/mise/conf.d/cli-tools.toml` (`cliTools`) and instal
 | [btop](https://github.com/aristocratos/btop) | `btop` | Resource monitor | `dot_config/btop/btop.conf` → `~/.config/btop/btop.conf` | [README](https://github.com/aristocratos/btop#usage) |
 | [lazydocker](https://github.com/jesseduffield/lazydocker) | `lazydocker` | Docker/compose TUI | none | [README](https://github.com/jesseduffield/lazydocker#usage) |
 | [yazi](https://github.com/sxyazi/yazi) | `y`, `yazi` | Terminal file manager | `~/.config/yazi` (optional) | [docs](https://yazi-rs.github.io/docs/quick-start) |
-| [zellij](https://github.com/zellij-org/zellij) | `zellij` | Terminal multiplexer | `~/.config/zellij` (optional) | [docs](https://zellij.dev/documentation/) |
+| [zellij](https://github.com/zellij-org/zellij) | `zellij` | Terminal multiplexer | `dot_config/zellij/` → `~/.config/zellij/` | [docs](https://zellij.dev/documentation/) |
 | [jq](https://github.com/jqlang/jq) | `jq` | Query and transform JSON | none | [manual](https://jqlang.org/manual/) |
 | [yq](https://github.com/mikefarah/yq) | `yq` | Query and transform YAML/TOML/XML | none | [docs](https://mikefarah.gitbook.io/yq) |
 | [hyperfine](https://github.com/sharkdp/hyperfine) | `hyperfine` | Command benchmarking | none | [README](https://github.com/sharkdp/hyperfine#usage) |

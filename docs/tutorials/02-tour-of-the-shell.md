@@ -110,7 +110,7 @@ lazydocker         # containers, logs and stats (needs Docker running)
 zellij
 ```
 
-Press **Ctrl-p** then **n** for a new pane, **Ctrl-t** then **n** for a new tab, **Ctrl-o** then **d** to detach, and `zellij attach` to come back.
+Press **Alt-n** for a new pane and **Ctrl-h/j/k/l** to move between panes. Press **Ctrl-Space**, `t`, `n` for a new tab and **Ctrl-Space**, `o`, `d` to detach; `zellij attach` brings you back. [Tutorial 5](05-work-in-zellij-yazi-nvim.md) builds a whole workflow on this.
 
 ## Recap
 

@@ -99,3 +99,9 @@ claudeResearch:
   plugins:
     - id: cfs-skills@adi-codefusion-studio # v1.2.0, needs CodeFusion Studio 2.4.0 or newer
     - id: huggingface-skills@claude-plugins-official # v1.0.35; its MCP needs a one-time /mcp login
+
+# zellij plugin, fetched by .chezmoiexternal.toml.tmpl. Take the sha256 from the
+# release page when you bump the version.
+zellijNavigator:
+  version: "0.3.0"
+  sha256: "77e5a2f62f7c1a698caf2574493d5d75587e0fd877cfba34c48caf731c24c58d"

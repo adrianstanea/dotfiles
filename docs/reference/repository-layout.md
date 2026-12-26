@@ -41,7 +41,7 @@
 | `dot_claude/rules/github-publication-safety.md` | `~/.claude/rules/github-publication-safety.md` | [Pull requests need approval](../explanation/security-model.md#github-publication-requires-approval) (Claude Code) |
 | `dot_codex/AGENTS.md` | `~/.codex/AGENTS.md` | The same rule for Codex |
 | `dot_copilot/copilot-instructions.md` | `~/.copilot/copilot-instructions.md` | The same rule for the Copilot CLI |
-| `.chezmoiexternal.toml.tmpl` | `~/.oh-my-zsh` and its custom plugins, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check` | Oh My Zsh at the commits pinned in `ohMyZsh`, and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`) |
+| `.chezmoiexternal.toml.tmpl` | `~/.oh-my-zsh` and its custom plugins, plus `~/.claude/CLAUDE.md`, `~/.copilot/instructions/ai-bootstrap.instructions.md`, `~/.local/bin/agent-check`, `~/.config/zellij/plugins/` | Oh My Zsh at the commits pinned in `ohMyZsh`, and personal agent tooling fetched at `aiBootstrap.ref` (`aiTooling`), and the zellij navigation plugin at the version and checksum in `zellijNavigator` (`cliTools`) |
 | `dot_local/bin/executable_wsl-cleanup` | `~/.local/bin/wsl-cleanup` | [Disk cleanup](wsl-cleanup.md) |
 | `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | Core tools from mise (uv, bun, Pixi, fzf, Neovim, tree-sitter, cim) |
 | `dot_config/mise/conf.d/*.toml` | `~/.config/mise/conf.d/` | Optional tool sets: `cli-tools` (`cliTools`), `copilot` (`copilotCli`), `fastfetch` (`fastfetch`), `dev-tools` (`devTools`), `rust` (`rustTools`), `cmake` (`cmakeTools`) |
@@ -52,6 +52,7 @@
 | `dot_config/lazygit/config.yml` | `~/.config/lazygit/config.yml` | Uses delta |
 | `dot_config/fastfetch/config.jsonc` | `~/.config/fastfetch/config.jsonc` | Greeting |
 | `dot_config/ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` | Ghostty theme |
+| `dot_config/zellij/` | `~/.config/zellij/` | Keybindings and the `dev` layout (`cliTools`) |
 | `run_*` | (not files) | Installers; see [chezmoi scripts](chezmoi-scripts.md) |
 | `.chezmoi.toml.tmpl` | `~/.config/chezmoi/chezmoi.toml` (on `init`) | Feature questions |
 | `.chezmoidata/*.yaml` | (template data) | [Data files](configuration.md#data-files) |

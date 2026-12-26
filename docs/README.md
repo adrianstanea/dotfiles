@@ -19,6 +19,7 @@ Lessons you follow from start to finish. Each takes 15–30 minutes.
 2. [A tour of the shell](tutorials/02-tour-of-the-shell.md): navigation, history, finding files, the prompt and help pages.
 3. [Everyday Git](tutorials/03-everyday-git.md): delta diffs, lazygit, difftastic, per-directory GitHub accounts and a first look at jj.
 4. [Change your dotfiles safely](tutorials/04-change-your-dotfiles.md): the edit → diff → apply → commit loop with chezmoi.
+5. [Work in a project with zellij, Neovim and yazi](tutorials/05-work-in-zellij-yazi-nvim.md): one workspace per project, one set of movement keys.
 
 ## How-to guides
 

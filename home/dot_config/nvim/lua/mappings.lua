@@ -1,4 +1,5 @@
 require "nvchad.mappings"
+require "configs.zellij"
 
 local map = vim.keymap.set
 

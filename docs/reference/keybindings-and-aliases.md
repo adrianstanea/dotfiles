@@ -91,9 +91,18 @@ Oh My Zsh's [git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/
 
 **lazygit**: Space stage, `c` commit, `P` push, `p` pull, `b` branches, `r` rebase menu on a commit, `z` undo, `?` help, `q` quit.
 
-**yazi**: `h j k l` or arrows to move, Enter to open, Space to select, `y` / `x` / `p` to yank / cut / paste, `d` trash, `a` create, `r` rename, `/` find, `z` jump with zoxide, `~` help, `q` quit. Inside Neovim it opens with `<leader>-` ([Neovim keys](neovim.md#files-yazi)).
+**yazi**: `h j k l` or arrows to move, Enter to open, Space to select, `y` / `x` / `p` to yank / cut / paste, `d` trash, `a` create, `r` rename, `/` find, `z` jump with fzf, `Z` with zoxide, `~` help, `q` quit. Inside Neovim it opens with `<leader>-` ([Neovim keys](neovim.md#files-yazi)).
 
-**zellij**: Ctrl-p pane mode (`n` new, `x` close, arrows to move), Ctrl-t tab mode, Ctrl-n resize, Ctrl-s scroll/search, Ctrl-o session (`d` detach), Ctrl-q quit. The status bar always shows the current mode's keys.
+**zellij** starts locked, so Ctrl keys reach the program in the pane. Always active:
+
+| Keys | Action |
+| --- | --- |
+| Ctrl-h/j/k/l | Move between panes and Neovim splits; left and right go on to the next tab |
+| Alt-n / Alt-f | New pane / show or hide floating panes |
+| Alt-h/j/k/l | Move between panes, even out of Neovim |
+| Ctrl-Space | Unlock |
+
+After Ctrl-Space: `p` panes (`n` new, `d` / `r` split down / right, `x` close, `f` fullscreen), `t` tabs (`n` new, number to jump, `r` rename), `r` resize, `m` move, `s` scroll (`e` opens it in Neovim, `f` searches), `o` session (`d` detach, `w` switch), Ctrl-q quit. Esc locks again. Config: `dot_config/zellij/`; [tutorial](../tutorials/05-work-in-zellij-yazi-nvim.md).
 
 **btop**: `m` menu, `f` filter processes, `k` kill, `q` quit. Settings changed in the menu are not saved: the config is tracked. To keep a change, edit `home/dot_config/btop/btop.conf` and apply.
 

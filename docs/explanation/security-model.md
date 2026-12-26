@@ -31,7 +31,7 @@ Installers fetch release binaries over HTTPS and **check a checksum before insta
 | mise tools (uv, bun, Neovim, the Copilot CLI, fastfetch, the CLI toolset, ...) | Checksums from the aqua registry or the release, plus signatures and GitHub attestations where the project publishes them |
 | gh | Signed apt repository, or the release checksum file for the tarball |
 
-Nothing is installed with `curl | sh`. `install` downloads a pinned chezmoi release and checks its sha256 before running it. Oh My Zsh and its plugins are chezmoi externals fetched as archives of pinned commits (`ohMyZsh` in `home/.chezmoidata/tools.yaml`), so an upstream change reaches a machine only when a ref is bumped here.
+Nothing is installed with `curl | sh`. `install` downloads a pinned chezmoi release and checks its sha256 before running it. Oh My Zsh and its plugins are chezmoi externals fetched as archives of pinned commits (`ohMyZsh` in `home/.chezmoidata/tools.yaml`), so an upstream change reaches a machine only when a ref is bumped here. The zellij plugin `vim-zellij-navigator` is a release binary pinned by version and sha256 (`zellijNavigator`). It asks for permission to read the running command and to write to panes, which you grant once.
 
 ## Least privilege
 
